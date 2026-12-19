@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cairn_brand_name">Cairn</string>
+    <string name="cairn_tagline">Your AI. Your device. No cloud required.</string>
+    <string name="cairn_logo_content_description">Cairn stacked stones emblem</string>
+
+    <!-- Compatibility labels -->
+    <string name="compat_excellent">Excellent</string>
+    <string name="compat_good">Good</string>
+    <string name="compat_limited">Limited</string>
+    <string name="compat_not_recommended">Not recommended</string>
+    <string name="compat_unsupported">Unsupported</string>
+    <string name="compat_experimental">Experimental</string>
+    <string name="compat_estimate_disclaimer">Compatibility ratings are hardware estimates, not guarantees.</string>
+
+    <!-- Status chips & Offline Mode Sheet -->
+    <string name="status_offline_ready">Offline ready</string>
+    <string name="status_offline_mode_local">Offline mode · Local</string>
+    <string name="status_offline_chip_cd">View offline mode and local privacy details</string>
+    <string name="offline_notice_details">Details</string>
+    <string name="offline_sheet_title_offline">Offline mode active</string>
+    <string name="offline_sheet_title_ready">Ready for offline operation</string>
+    <string name="offline_sheet_subtitle_offline">No internet connection is active. Downloaded GGUF models, on-device inference, and all chats continue working with zero cloud access.</string>
+    <string name="offline_sheet_subtitle_ready">Cairn connects to Hugging Face only when you browse or download models. Inference and conversations never leave your device.</string>
+    <string name="offline_sheet_available_header">Works offline right now</string>
+    <string name="offline_sheet_available_1">Load and chat with any installed or locally imported GGUF model</string>
+    <string name="offline_sheet_available_2">Create, branch, search, rename, and export conversations</string>
+    <string name="offline_sheet_available_3">Read cached model details, verify SHA-256 checksums, and manage storage</string>
+    <string name="offline_sheet_online_header">Requires internet connection</string>
+    <string name="offline_sheet_online_1">Live Hugging Face searches, pagination, and model card refreshes</string>
+    <string name="offline_sheet_online_2">Starting or resuming GGUF downloads and verifying Hugging Face tokens</string>
+    <string name="offline_sheet_got_it">Got it</string>
+    <string name="status_no_model_loaded">No model loaded</string>
+    <string name="status_model_loading">Loading model…</string>
+    <string name="status_model_ready">Model ready</string>
+    <string name="status_model_generating">Generating…</string>
+    <string name="status_model_error">Engine error</string>
+
+    <!-- Common actions & states -->
+    <string name="action_retry">Retry</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="loading_default">Working…</string>
+    <string name="error_default_title">Something went wrong</string>
+    <string name="error_network_title">Connection unavailable</string>
+    <string name="error_network_body">Check your internet connection and try again. Downloaded models remain available offline.</string>
+    <string name="error_storage_title">Not enough free storage</string>
+    <string name="error_storage_body">Free up space on your device before continuing.</string>
+    <string name="error_oom_title">Not enough available memory</string>
+    <string name="error_oom_body">Close background apps or select a smaller quantization or lower context length.</string>
+    <string name="error_unsupported_arch_title">Unsupported architecture</string>
+    <string name="error_unsupported_arch_body">This model architecture or device ABI is not supported by the current runtime.</string>
+    <string name="error_corrupt_title">File verification failed</string>
+    <string name="error_corrupt_body">The file integrity check failed. Remove the partial file and re-download.</string>
+    <string name="error_engine_title">Local inference engine stopped</string>
+    <string name="error_engine_body">The native runtime could not complete the request. Your chat history is safe.</string>
+    <string name="error_invalid_model_title">Invalid GGUF model file</string>
+    <string name="error_invalid_model_body">The selected file is missing a valid GGUF header or cannot be read.</string>
+    <string name="error_rate_limited_title">Hugging Face rate limit reached</string>
+    <string name="error_rate_limited_body">Too many requests were sent in a short time. Wait a moment and try again, or add a Hugging Face token in Settings for higher limits.</string>
+    <string name="error_gated_title">Access approval required</string>
+    <string name="error_gated_body">This repository is gated on Hugging Face. Accept the license on huggingface.co and configure a read-only token in Settings.</string>
+    <string name="error_duplicate_title">Already in queue or library</string>
+    <string name="error_duplicate_body">This model file group is already downloading or installed on your device.</string>
+    <string name="error_wifi_title">Wi-Fi connection required</string>
+    <string name="error_wifi_body">Wi-Fi only downloads is enabled in Settings. Connect to Wi-Fi or adjust your download preference.</string>
+</resources>

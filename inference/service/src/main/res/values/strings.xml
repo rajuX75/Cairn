@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inference_notification_channel_name">Local AI Runtime</string>
+    <string name="inference_notification_channel_desc">Shows status while an offline model is loading or generating responses.</string>
+    <string name="inference_notification_loading_title">Loading local model</string>
+    <string name="inference_notification_generating_title">Running offline AI inference</string>
+    <string name="inference_notification_body">100% on-device. No network access used.</string>
+</resources>

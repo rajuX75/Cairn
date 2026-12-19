@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">Model library</string>
+    <string name="library_empty_title">No local models installed</string>
+    <string name="library_empty_description">Download verified GGUF models from Hugging Face or import a local GGUF file from device storage.</string>
+    <string name="library_explore_cta">Explore models</string>
+    <string name="library_import_cta">Import local GGUF</string>
+    <string name="library_import_short">Import</string>
+    <string name="library_importing">Copying and validating GGUF file…</string>
+    <string name="library_downloads_cd">Open downloads (%1$d active)</string>
+    <string name="library_storage_cd">Open storage manager</string>
+    <string name="library_downloads_banner">%1$d download(s) in progress — Open Downloads</string>
+
+    <string name="library_storage_summary_title">On-device storage</string>
+    <string name="library_storage_summary_detail">%1$s used by %2$d model(s) • %3$s free</string>
+    <string name="library_storage_manage_cta">Storage manager</string>
+
+    <string name="library_badge_default">Default</string>
+    <string name="library_badge_verified">SHA-256 verified</string>
+    <string name="library_badge_unverified">Unverified source</string>
+    <string name="library_status_ready">Ready offline</string>
+    <string name="library_status_needs_verification">Needs check</string>
+    <string name="library_status_corrupt">Corrupt file</string>
+    <string name="library_status_missing">Missing files</string>
+
+    <string name="library_local_unverified_warning">Unverified source: imported from local storage without a Hugging Face SHA-256 checksum. Verify the origin before loading.</string>
+    <string name="library_meta_shards">%1$d shards</string>
+    <string name="library_action_set_default">Set active</string>
+    <string name="library_action_verify">Verify</string>
+    <string name="library_action_verifying">Verifying…</string>
+    <string name="library_action_redownload">Re-download</string>
+    <string name="library_action_delete">Delete</string>
+
+    <string name="library_delete_dialog_title">Remove model from device?</string>
+    <string name="library_delete_dialog_body">This will permanently delete %1$s (%2$s) from Cairn storage. Your chat history stays intact.</string>
+    <string name="library_delete_confirm">Delete files</string>
+    <string name="library_delete_cancel">Cancel</string>
+    <string name="library_import_success_unverified">Imported %1$s as an unverified local model. GGUF header passed validation.</string>
+    <string name="library_verify_success">Integrity check passed for %1$s.</string>
+    <string name="library_redownload_started">Re-download queued for %1$s.</string>
+
+    <!-- Storage Manager -->
+    <string name="storage_title">Storage manager</string>
+    <string name="storage_back_cd">Navigate back</string>
+    <string name="storage_loading">Scanning Cairn model and cache directories…</string>
+    <string name="storage_device_card_title">Device storage overview</string>
+    <string name="storage_device_total_label">Total internal storage</string>
+    <string name="storage_device_free_label">Available free space</string>
+    <string name="storage_installed_total_label">Installed GGUF models</string>
+    <string name="storage_active_cache_label">Active partial downloads</string>
+    <string name="storage_orphan_card_title">Cleanup &amp; temporary cache</string>
+    <string name="storage_orphan_count_label">Orphaned .part files</string>
+    <string name="storage_clean_orphans_cta">Clean orphaned files</string>
+    <string name="storage_clear_cache_cta">Clear finished cache</string>
+    <string name="storage_nothing_to_clean_title">Nothing to clean</string>
+    <string name="storage_nothing_to_clean_body">No orphaned partial transfers or stale temporary files were found in Cairn storage.</string>
+    <string name="storage_models_section_title">Installed model footprint</string>
+    <string name="storage_models_empty">No installed models currently occupy space in Cairn storage.</string>
+    <string name="storage_reclaimed_message">Reclaimed %1$s from temporary files.</string>
+
+    <!-- Phase 4: Library inference controls & Model Settings -->
+    <string name="library_action_load">Load</string>
+    <string name="library_action_open_runtime">Runtime</string>
+    <string name="library_action_unload">Unload</string>
+    <string name="library_action_model_settings">Model settings</string>
+    <string name="library_badge_loaded">Loaded in RAM</string>
+    <string name="library_badge_loading">Loading…</string>
+
+    <string name="model_settings_title">Model settings</string>
+    <string name="model_settings_back_cd">Navigate back</string>
+    <string name="model_settings_loading">Loading model configuration…</string>
+    <string name="model_settings_ram_estimate_title">Estimated runtime memory</string>
+    <string name="model_settings_ram_estimate_detail">%1$s est. total (KV cache %2$s) • %3$s usable budget</string>
+    <string name="model_settings_threads_title">CPU threads</string>
+    <string name="model_settings_threads_subtitle">Recommended: performance core count (%1$d–%2$d cores detected).</string>
+    <string name="model_settings_decrease_threads_cd">Decrease threads</string>
+    <string name="model_settings_increase_threads_cd">Increase threads</string>
+    <string name="model_settings_context_title">Context window</string>
+    <string name="model_settings_context_subtitle">Longer context increases KV cache RAM usage linearly.</string>
+    <string name="model_settings_kv_title">KV cache precision</string>
+    <string name="model_settings_kv_subtitle">Q8_0 or Q4_0 saves memory at long context with minor quality trade-off.</string>
+    <string name="model_settings_mmap_title">Memory-mapped weights (mmap)</string>
+    <string name="model_settings_mmap_subtitle">Allows Android to page cold weight blocks cleanly under pressure.</string>
+    <string name="model_settings_prefix_cache_title">Reuse KV prefix cache</string>
+    <string name="model_settings_prefix_cache_subtitle">Skips re-evaluating shared system prompt and prior turns.</string>
+    <string name="model_settings_gpu_title">Experimental GPU offload</string>
+    <string name="model_settings_gpu_subtitle">Off by default. GPU acceleration on Android varies by SoC driver and may be slower or unstable.</string>
+    <string name="model_settings_gpu_layers_label">Offloaded layers</string>
+    <string name="model_settings_decrease_layers_cd">Decrease GPU layers</string>
+    <string name="model_settings_increase_layers_cd">Increase GPU layers</string>
+    <string name="model_settings_template_title">Chat template</string>
+    <string name="model_settings_template_subtitle">Uses GGUF tokenizer.chat_template when Auto is selected.</string>
+    <string name="model_settings_warnings_title">Configuration warnings</string>
+    <string name="model_settings_reset_cta">Reset defaults</string>
+    <string name="model_settings_save_cta">Save settings</string>
+    <string name="model_settings_save_load_cta">Save &amp; Load</string>
+    <string name="model_settings_saved_banner">Saved inference settings for this model.</string>
+    <string name="library_offline_redownload_disabled">Offline</string>
+</resources>

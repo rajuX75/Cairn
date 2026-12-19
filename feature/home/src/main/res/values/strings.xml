@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_settings_cd">Open settings</string>
+    <string name="home_welcome_title">Private local workspace</string>
+    <string name="home_welcome_subtitle">All inference runs on your device. No prompts leave this phone.</string>
+
+    <string name="home_active_model_title">Active model</string>
+    <string name="home_active_model_empty_title">No GGUF model installed yet</string>
+    <string name="home_active_model_empty_body">Explore Hugging Face GGUF models tuned for your device or import a local GGUF file in your Library.</string>
+    <string name="home_open_device_analysis">View hardware profile</string>
+    <string name="home_open_explore">Open Explore</string>
+    <string name="home_open_library">Open Library</string>
+    <string name="home_load_runtime_cta">Load runtime</string>
+    <string name="home_start_chat_cta">Start chat</string>
+    <string name="home_open_runtime_cta">Open runtime</string>
+    <string name="home_unload_runtime_cta">Unload</string>
+    <string name="home_model_settings_cta">Settings</string>
+    <string name="home_active_download_title">Download in progress</string>
+    <string name="home_open_downloads">View Downloads</string>
+    <string name="home_unverified_source">Unverified source</string>
+    <string name="home_verified_source">SHA-256 verified</string>
+    <string name="home_recent_chats_title">Recent chats</string>
+    <string name="home_recent_chats_open_all">View all</string>
+    <string name="home_recent_chat_msgs">%d messages</string>
+
+    <string name="home_device_card_title">Device capability profile</string>
+    <string name="home_device_card_action">Inspect</string>
+    <string name="home_device_ram_label">Available / Total RAM</string>
+    <string name="home_device_storage_label">Free storage</string>
+    <string name="home_device_tier_label">Suggested class</string>
+    <string name="home_device_loading">Reading hardware profile…</string>
+
+    <string name="home_inference_spike_title">Local inference runtime (:inference process)</string>
+    <string name="home_inference_engine_id">Engine ID</string>
+    <string name="home_inference_jni_status">Native JNI library</string>
+    <string name="home_inference_llama_status">llama.cpp C++ runtime</string>
+    <string name="home_inference_backend_detail">Runtime detail</string>
+    <string name="home_inference_loaded">Loaded</string>
+    <string name="home_inference_not_loaded">Unavailable</string>
+    <string name="home_inference_compiled">Compiled in</string>
+    <string name="home_inference_not_vendored">Not vendored (JNI shell ready)</string>
+
+    <string name="home_crash_recovery_title">Previous unexpected stop captured locally</string>
+    <string name="home_crash_recovery_body">Cairn saved %d redacted crash report(s) on this device. Nothing was uploaded.</string>
+    <string name="home_crash_open_diagnostics">Open Diagnostics</string>
+    <string name="home_crash_dismiss">Dismiss</string>
+</resources>

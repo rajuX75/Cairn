@@ -1,0 +1,192 @@
+# ==============================================================================
+# Cairn — Offline-First AI Chat for Android
+# Advanced .gitignore (Gradle / Kotlin / Compose / NDK / CMake / Security / LLM)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Gradle & JVM Build Outputs
+# ------------------------------------------------------------------------------
+.gradle/
+.kotlin/
+build/
+**/build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+build-logic/.gradle/
+build-logic/convention/build/
+gradle-app.setting
+out/
+dist/
+dist-debug/
+dist-release/
+
+# Build artifacts & archives
+*.apk
+*.ap_
+*.aab
+*.aar
+*.dex
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+output.json
+output-metadata.json
+
+# JVM crash dumps & logs
+*.log
+*.hprof
+hs_err_pid*
+replay_pid*
+
+# ------------------------------------------------------------------------------
+# 2. Android SDK, Local Config & Secrets (CRITICAL — never commit credentials)
+# ------------------------------------------------------------------------------
+local.properties
+**/local.properties
+.env
+.env.*
+!.env.example
+secrets.properties
+keystore.properties
+signing.properties
+google-services.json
+**/google-services.json
+
+# Keystores & private keys (note: debug.keystore.base64 is intentionally NOT ignored if used by CI)
+*.jks
+*.keystore
+debug.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.asc
+*.hf_token
+.netrc
+
+# ------------------------------------------------------------------------------
+# 3. NDK, CMake & Native C++ Build Artifacts (llama.cpp / JNI)
+# ------------------------------------------------------------------------------
+.externalNativeBuild/
+.cxx/
+**/obj/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+build.ninja
+rules.ninja
+.ninja_deps
+.ninja_log
+*.o
+*.lo
+*.la
+*.a
+*.so
+*.dylib
+*.dll
+*.exp
+*.lib
+*.pdb
+
+# Strip nested git metadata if llama.cpp is vendored locally
+inference/llamacpp/src/main/cpp/third_party/llama.cpp/.git/
+# Uncomment below if you prefer CI/dev scripts to fetch llama.cpp instead of vendoring it:
+# inference/llamacpp/src/main/cpp/third_party/llama.cpp/
+
+# ------------------------------------------------------------------------------
+# 4. Local AI Models & Partial Downloads (never commit large weights)
+# ------------------------------------------------------------------------------
+*.gguf
+*.gguf.part
+*.ggml
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.tflite
+*.mlmodel
+*.bin
+*.part
+*.tmp
+# Root-anchored so data/models/ and data/downloads/ remain tracked
+/models/
+/downloads/
+
+# ------------------------------------------------------------------------------
+# 5. Android Studio / IntelliJ / VS Code / Editor Files
+# ------------------------------------------------------------------------------
+*.iml
+*.ipr
+*.iws
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/deploymentTargetSelector.xml
+.idea/httpRequests/
+.idea/shelf/
+.idea/usage.statistics.xml
+.idea/inspectionProfiles/
+.idea/deviceManager.xml
+.idea/deviceManagerPhysicalTab.xml
+.idea/appInsightsSettings.xml
+.idea/gradle.xml
+.idea/misc.xml
+.idea/compiler.xml
+.idea/jarRepositories.xml
+.idea/other.xml
+.vscode/
+.fleet/
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+*~
+
+# ------------------------------------------------------------------------------
+# 6. Testing, Coverage, Profiling, Lint & Static Analysis Reports
+# ------------------------------------------------------------------------------
+/captures/
+/reports/
+/test-results/
+/coverage/
+/jacoco/
+*.exec
+*.ec
+*.profraw
+*.profdata
+lint-results*.html
+lint-results*.xml
+lint-results*.txt
+detekt-reports/
+ktlint-reports/
+app/release/
+baselineprofiles/
+
+# ------------------------------------------------------------------------------
+# 7. OS, Backup & Runtime Preview Artifacts
+# ------------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+*.orig
+*.rej
+*.bak
+.cache/
+.tmp/
+/tmp/
+.android-preview/
+
+# Keep exported Room schemas tracked for migration verification
+!core/database/schemas/
+!core/database/schemas/**

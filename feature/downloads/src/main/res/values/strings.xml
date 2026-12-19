@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="downloads_title">Downloads</string>
+    <string name="downloads_back_cd">Navigate back</string>
+    <string name="downloads_clear_completed">Clear completed</string>
+    <string name="downloads_loading">Loading transfer queue…</string>
+
+    <string name="downloads_empty_title">No active or recent downloads</string>
+    <string name="downloads_empty_description">Select any GGUF file group in Explore to download it directly to private on-device storage with SHA-256 verification.</string>
+    <string name="downloads_empty_cta">Browse models</string>
+
+    <string name="downloads_section_active">Active &amp; Queued</string>
+    <string name="downloads_section_paused">Paused &amp; Needs Attention</string>
+    <string name="downloads_section_completed">Completed &amp; Recent</string>
+
+    <string name="downloads_state_queued">Queued</string>
+    <string name="downloads_state_preparing">Preparing…</string>
+    <string name="downloads_state_downloading">Downloading</string>
+    <string name="downloads_state_paused">Paused</string>
+    <string name="downloads_state_verifying">Verifying SHA-256…</string>
+    <string name="downloads_state_completed">Completed &amp; verified</string>
+    <string name="downloads_state_failed">Failed</string>
+    <string name="downloads_state_cancelled">Cancelled</string>
+
+    <string name="downloads_shards_progress">%1$d / %2$d shards</string>
+    <string name="downloads_speed_eta_format">%1$s • ETA %2$s</string>
+    <string name="downloads_wifi_required_badge">Wi-Fi only</string>
+    <string name="downloads_no_range_badge">Server lacks resume — interrupted transfers restart from byte 0</string>
+
+    <string name="downloads_action_pause">Pause</string>
+    <string name="downloads_action_resume">Resume</string>
+    <string name="downloads_action_retry">Retry</string>
+    <string name="downloads_action_cancel">Cancel</string>
+    <string name="downloads_action_open_library">Open Library</string>
+
+    <string name="downloads_offline_auto_resume_banner">Offline — downloads will auto-resume when connection returns.</string>
+    <string name="downloads_action_resume_offline">Offline</string>
+    <string name="downloads_action_retry_offline">Offline</string>
+</resources>

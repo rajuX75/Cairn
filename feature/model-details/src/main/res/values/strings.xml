@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="model_details_title">Model details</string>
+    <string name="model_details_back_cd">Navigate back</string>
+    <string name="model_details_refresh_cd">Refresh model details</string>
+    <string name="model_details_open_hf_cd">Open on Hugging Face</string>
+    <string name="model_details_loading">Loading repository metadata and GGUF file groups…</string>
+
+    <string name="model_details_tab_files">GGUF Files</string>
+    <string name="model_details_tab_card">Model Card</string>
+
+    <string name="model_details_revision_label">Pinned revision</string>
+    <string name="model_details_arch_label">Architecture</string>
+    <string name="model_details_context_label">Native context</string>
+    <string name="model_details_unknown">Unknown</string>
+    <string name="model_details_cached_banner">Viewing cached metadata. Tap refresh when online for the latest revision.</string>
+    <string name="model_details_offline_banner">Offline mode — showing cached metadata. Downloads and remote inspection require internet.</string>
+    <string name="model_details_offline_download_disabled">Offline — reconnect to download</string>
+    <string name="model_details_offline_inspect_disabled">Offline — header inspection needs connection</string>
+    <string name="model_details_offline_token_disabled">Offline — reconnect to verify token</string>
+
+    <string name="model_details_license_title">License</string>
+    <string name="model_details_recommended_title">Recommended for this device</string>
+    <string name="model_details_recommended_badge">Recommended</string>
+    <string name="model_details_excluded_note">%1$d non-model or auxiliary files (README, adapters, projectors, or invalid paths) were excluded.</string>
+
+    <string name="model_details_gated_title">Gated Hugging Face repository</string>
+    <string name="model_details_gated_body">This model requires accepting its license on huggingface.co and authenticating with a read-only Hugging Face access token. Tokens are encrypted with Android Keystore and never logged.</string>
+    <string name="model_details_gated_open_browser">Accept terms on Hugging Face</string>
+    <string name="model_details_gated_configure_token">Add Hugging Face token</string>
+    <string name="model_details_gated_token_saved">Token configured (%1$s)</string>
+
+    <string name="model_details_token_dialog_title">Hugging Face access token</string>
+    <string name="model_details_token_dialog_body">Paste a read-only token (hf_…). Cairn verifies it with Hugging Face and stores it encrypted in Android Keystore. It is never logged or backed up.</string>
+    <string name="model_details_token_input_label">Access token</string>
+    <string name="model_details_token_save">Verify &amp; save</string>
+    <string name="model_details_token_cancel">Cancel</string>
+
+    <string name="model_details_file_shards_format">%1$d shards</string>
+    <string name="model_details_file_incomplete">Incomplete shard set</string>
+    <string name="model_details_file_ram_estimate">Est. RAM: %1$s</string>
+    <string name="model_details_file_storage_req">Storage needed: %1$s</string>
+    <string name="model_details_inspect_header">Inspect GGUF header (64 KB)</string>
+    <string name="model_details_inspecting_header">Inspecting header…</string>
+    <string name="model_details_header_verified">GGUF v%1$d header inspected: %2$s, %3$s ctx, %4$s layers</string>
+    <string name="model_details_download_cta">Download (%1$s)</string>
+    <string name="model_details_downloaded_badge">Downloaded</string>
+    <string name="model_details_open_library">Open in Library</string>
+    <string name="model_details_open_downloads">Open Downloads</string>
+    <string name="model_details_pause">Pause</string>
+    <string name="model_details_resume">Resume</string>
+    <string name="model_details_retry">Retry</string>
+    <string name="model_details_cancel">Cancel</string>
+    <string name="model_details_download_unsupported">Unsupported on this device</string>
+    <string name="model_details_confirm_download_title">Confirm model download</string>
+    <string name="model_details_confirm_license_body">This model uses the %1$s license (%2$s). Make sure your intended use complies with its terms.</string>
+    <string name="model_details_confirm_compat_body">Estimated device compatibility is %1$s: this file may run slowly or exceed comfortable memory.</string>
+    <string name="model_details_confirm_download_action">Start download</string>
+    <string name="model_details_confirm_download_cancel">Cancel</string>
+    <string name="model_details_no_gguf_title">No runnable GGUF files found</string>
+    <string name="model_details_no_gguf_body">This repository revision does not expose standalone GGUF model files, or access is restricted until you configure a token.</string>
+
+    <string name="model_details_card_empty_title">No model card available</string>
+    <string name="model_details_card_empty_body">This repository does not include a README.md file or it could not be fetched yet.</string>
+    <string name="model_details_card_sanitized_note">Sanitized view: raw HTML, scripts, and remote images are stripped for privacy and safety.</string>
+    <string name="model_details_card_truncated_note">Model card truncated for display. Open on Hugging Face to read the full document.</string>
+</resources>

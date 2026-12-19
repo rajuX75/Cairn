@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_analyze_cta">Analyze my device</string>
+    <string name="onboarding_privacy_footer">No account · No telemetry · No cloud fallback</string>
+
+    <string name="onboarding_page1_eyebrow">01 · PRIVATE</string>
+    <string name="onboarding_page1_title">Your prompts never leave your phone</string>
+    <string name="onboarding_page1_body">Cairn runs open-source GGUF models directly on your device. Conversations, models, and settings stay in local storage under your control.</string>
+
+    <string name="onboarding_page2_eyebrow">02 · OFFLINE</string>
+    <string name="onboarding_page2_title">Download once. Chat anywhere.</string>
+    <string name="onboarding_page2_body">After downloading a verified model file, inference works completely offline — including airplane mode and weak connections.</string>
+
+    <string name="onboarding_page3_eyebrow">03 · HONEST</string>
+    <string name="onboarding_page3_title">Know what fits before you download</string>
+    <string name="onboarding_page3_body">Cairn inspects your available RAM, free storage, and CPU instructions to give transparent compatibility estimates rather than guesses.</string>
+
+    <!-- Device Analysis screen -->
+    <string name="device_analysis_title">Device analysis</string>
+    <string name="device_analysis_subtitle">Measured directly from your hardware</string>
+    <string name="device_analysis_loading">Inspecting memory, storage, and CPU capabilities…</string>
+    <string name="device_analysis_rerun">Re-run check</string>
+    <string name="device_analysis_continue">Continue to Cairn</string>
+    <string name="device_analysis_continue_anyway">Continue without hardware profile</string>
+    <string name="device_analysis_done">Done</string>
+    <string name="device_analysis_back_cd">Navigate back</string>
+
+    <string name="device_tier_card_title">Estimated capability tier</string>
+    <string name="device_tier_entry">Entry tier</string>
+    <string name="device_tier_mid">Mid tier</string>
+    <string name="device_tier_high">High tier</string>
+    <string name="device_tier_recommended_label">Suggested starter class</string>
+    <string name="device_tier_entry_summary">Best suited for compact 1B–2B quantized models with modest context windows.</string>
+    <string name="device_tier_mid_summary">Well balanced for 1B–3B Q4_K_M models with responsive local generation.</string>
+    <string name="device_tier_high_summary">Capable of 7B–8B Q4_K_M models and longer local context windows.</string>
+
+    <string name="device_section_memory">Memory</string>
+    <string name="device_metric_total_ram">Total RAM</string>
+    <string name="device_metric_available_ram">Available now</string>
+    <string name="device_metric_memory_pressure">Memory pressure</string>
+    <string name="device_pressure_normal">Normal</string>
+    <string name="device_pressure_low">Low memory state</string>
+
+    <string name="device_section_storage">App-private storage</string>
+    <string name="device_metric_free_storage">Free storage</string>
+    <string name="device_metric_total_storage">Total volume</string>
+
+    <string name="device_section_cpu">Processor &amp; ABI</string>
+    <string name="device_metric_device">Device</string>
+    <string name="device_metric_android">Android</string>
+    <string name="device_metric_soc">SoC / Hardware</string>
+    <string name="device_metric_abi">Supported ABIs</string>
+    <string name="device_metric_cores">CPU cores</string>
+    <string name="device_metric_cpu_ext">CPU extensions</string>
+    <string name="device_arm64_supported">arm64-v8a ready</string>
+    <string name="device_arm64_missing">Non-ARM64 ABI</string>
+
+    <string name="device_section_backends">Compute backends &amp; thermal</string>
+    <string name="device_metric_cpu_backend">CPU (llama.cpp)</string>
+    <string name="device_metric_vulkan">Vulkan (experimental)</string>
+    <string name="device_metric_nnapi">NNAPI</string>
+    <string name="device_metric_thermal">Thermal status</string>
+    <string name="device_value_available">Available</string>
+    <string name="device_value_unavailable">Unavailable</string>
+    <string name="device_value_experimental_off">Detected · off by default</string>
+    <string name="device_partial_probe_notice">Some hardware probes were restricted by Android security policies. Conservative estimates are shown.</string>
+</resources>

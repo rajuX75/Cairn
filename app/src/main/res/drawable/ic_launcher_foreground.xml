@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Bottom stone (Granite) -->
+    <path
+        android:fillColor="#FF4A5362"
+        android:pathData="M35,64 L73,64 C77.4,64 81,67.6 81,72 C81,76.4 77.4,80 73,80 L35,80 C30.6,80 27,76.4 27,72 C27,67.6 30.6,64 35,64 Z" />
+    <!-- Middle stone (Mist Slate) -->
+    <path
+        android:fillColor="#FF8E98A8"
+        android:pathData="M40.5,46 L67.5,46 C71.6,46 75,49.4 75,53.5 C75,57.6 71.6,61 67.5,61 L40.5,61 C36.4,61 33,57.6 33,53.5 C33,49.4 36.4,46 40.5,46 Z" />
+    <!-- Top offset stone (Ember) -->
+    <path
+        android:fillColor="#FFE8743B"
+        android:pathData="M50,28 L65,28 C68.9,28 72,31.1 72,35 C72,38.9 68.9,42 65,42 L50,42 C46.1,42 43,38.9 43,35 C43,31.1 46.1,28 50,28 Z" />
+</vector>

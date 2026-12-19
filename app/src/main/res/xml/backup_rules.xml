@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Never back up Hugging Face tokens, encrypted credentials, or multi-GB local model files -->
+    <exclude domain="sharedpref" path="cairn_secure_prefs.xml" />
+    <exclude domain="file" path="models" />
+    <exclude domain="file" path="downloads" />
+    <exclude domain="database" path="cairn.db" />
+</full-backup-content>

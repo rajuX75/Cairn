@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="explore_title">Explore models</string>
+    <string name="explore_search_placeholder">Search GGUF models on Hugging Face</string>
+    <string name="explore_search_clear_cd">Clear search</string>
+    <string name="explore_hardware_profile_cd">Open device hardware profile</string>
+    <string name="explore_sort_cd">Sort models</string>
+    <string name="explore_sort_downloads">Most downloaded</string>
+    <string name="explore_sort_trending">Trending</string>
+    <string name="explore_sort_likes">Most liked</string>
+    <string name="explore_sort_recent">Recently updated</string>
+
+    <string name="explore_filter_compat_all">All ratings</string>
+    <string name="explore_filter_compat_compatible">Compatible</string>
+    <string name="explore_filter_compat_best">Excellent / Good</string>
+
+    <string name="explore_filter_params_any">Any size</string>
+    <string name="explore_filter_params_under_2b">&lt; 2B</string>
+    <string name="explore_filter_params_2b_4b">2B–4B</string>
+    <string name="explore_filter_params_4b_8b">4B–8B</string>
+    <string name="explore_filter_params_over_8b">8B+</string>
+
+    <string name="explore_offline_banner">Showing cached catalog offline. Reconnect to refresh Hugging Face listings.</string>
+    <string name="explore_estimate_banner">Compatibility badges are hardware estimates based on your device profile.</string>
+    <string name="explore_gated_badge">Gated</string>
+    <string name="explore_downloads_format">%1$s downloads</string>
+    <string name="explore_likes_format">%1$s likes</string>
+    <string name="explore_params_format">~%1$s params</string>
+    <string name="explore_load_more">Load more models</string>
+    <string name="explore_load_more_offline">Offline — reconnect to load more</string>
+    <string name="explore_loading">Fetching GGUF models from Hugging Face…</string>
+    <string name="explore_empty_title">No matching GGUF models</string>
+    <string name="explore_empty_description">Try clearing a size or compatibility filter, or search for a family such as Qwen, Llama, Gemma, or Phi.</string>
+    <string name="explore_reset_filters_cta">Reset filters</string>
+</resources>

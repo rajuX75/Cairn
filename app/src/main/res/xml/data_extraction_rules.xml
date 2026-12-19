@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="cairn_secure_prefs.xml" />
+        <exclude domain="file" path="models" />
+        <exclude domain="file" path="downloads" />
+        <exclude domain="database" path="cairn.db" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="cairn_secure_prefs.xml" />
+        <exclude domain="file" path="models" />
+        <exclude domain="file" path="downloads" />
+    </device-transfer>
+</data-extraction-rules>

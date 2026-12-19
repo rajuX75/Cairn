@@ -1,0 +1,483 @@
+name: Cairn CI & Release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      release_type:
+        description: 'Release channel to publish'
+        required: true
+        type: choice
+        default: prerelease
+        options:
+          - prerelease
+          - release
+      tag_name:
+        description: 'Optional custom release tag (leave blank to auto-generate)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  JAVA_VERSION: '17'
+  CMAKE_VERSION: '3.22.1'
+  LLAMA_CPP_TAG: 'b5120'
+  LLAMA_CPP_COMMIT: 'e8a62631b3b05bcf2ad0e0c686881a9f3e3f03ca'
+  LLAMA_CPP_DIR: 'inference/llamacpp/src/main/cpp/third_party/llama.cpp'
+
+jobs:
+  verify:
+    name: Verify (Style, Tests, Lint & Debug APK)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Ensure gradlew is executable
+        run: chmod +x gradlew
+
+      - name: Cache vendored llama.cpp (${{ env.LLAMA_CPP_TAG }})
+        id: cache-llamacpp
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.LLAMA_CPP_DIR }}
+          key: llamacpp-${{ env.LLAMA_CPP_TAG }}-${{ env.LLAMA_CPP_COMMIT }}
+
+      - name: Vendor pinned llama.cpp if missing
+        if: steps.cache-llamacpp.outputs.cache-hit != 'true'
+        run: |
+          if [ ! -f "$LLAMA_CPP_DIR/CMakeLists.txt" ] || [ ! -f "$LLAMA_CPP_DIR/include/llama.h" ]; then
+            echo "Fetching pinned llama.cpp $LLAMA_CPP_TAG ($LLAMA_CPP_COMMIT)..."
+            rm -rf "$LLAMA_CPP_DIR"
+            mkdir -p "$(dirname "$LLAMA_CPP_DIR")"
+            git clone --depth 1 --branch "$LLAMA_CPP_TAG" https://github.com/ggml-org/llama.cpp.git "$LLAMA_CPP_DIR"
+            ACTUAL_SHA="$(git -C "$LLAMA_CPP_DIR" rev-parse HEAD)"
+            if [ "$ACTUAL_SHA" != "$LLAMA_CPP_COMMIT" ]; then
+              echo "::error::llama.cpp commit mismatch! Expected $LLAMA_CPP_COMMIT, got $ACTUAL_SHA"
+              exit 1
+            fi
+            rm -rf "$LLAMA_CPP_DIR/.git"
+          else
+            echo "Using vendored llama.cpp already present in repository."
+          fi
+
+      - name: Ensure Android SDK CMake ${{ env.CMAKE_VERSION }}
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$SDK_ROOT/cmake/$CMAKE_VERSION" ]; then
+            yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+            "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "cmake;$CMAKE_VERSION"
+          fi
+
+      - name: Provision debug keystore for debugConfig signing
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            echo "Decoding DEBUG_KEYSTORE_BASE64 secret to debug.keystore"
+            printf '%s' "$DEBUG_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > debug.keystore
+          elif [ -f debug.keystore.base64 ]; then
+            echo "Decoding committed debug.keystore.base64 to debug.keystore"
+            tr -d '[:space:]' < debug.keystore.base64 | base64 --decode > debug.keystore
+          else
+            echo "Generating ephemeral debug.keystore matching debugConfig"
+            keytool -genkeypair -noprompt \
+              -keystore debug.keystore \
+              -storepass android \
+              -keypass android \
+              -alias androiddebugkey \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          keytool -list -keystore debug.keystore -storepass android -alias androiddebugkey </dev/null >/dev/null
+
+      - name: Run ktlintCheck and detekt
+        run: ./gradlew ktlintCheck detekt --max-workers=2 --no-daemon --stacktrace
+
+      - name: Run JVM & Robolectric unit tests
+        run: ./gradlew :domain:test :inference:api:test testDebugUnitTest --max-workers=2 --no-daemon --stacktrace
+
+      - name: Build native llama.cpp (CAIRN_HAS_LLAMA_CPP=1) & Debug APK
+        run: ./gradlew :inference:llamacpp:externalNativeBuildDebug :app:assembleDebug --max-workers=2 --no-daemon --stacktrace
+
+      - name: Run Android Lint
+        run: ./gradlew :app:lintDebug --max-workers=2 --no-daemon --stacktrace
+
+      - name: Verify Debug APK & upload artifact
+        id: debug-apk
+        run: |
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$APK_PATH"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          APKSIGNER="$(ls -1d "$SDK_ROOT"/build-tools/*/apksigner | sort -V | tail -n1)"
+          "$APKSIGNER" verify --print-certs "$APK_PATH"
+          mkdir -p dist-debug
+          cp "$APK_PATH" dist-debug/Cairn-debug.apk
+          (cd dist-debug && sha256sum Cairn-debug.apk > Cairn-debug.apk.sha256)
+
+      - name: Upload Debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cairn-debug-apk
+          path: dist-debug/*
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Upload reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cairn-ci-reports
+          path: |
+            **/build/reports/tests/**
+            **/build/reports/lint-results-*.html
+            **/build/reports/detekt/**
+            **/build/reports/ktlint/**
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Clean up temporary debug keystore
+        if: always()
+        run: rm -f debug.keystore
+
+  release:
+    name: Build, Sign & Publish GitHub Release
+    needs: verify
+    if: >-
+      github.event_name == 'push' &&
+      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) ||
+      github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Ensure gradlew is executable
+        run: chmod +x gradlew
+
+      - name: Cache vendored llama.cpp (${{ env.LLAMA_CPP_TAG }})
+        id: cache-llamacpp
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.LLAMA_CPP_DIR }}
+          key: llamacpp-${{ env.LLAMA_CPP_TAG }}-${{ env.LLAMA_CPP_COMMIT }}
+
+      - name: Vendor pinned llama.cpp if missing
+        if: steps.cache-llamacpp.outputs.cache-hit != 'true'
+        run: |
+          if [ ! -f "$LLAMA_CPP_DIR/CMakeLists.txt" ] || [ ! -f "$LLAMA_CPP_DIR/include/llama.h" ]; then
+            echo "Fetching pinned llama.cpp $LLAMA_CPP_TAG ($LLAMA_CPP_COMMIT)..."
+            rm -rf "$LLAMA_CPP_DIR"
+            mkdir -p "$(dirname "$LLAMA_CPP_DIR")"
+            git clone --depth 1 --branch "$LLAMA_CPP_TAG" https://github.com/ggml-org/llama.cpp.git "$LLAMA_CPP_DIR"
+            ACTUAL_SHA="$(git -C "$LLAMA_CPP_DIR" rev-parse HEAD)"
+            if [ "$ACTUAL_SHA" != "$LLAMA_CPP_COMMIT" ]; then
+              echo "::error::llama.cpp commit mismatch! Expected $LLAMA_CPP_COMMIT, got $ACTUAL_SHA"
+              exit 1
+            fi
+            rm -rf "$LLAMA_CPP_DIR/.git"
+          fi
+
+      - name: Ensure Android SDK CMake ${{ env.CMAKE_VERSION }}
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$SDK_ROOT/cmake/$CMAKE_VERSION" ]; then
+            yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+            "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "cmake;$CMAKE_VERSION"
+          fi
+
+      - name: Resolve version metadata and release channel
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          REF_PATH: ${{ github.ref }}
+          INPUT_RELEASE_TYPE: ${{ github.event.inputs.release_type }}
+          INPUT_TAG_NAME: ${{ github.event.inputs.tag_name }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          VERSION_NAME="$(grep -oE 'versionName[[:space:]]*=[[:space:]]*"[^"]+"' app/build.gradle.kts | head -n1 | sed -E 's/.*"([^"]+)"/\1/')"
+          VERSION_CODE="$(grep -oE 'versionCode[[:space:]]*=[[:space:]]*[0-9]+' app/build.gradle.kts | head -n1 | grep -oE '[0-9]+')"
+          VERSION_NAME="${VERSION_NAME:-0.0.0}"
+          VERSION_CODE="${VERSION_CODE:-1}"
+
+          if [[ "$REF_PATH" == refs/tags/v* ]]; then
+            TAG_NAME="$REF_NAME"
+            IS_PRERELEASE="false"
+            MAKE_LATEST="true"
+            RELEASE_TITLE="Cairn $TAG_NAME"
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ -n "$INPUT_TAG_NAME" ]; then
+              TAG_NAME="$INPUT_TAG_NAME"
+            elif [ "$INPUT_RELEASE_TYPE" = "release" ]; then
+              TAG_NAME="v${VERSION_NAME}"
+            else
+              TAG_NAME="v${VERSION_NAME}-build.${RUN_NUMBER}"
+            fi
+            if [ "$INPUT_RELEASE_TYPE" = "release" ]; then
+              IS_PRERELEASE="false"
+              MAKE_LATEST="true"
+              RELEASE_TITLE="Cairn $TAG_NAME"
+            else
+              IS_PRERELEASE="true"
+              MAKE_LATEST="false"
+              RELEASE_TITLE="Cairn $TAG_NAME (Pre-release)"
+            fi
+          else
+            TAG_NAME="v${VERSION_NAME}-build.${RUN_NUMBER}"
+            IS_PRERELEASE="true"
+            MAKE_LATEST="false"
+            RELEASE_TITLE="Cairn $TAG_NAME (Dev Build)"
+          fi
+
+          {
+            echo "version_name=$VERSION_NAME"
+            echo "version_code=$VERSION_CODE"
+            echo "tag_name=$TAG_NAME"
+            echo "is_prerelease=$IS_PRERELEASE"
+            echo "make_latest=$MAKE_LATEST"
+            echo "release_title=$RELEASE_TITLE"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Provision debug keystore
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            printf '%s' "$DEBUG_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > debug.keystore
+          elif [ -f debug.keystore.base64 ]; then
+            tr -d '[:space:]' < debug.keystore.base64 | base64 --decode > debug.keystore
+          else
+            keytool -genkeypair -noprompt \
+              -keystore debug.keystore \
+              -storepass android \
+              -keypass android \
+              -alias androiddebugkey \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Configure release signing keystore
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          RELEASE_KS="$RUNNER_TEMP/cairn-release.jks"
+          rm -f "$RELEASE_KS"
+
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "Production signing secrets detected; configuring release keystore."
+            printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$RELEASE_KS"
+
+            TARGET_ALIAS="${KEY_ALIAS:-upload}"
+            if ! keytool -list -keystore "$RELEASE_KS" -storepass "$STORE_PASSWORD" -alias upload </dev/null >/dev/null 2>&1; then
+              echo "Aliasing temporary runner keystore copy from '$TARGET_ALIAS' to 'upload' to match Gradle signingConfigs."
+              keytool -changealias \
+                -alias "$TARGET_ALIAS" \
+                -destalias upload \
+                -keystore "$RELEASE_KS" \
+                -storepass "$STORE_PASSWORD" \
+                -keypass "$KEY_PASSWORD" </dev/null
+            fi
+
+            echo "keystore_path=$RELEASE_KS" >> "$GITHUB_OUTPUT"
+            echo "mode=production" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Production secrets (KEYSTORE_BASE64, STORE_PASSWORD, KEY_PASSWORD) are not set. Signing release APK with consistent test certificate (debug.keystore)."
+            cp debug.keystore "$RELEASE_KS"
+            keytool -changealias \
+              -alias androiddebugkey \
+              -destalias upload \
+              -keystore "$RELEASE_KS" \
+              -storepass android \
+              -keypass android </dev/null
+
+            echo "keystore_path=$RELEASE_KS" >> "$GITHUB_OUTPUT"
+            echo "mode=test" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build signed Release (arm64-v8a) and Universal Debug APKs
+        env:
+          KEYSTORE_PATH: ${{ steps.signing.outputs.keystore_path }}
+          SIGNING_MODE: ${{ steps.signing.outputs.mode }}
+          PROD_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          PROD_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ "$SIGNING_MODE" = "production" ]; then
+            export STORE_PASSWORD="$PROD_STORE_PASSWORD"
+            export KEY_PASSWORD="$PROD_KEY_PASSWORD"
+          else
+            export STORE_PASSWORD="android"
+            export KEY_PASSWORD="android"
+          fi
+          ./gradlew :app:assembleRelease :app:assembleDebug --max-workers=2 --no-daemon --stacktrace
+
+      - name: Package, verify signatures & generate SHA-256 checksums
+        id: pkg
+        env:
+          TAG_NAME: ${{ steps.meta.outputs.tag_name }}
+          SIGNING_MODE: ${{ steps.signing.outputs.mode }}
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          APKSIGNER="$(ls -1d "$SDK_ROOT"/build-tools/*/apksigner | sort -V | tail -n1)"
+
+          rm -rf dist-release
+          mkdir -p dist-release
+
+          if [ "$SIGNING_MODE" = "production" ]; then
+            REL_NAME="Cairn-${TAG_NAME}-arm64-v8a.apk"
+          else
+            REL_NAME="Cairn-${TAG_NAME}-arm64-v8a-test-signed.apk"
+          fi
+          DBG_NAME="Cairn-${TAG_NAME}-universal-debug.apk"
+
+          cp app/build/outputs/apk/release/app-release.apk "dist-release/${REL_NAME}"
+          cp app/build/outputs/apk/debug/app-debug.apk "dist-release/${DBG_NAME}"
+
+          echo "=== Verifying $REL_NAME ==="
+          "$APKSIGNER" verify --verbose --print-certs "dist-release/${REL_NAME}"
+          echo "=== Verifying $DBG_NAME ==="
+          "$APKSIGNER" verify --verbose --print-certs "dist-release/${DBG_NAME}"
+
+          (cd dist-release && sha256sum "${REL_NAME}" "${DBG_NAME}" > SHA256SUMS.txt)
+          cat dist-release/SHA256SUMS.txt
+
+          REL_SIZE="$(du -h "dist-release/${REL_NAME}" | cut -f1)"
+          DBG_SIZE="$(du -h "dist-release/${DBG_NAME}" | cut -f1)"
+          {
+            echo "rel_name=$REL_NAME"
+            echo "dbg_name=$DBG_NAME"
+            echo "rel_size=$REL_SIZE"
+            echo "dbg_size=$DBG_SIZE"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Generate release notes & workflow summary
+        env:
+          TAG_NAME: ${{ steps.meta.outputs.tag_name }}
+          VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+          VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+          SIGNING_MODE: ${{ steps.signing.outputs.mode }}
+          REL_NAME: ${{ steps.pkg.outputs.rel_name }}
+          DBG_NAME: ${{ steps.pkg.outputs.dbg_name }}
+          REL_SIZE: ${{ steps.pkg.outputs.rel_size }}
+          DBG_SIZE: ${{ steps.pkg.outputs.dbg_size }}
+        run: |
+          PREV_TAG="$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || true)"
+          if [ -n "$PREV_TAG" ]; then
+            CHANGELOG="$(git log "${PREV_TAG}..HEAD" --pretty=format:'- %s (%h)' --no-merges | head -n 40)"
+          else
+            CHANGELOG="$(git log -n 15 --pretty=format:'- %s (%h)' --no-merges)"
+          fi
+
+          if [ "$SIGNING_MODE" = "production" ]; then
+            SIGNING_SECTION="✅ **Signed with production release keystore** (verified with \`apksigner\`). Ready for direct install and distribution."
+          else
+            SIGNING_SECTION="⚠️ **Signed with Cairn's consistent test certificate** (\`debug.keystore\`). Safe for personal testing and updates across CI builds. To switch to your own production release key automatically, add these repository secrets under **Settings → Secrets and variables → Actions**:
+          - \`KEYSTORE_BASE64\` — Base64-encoded \`.jks\` / \`.keystore\` file
+          - \`STORE_PASSWORD\` — keystore password
+          - \`KEY_PASSWORD\` — key password
+          - \`KEY_ALIAS\` *(optional, defaults to \`upload\`)*"
+          fi
+
+          CHECKSUMS="$(cat dist-release/SHA256SUMS.txt)"
+
+          cat > "$RUNNER_TEMP/release-notes.md" <<EOF
+          ## Cairn ${TAG_NAME}
+
+          Offline-first Android chat powered by on-device \`llama.cpp\` (\`${LLAMA_CPP_TAG}\`, commit \`${LLAMA_CPP_COMMIT}\`, \`CAIRN_HAS_LLAMA_CPP=1\`).
+
+          - **Version:** \`${VERSION_NAME}\` (code \`${VERSION_CODE}\`)
+          - **Native engine:** \`llama.cpp ${LLAMA_CPP_TAG}\` (strictly offline, zero network backends)
+          - **Minimum Android:** Android 9.0 (API 28)
+
+          ### Signing Status
+          ${SIGNING_SECTION}
+
+          ### Downloads
+          | APK | Purpose | Size |
+          | --- | --- | --- |
+          | \`${REL_NAME}\` | Primary phone build (\`arm64-v8a\`) | ${REL_SIZE} |
+          | \`${DBG_NAME}\` | Emulator & debug build (\`arm64-v8a\` + \`x86_64\`) | ${DBG_SIZE} |
+
+          ### SHA-256 Checksums
+          \`\`\`text
+          ${CHECKSUMS}
+          \`\`\`
+
+          ### Changes
+          ${CHANGELOG}
+          EOF
+
+          cat "$RUNNER_TEMP/release-notes.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Release APKs artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cairn-release-apks-${{ steps.meta.outputs.tag_name }}
+          path: dist-release/*
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag_name }}
+          name: ${{ steps.meta.outputs.release_title }}
+          body_path: ${{ runner.temp }}/release-notes.md
+          prerelease: ${{ steps.meta.outputs.is_prerelease }}
+          make_latest: ${{ steps.meta.outputs.make_latest }}
+          generate_release_notes: false
+          fail_on_unmatched_files: true
+          files: |
+            dist-release/*.apk
+            dist-release/SHA256SUMS.txt
+
+      - name: Clean up temporary keystores and secrets
+        if: always()
+        run: rm -f "$RUNNER_TEMP/cairn-release.jks" "$RUNNER_TEMP/release-notes.md" debug.keystore

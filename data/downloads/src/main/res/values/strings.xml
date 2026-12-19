@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_channel_name">Model Downloads</string>
+    <string name="download_channel_description">Resumable offline GGUF model transfers and verification</string>
+    <string name="download_notification_title">Downloading %1$s</string>
+    <string name="download_notification_preparing">Preparing download…</string>
+    <string name="download_notification_verifying">Verifying SHA-256 checksum for %1$s…</string>
+    <string name="download_notification_progress">%1$s / %2$s (%3$d%%)</string>
+</resources>

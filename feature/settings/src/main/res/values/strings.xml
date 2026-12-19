@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_back_cd">Navigate back</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="settings_theme_dark">Dark (Basalt)</string>
+    <string name="settings_theme_light">Light (Chalk)</string>
+    <string name="settings_theme_system">System</string>
+
+    <string name="settings_section_downloads">Downloads &amp; storage</string>
+    <string name="settings_wifi_only_title">Wi-Fi only downloads</string>
+    <string name="settings_wifi_only_subtitle">Prevent large multi-GB GGUF transfers on mobile data.</string>
+    <string name="settings_open_downloads_cta">Open Downloads queue</string>
+    <string name="settings_open_storage_cta">Open Storage manager</string>
+
+    <string name="settings_section_runtime">Local runtime</string>
+    <string name="settings_idle_unload_label">Unload idle model after</string>
+    <string name="settings_idle_5m">5 min</string>
+    <string name="settings_idle_10m">10 min</string>
+    <string name="settings_idle_30m">30 min</string>
+    <string name="settings_battery_throttle_title">Battery saver throttling</string>
+    <string name="settings_battery_throttle_subtitle">Cap local runtime threads to 2 below 15% battery or when Android Battery Saver is on.</string>
+
+    <string name="settings_section_hardware">Hardware profile</string>
+    <string name="settings_device_analysis_cta">Open device analysis</string>
+    <string name="settings_diagnostics_cta">Diagnostics, benchmarks &amp; crash log</string>
+
+    <string name="settings_section_hf">Hugging Face access</string>
+    <string name="settings_hf_subtitle">Optional read-only token for gated models and higher API limits. Stored encrypted in Android Keystore and never logged or backed up.</string>
+    <string name="settings_hf_status_not_set">No token configured</string>
+    <string name="settings_hf_status_connected">Connected as %1$s</string>
+    <string name="settings_hf_add_token">Add token</string>
+    <string name="settings_hf_replace_token">Replace token</string>
+    <string name="settings_hf_remove_token">Remove</string>
+    <string name="settings_hf_dialog_title">Hugging Face access token</string>
+    <string name="settings_hf_dialog_body">Paste a read-only Hugging Face token (hf_…). Cairn verifies it with Hugging Face before encrypting it in Android Keystore.</string>
+    <string name="settings_hf_dialog_label">Access token</string>
+    <string name="settings_hf_dialog_save">Verify &amp; save</string>
+    <string name="settings_hf_dialog_cancel">Cancel</string>
+    <string name="settings_hf_offline_note">Offline — token verification requires internet. Saved tokens can still be removed locally.</string>
+
+    <string name="settings_section_data">Local data &amp; privacy</string>
+    <string name="settings_data_subtitle">Clear cached Hugging Face catalog metadata or permanently erase local conversation history without affecting installed GGUF files.</string>
+    <string name="settings_clear_cache_cta">Clear cached catalog</string>
+    <string name="settings_wipe_conversations_cta">Wipe all conversations</string>
+    <string name="settings_clear_cache_dialog_title">Clear cached Hugging Face catalog?</string>
+    <string name="settings_clear_cache_dialog_body">Removes cached Explore search results and model cards. Installed GGUF models, downloads, and chat history are kept intact.</string>
+    <string name="settings_clear_cache_confirm">Clear cache</string>
+    <string name="settings_wipe_conversations_dialog_title">Wipe all local conversations?</string>
+    <string name="settings_wipe_conversations_dialog_body">Permanently deletes every conversation, message branch, and full-text search index from this device. Installed GGUF models and prompt presets remain untouched.</string>
+    <string name="settings_wipe_conversations_confirm">Wipe all</string>
+    <string name="settings_wipe_cancel">Cancel</string>
+    <string name="settings_notice_cache_cleared">Cached Hugging Face catalog cleared. Installed models and downloads kept.</string>
+    <string name="settings_notice_conversations_wiped">All local conversations and search indexes wiped.</string>
+
+    <string name="settings_section_about">About</string>
+    <string name="settings_open_about_cta">About &amp; licenses</string>
+
+    <string name="settings_privacy_note">Cairn stores all settings and conversations locally. No account, no ads, and zero cloud inference.</string>
+
+    <!-- Diagnostics & Optimization Screen -->
+    <string name="diagnostics_title">Diagnostics &amp; Optimization</string>
+    <string name="diagnostics_back_cd">Navigate back</string>
+    <string name="diagnostics_refresh_cd">Refresh diagnostics</string>
+    <string name="diagnostics_memory_title">Memory footprint</string>
+    <string name="diagnostics_memory_target_ok">Within 150 MB idle target</string>
+    <string name="diagnostics_memory_target_high">Above 150 MB idle target</string>
+    <string name="diagnostics_memory_app_row">App footprint</string>
+    <string name="diagnostics_memory_jvm_row">JVM heap</string>
+    <string name="diagnostics_memory_native_row">Native heap</string>
+    <string name="diagnostics_memory_avail_row">System available</string>
+    <string name="diagnostics_memory_trim_cta">Trim transient caches</string>
+    <string name="diagnostics_memory_trim_done">Transient caches trimmed cleanly.</string>
+
+    <string name="diagnostics_battery_title">Battery &amp; thermal guard</string>
+    <string name="diagnostics_battery_level_row">Battery level</string>
+    <string name="diagnostics_battery_charging">Charging</string>
+    <string name="diagnostics_battery_discharging">On battery</string>
+    <string name="diagnostics_battery_saver_row">Android Battery Saver</string>
+    <string name="diagnostics_battery_thermal_row">Thermal status</string>
+    <string name="diagnostics_battery_guard_row">Thread optimization</string>
+    <string name="diagnostics_on">Active</string>
+    <string name="diagnostics_off">Off</string>
+    <string name="diagnostics_standby">Standby (max perf)</string>
+
+    <string name="diagnostics_benchmarks_title">Matrix calibration &amp; benchmarks</string>
+    <string name="diagnostics_calibration_badge">%1$d / %2$d matrix cases calibrated (%3$d%%)</string>
+    <string name="diagnostics_avg_speed_row">Average generation speed</string>
+    <string name="diagnostics_median_ttft_row">Median TTFT (target &lt; 5000 ms)</string>
+    <string name="diagnostics_benchmarks_empty">No benchmark runs recorded yet. Open a loaded model’s runtime card and tap Run quick benchmark.</string>
+    <string name="diagnostics_benchmark_row_value">%1$.1f tok/s • %2$d ms TTFT</string>
+    <string name="diagnostics_clear_benchmarks_cta">Clear benchmark history</string>
+
+    <string name="diagnostics_crashes_title">Local redacted crash log</string>
+    <string name="diagnostics_crashes_subtitle">Stored strictly on-device with Hugging Face tokens, authorization headers, and emails scrubbed. Zero automatic uploads.</string>
+    <string name="diagnostics_crashes_empty">No local crashes recorded.</string>
+    <string name="diagnostics_copy_bundle_cta">Copy redacted bundle</string>
+    <string name="diagnostics_clear_crashes_cta">Clear crash logs</string>
+    <string name="diagnostics_bundle_copied_notice">Redacted diagnostic bundle copied to clipboard.</string>
+
+    <!-- About Screen (Screen 17) -->
+    <string name="about_title">About Cairn</string>
+    <string name="about_back_cd">Navigate back</string>
+    <string name="about_tagline">Offline-first local GGUF runner</string>
+    <string name="about_version_format">Version %1$s</string>
+    <string name="about_privacy_title">Privacy &amp; offline guarantee</string>
+    <string name="about_privacy_bullet_1">All language model inference runs strictly on-device in an isolated (:inference) process with zero network permissions or socket APIs.</string>
+    <string name="about_privacy_bullet_2">No remote LLM fallback, no analytics SDKs, no telemetry, and no ad trackers.</string>
+    <string name="about_privacy_bullet_3">Optional Hugging Face tokens are encrypted in Android Keystore, never logged, and excluded from cloud backups.</string>
+    <string name="about_licenses_title">Open-source attributions</string>
+    <string name="about_license_llamacpp_title">llama.cpp</string>
+    <string name="about_license_llamacpp_detail">MIT License • On-device GGUF inference runtime via JNI</string>
+    <string name="about_license_android_title">Android Jetpack, Material 3, Room, WorkManager, Hilt &amp; OkHttp</string>
+    <string name="about_license_android_detail">Apache License 2.0 • UI, local SQLite FTS4 storage, resumable downloads, and DI</string>
+    <string name="about_license_fonts_title">Sora, Inter &amp; JetBrains Mono</string>
+    <string name="about_license_fonts_detail">SIL Open Font License 1.1 • Bundled offline fonts (zero remote font fetches)</string>
+    <string name="about_license_models_title">Community GGUF models</string>
+    <string name="about_license_models_detail">Open weights and quantizations downloaded from Hugging Face remain governed by each model repository’s upstream license.</string>
+</resources>

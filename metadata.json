@@ -1,0 +1,6 @@
+{
+  "name": "Cairn",
+  "description": "Offline-first Android AI model marketplace and local GGUF chat runtime powered by llama.cpp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
