@@ -213,10 +213,7 @@ class ExploreViewModel @Inject constructor(
         }
     }
 
-    private fun sortModelsForDisplay(
-        items: List<ModelSummary>,
-        compatibleFirst: Boolean,
-    ): List<ModelSummary> {
+    private fun sortModelsForDisplay(items: List<ModelSummary>, compatibleFirst: Boolean): List<ModelSummary> {
         if (!compatibleFirst) return items
         return items.sortedBy { CompatibilityEvaluator.rankOf(it.bestCompatibility) }
     }

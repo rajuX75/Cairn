@@ -1,3 +1,5 @@
+@file:Suppress("MatchingDeclarationName")
+
 package com.cairn.feature.chat
 
 import androidx.compose.foundation.background

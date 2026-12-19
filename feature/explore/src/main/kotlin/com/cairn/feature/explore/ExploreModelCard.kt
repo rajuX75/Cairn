@@ -593,31 +593,34 @@ internal fun ExploreLoadingSkeleton(count: Int = 3) {
     }
 }
 
+private val MODEL_FAMILY_PATTERNS: List<Pair<List<String>, String>> = listOf(
+    listOf("qwen3") to "Qwen 3",
+    listOf("qwen2.5", "qwen2-5") to "Qwen 2.5",
+    listOf("qwen") to "Qwen",
+    listOf("llama-3.2", "llama3.2") to "Llama 3.2",
+    listOf("llama-3.1", "llama3.1") to "Llama 3.1",
+    listOf("llama-3", "llama3") to "Llama 3",
+    listOf("llama") to "Llama",
+    listOf("gemma-3", "gemma3") to "Gemma 3",
+    listOf("gemma-2", "gemma2") to "Gemma 2",
+    listOf("gemma") to "Gemma",
+    listOf("deepseek") to "DeepSeek",
+    listOf("phi-4", "phi4") to "Phi 4",
+    listOf("phi-3", "phi3") to "Phi 3",
+    listOf("mistral", "ministral") to "Mistral",
+    listOf("smollm") to "SmolLM",
+    listOf("granite") to "Granite",
+    listOf("internlm") to "InternLM",
+    listOf("olmo") to "OLMo",
+    listOf("glm") to "GLM",
+    listOf("minicpm") to "MiniCPM",
+)
+
 private fun detectModelFamily(model: ModelSummary): String? {
     val haystack = "${model.repoId} ${model.tags.joinToString(" ")}".lowercase(Locale.US)
-    return when {
-        "qwen3" in haystack -> "Qwen 3"
-        "qwen2.5" in haystack || "qwen2-5" in haystack -> "Qwen 2.5"
-        "qwen" in haystack -> "Qwen"
-        "llama-3.2" in haystack || "llama3.2" in haystack -> "Llama 3.2"
-        "llama-3.1" in haystack || "llama3.1" in haystack -> "Llama 3.1"
-        "llama-3" in haystack || "llama3" in haystack -> "Llama 3"
-        "llama" in haystack -> "Llama"
-        "gemma-3" in haystack || "gemma3" in haystack -> "Gemma 3"
-        "gemma-2" in haystack || "gemma2" in haystack -> "Gemma 2"
-        "gemma" in haystack -> "Gemma"
-        "deepseek" in haystack -> "DeepSeek"
-        "phi-4" in haystack || "phi4" in haystack -> "Phi 4"
-        "phi-3" in haystack || "phi3" in haystack -> "Phi 3"
-        "mistral" in haystack || "ministral" in haystack -> "Mistral"
-        "smollm" in haystack -> "SmolLM"
-        "granite" in haystack -> "Granite"
-        "internlm" in haystack -> "InternLM"
-        "olmo" in haystack -> "OLMo"
-        "glm" in haystack -> "GLM"
-        "minicpm" in haystack -> "MiniCPM"
-        else -> null
-    }
+    return MODEL_FAMILY_PATTERNS.firstOrNull { (tokens, _) ->
+        tokens.any { it in haystack }
+    }?.second
 }
 
 private fun detectModelRole(model: ModelSummary): String? {

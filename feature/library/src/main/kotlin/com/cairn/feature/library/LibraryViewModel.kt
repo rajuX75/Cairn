@@ -87,7 +87,10 @@ class LibraryViewModel @Inject constructor(
                 .collect { items ->
                     val sorted = items.sortedWith(
                         compareBy<InstalledModel>(
-                            { com.cairn.domain.compatibility.CompatibilityEvaluator.looksLikeAuxiliaryFileName(it.displayName) },
+                            {
+                                com.cairn.domain.compatibility.CompatibilityEvaluator
+                                    .looksLikeAuxiliaryFileName(it.displayName)
+                            },
                             { !it.isDefault },
                             { it.totalSizeBytes },
                         ),
