@@ -22,12 +22,10 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Sort
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Clear
 import androidx.compose.material.icons.outlined.CloudOff
-import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Explore
-import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CircularProgressIndicator
@@ -35,14 +33,16 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -59,22 +59,27 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.cairn.core.ui.components.CairnCard
 import com.cairn.core.ui.components.CairnEmptyState
 import com.cairn.core.ui.components.CairnErrorState
-import com.cairn.core.ui.components.CairnLoadingState
 import com.cairn.core.ui.components.LocalCairnBottomBarPadding
-import com.cairn.core.ui.components.CompatibilityBadge
 import com.cairn.core.ui.components.OfflineModeSheet
 import com.cairn.core.ui.components.OfflineNoticeBanner
 import com.cairn.core.ui.components.OfflineStatusChip
-import com.cairn.core.ui.theme.CairnMonoStyle
 import com.cairn.core.ui.theme.CairnThemeTokens
 import com.cairn.domain.model.CompatibilityFilter
+import com.cairn.domain.model.CompatibilityLabel
 import com.cairn.domain.model.ModelSort
-import com.cairn.domain.model.ModelSummary
 import com.cairn.domain.model.ParameterSizeFilter
-import java.util.Locale
+
+private val QUICK_MODEL_FAMILIES = listOf(
+    "Qwen",
+    "Llama",
+    "Gemma",
+    "Phi",
+    "Mistral",
+    "DeepSeek",
+    "SmolLM",
+)
 
 @Composable
 fun ExploreRoute(
@@ -103,6 +108,16 @@ fun ExploreScreen(
     var sortMenuExpanded by remember { mutableStateOf(false) }
     var showOfflineSheet by remember { mutableStateOf(false) }
 
+    val compatibleCount = remember(uiState.models) {
+        uiState.models.count {
+            it.bestCompatibility in setOf(
+                CompatibilityLabel.EXCELLENT,
+                CompatibilityLabel.GOOD,
+                CompatibilityLabel.LIMITED,
+            )
+        }
+    }
+
     Scaffold(
         modifier = modifier
             .fillMaxSize()
@@ -111,10 +126,17 @@ fun ExploreScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
-                        text = stringResource(R.string.explore_title),
-                        style = MaterialTheme.typography.titleLarge,
-                    )
+                    Column {
+                        Text(
+                            text = stringResource(R.string.explore_title),
+                            style = MaterialTheme.typography.titleLarge,
+                        )
+                        Text(
+                            text = stringResource(R.string.explore_subtitle),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 },
                 actions = {
                     if (uiState.isOffline) {
@@ -179,12 +201,23 @@ fun ExploreScreen(
                 contentPadding = PaddingValues(
                     start = 20.dp,
                     end = 20.dp,
-                    top = 12.dp,
-                    bottom = 12.dp + LocalCairnBottomBarPadding.current,
+                    top = 8.dp,
+                    bottom = 16.dp + LocalCairnBottomBarPadding.current,
                 ),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                item {
+                // Device fit hero strip
+                uiState.deviceProfile?.let { profile ->
+                    item(key = "device_fit_card") {
+                        ExploreDeviceFitCard(
+                            profile = profile,
+                            onOpenDeviceAnalysis = onOpenDeviceAnalysis,
+                        )
+                    }
+                }
+
+                // Modern pill search bar
+                item(key = "search_bar") {
                     OutlinedTextField(
                         value = uiState.searchText,
                         onValueChange = { onEvent(ExploreEvent.SearchChanged(it)) },
@@ -202,6 +235,7 @@ fun ExploreScreen(
                             Icon(
                                 imageVector = Icons.Outlined.Search,
                                 contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
                             )
                         },
                         trailingIcon = {
@@ -218,14 +252,38 @@ fun ExploreScreen(
                             }
                         },
                         singleLine = true,
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(20.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedContainerColor = MaterialTheme.colorScheme.surface,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                            focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        ),
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         keyboardActions = KeyboardActions(onSearch = { onEvent(ExploreEvent.SubmitSearch) }),
                     )
                 }
 
-                item {
+                // Quick 1-tap family pills
+                item(key = "quick_families") {
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        items(QUICK_MODEL_FAMILIES) { family ->
+                            val selected = uiState.searchText.trim().equals(family, ignoreCase = true)
+                            FilterChip(
+                                selected = selected,
+                                onClick = { onEvent(ExploreEvent.QuickFamilySelected(family)) },
+                                label = { Text(text = family) },
+                                shape = RoundedCornerShape(999.dp),
+                                modifier = Modifier.testTag("explore_family_${family.lowercase()}"),
+                            )
+                        }
+                    }
+                }
+
+                // Compatibility + Parameter size filters
+                item(key = "filter_rows") {
                     ExploreFilterRows(
+                        compatibleFirst = uiState.compatibleFirst,
                         selectedCompatibility = uiState.compatibilityFilter,
                         selectedParameterSize = uiState.parameterSize,
                         onEvent = onEvent,
@@ -233,7 +291,7 @@ fun ExploreScreen(
                 }
 
                 if (uiState.isOffline || uiState.fromCache) {
-                    item {
+                    item(key = "offline_banner") {
                         OfflineNoticeBanner(
                             message = stringResource(R.string.explore_offline_banner),
                             modifier = Modifier.testTag("explore_offline_banner"),
@@ -242,22 +300,36 @@ fun ExploreScreen(
                     }
                 }
 
-                item {
-                    Text(
-                        text = stringResource(R.string.explore_estimate_banner),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                // Results count + sort indicator + reset action
+                if (uiState.models.isNotEmpty() || uiState.hasActiveFilters) {
+                    item(key = "results_header") {
+                        ExploreResultsHeader(
+                            totalCount = uiState.models.size,
+                            compatibleCount = compatibleCount,
+                            sort = uiState.sort,
+                            hasActiveFilters = uiState.hasActiveFilters,
+                            onReset = { onEvent(ExploreEvent.ResetFilters) },
+                            onOpenSort = { sortMenuExpanded = true },
+                        )
+                    }
+                } else {
+                    item(key = "estimate_hint") {
+                        Text(
+                            text = stringResource(R.string.explore_estimate_banner),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
 
                 when {
                     uiState.isLoading && uiState.models.isEmpty() -> {
-                        item {
-                            CairnLoadingState(message = stringResource(R.string.explore_loading))
+                        item(key = "loading_skeleton") {
+                            ExploreLoadingSkeleton()
                         }
                     }
                     uiState.error != null && uiState.models.isEmpty() -> {
-                        item {
+                        item(key = "error_state") {
                             CairnErrorState(
                                 error = uiState.error,
                                 onRetry = { onEvent(ExploreEvent.Retry) },
@@ -265,7 +337,7 @@ fun ExploreScreen(
                         }
                     }
                     uiState.models.isEmpty() -> {
-                        item {
+                        item(key = "empty_state") {
                             CairnEmptyState(
                                 title = stringResource(R.string.explore_empty_title),
                                 description = stringResource(R.string.explore_empty_description),
@@ -283,7 +355,7 @@ fun ExploreScreen(
                             )
                         }
                         if (uiState.error != null) {
-                            item {
+                            item(key = "pagination_error") {
                                 CairnErrorState(
                                     error = uiState.error,
                                     onRetry = { onEvent(ExploreEvent.LoadMore) },
@@ -291,7 +363,7 @@ fun ExploreScreen(
                             }
                         }
                         if (uiState.nextCursorUrl != null) {
-                            item {
+                            item(key = "load_more") {
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -347,17 +419,45 @@ fun ExploreScreen(
 
 @Composable
 private fun ExploreFilterRows(
+    compatibleFirst: Boolean,
     selectedCompatibility: CompatibilityFilter,
     selectedParameterSize: ParameterSizeFilter,
     onEvent: (ExploreEvent) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val ext = CairnThemeTokens.extendedColors
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            item(key = "compatible_first") {
+                FilterChip(
+                    selected = compatibleFirst,
+                    onClick = { onEvent(ExploreEvent.ToggleCompatibleFirst) },
+                    leadingIcon = if (compatibleFirst) {
+                        {
+                            Icon(
+                                imageVector = Icons.Outlined.CheckCircle,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                    label = { Text(text = stringResource(R.string.explore_filter_compatible_first)) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = ext.offlineReadyContainer,
+                        selectedLabelColor = ext.offlineReady,
+                        selectedLeadingIconColor = ext.offlineReady,
+                    ),
+                    shape = RoundedCornerShape(999.dp),
+                    modifier = Modifier.testTag("explore_compatible_first"),
+                )
+            }
             items(CompatibilityFilter.entries) { filter ->
                 FilterChip(
                     selected = selectedCompatibility == filter,
                     onClick = { onEvent(ExploreEvent.SelectCompatibility(filter)) },
                     label = { Text(text = stringResource(compatFilterLabelRes(filter))) },
+                    shape = RoundedCornerShape(999.dp),
                     modifier = Modifier.testTag("explore_compat_${filter.name.lowercase()}"),
                 )
             }
@@ -368,6 +468,7 @@ private fun ExploreFilterRows(
                     selected = selectedParameterSize == filter,
                     onClick = { onEvent(ExploreEvent.SelectParameterSize(filter)) },
                     label = { Text(text = stringResource(paramFilterLabelRes(filter))) },
+                    shape = RoundedCornerShape(999.dp),
                     modifier = Modifier.testTag("explore_params_${filter.name.lowercase()}"),
                 )
             }
@@ -376,131 +477,58 @@ private fun ExploreFilterRows(
 }
 
 @Composable
-private fun ModelSummaryCard(model: ModelSummary, onClick: () -> Unit) {
-    CairnCard(
-        onClick = onClick,
-        modifier = Modifier.testTag("model_card_${model.repoId.replace('/', '_')}"),
+private fun ExploreResultsHeader(
+    totalCount: Int,
+    compatibleCount: Int,
+    sort: ModelSort,
+    hasActiveFilters: Boolean,
+    onReset: () -> Unit,
+    onOpenSort: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                text = model.author,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
-            if (model.gated) {
-                Surface(
-                    shape = RoundedCornerShape(999.dp),
-                    color = CairnThemeTokens.extendedColors.warningContainer,
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Lock,
-                            contentDescription = null,
-                            tint = CairnThemeTokens.extendedColors.warning,
-                            modifier = Modifier.size(12.dp),
-                        )
-                        Text(
-                            text = stringResource(R.string.explore_gated_badge),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = CairnThemeTokens.extendedColors.warning,
-                        )
-                    }
-                }
-            }
-        }
-        Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = model.name,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 2,
+            text = if (compatibleCount > 0) {
+                stringResource(R.string.explore_results_compatible_format, totalCount, compatibleCount)
+            } else {
+                stringResource(R.string.explore_results_count, totalCount)
+            },
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
         )
-        Spacer(modifier = Modifier.height(10.dp))
         Row(
-            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            model.bestCompatibility?.let { label ->
-                CompatibilityBadge(label = label)
+            TextButton(
+                onClick = onOpenSort,
+                modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.explore_sort_chip_prefix, stringResource(sortLabelRes(sort))),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
             }
-            model.estimatedParamCount?.let { params ->
-                Surface(
-                    shape = RoundedCornerShape(999.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant,
+            if (hasActiveFilters) {
+                TextButton(
+                    onClick = onReset,
+                    modifier = Modifier
+                        .defaultMinSize(minHeight = 48.dp)
+                        .testTag("explore_reset_filters_inline"),
                 ) {
                     Text(
-                        text = stringResource(R.string.explore_params_format, formatParamCount(params)),
-                        style = CairnMonoStyle,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    )
-                }
-            }
-            model.license?.let { license ->
-                Surface(
-                    shape = RoundedCornerShape(999.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant,
-                ) {
-                    Text(
-                        text = license,
+                        text = stringResource(R.string.explore_clear_filters_short),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                     )
                 }
-            }
-        }
-        Spacer(modifier = Modifier.height(10.dp))
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Download,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(14.dp),
-                )
-                Text(
-                    text = stringResource(R.string.explore_downloads_format, formatCompactCount(model.downloads)),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.FavoriteBorder,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(14.dp),
-                )
-                Text(
-                    text = stringResource(R.string.explore_likes_format, formatCompactCount(model.likes)),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
         }
     }
@@ -525,16 +553,4 @@ private fun paramFilterLabelRes(filter: ParameterSizeFilter): Int = when (filter
     ParameterSizeFilter.FROM_2B_TO_4B -> R.string.explore_filter_params_2b_4b
     ParameterSizeFilter.FROM_4B_TO_8B -> R.string.explore_filter_params_4b_8b
     ParameterSizeFilter.OVER_8B -> R.string.explore_filter_params_over_8b
-}
-
-private fun formatCompactCount(value: Long): String = when {
-    value >= 1_000_000L -> String.format(Locale.US, "%.1fM", value / 1_000_000.0)
-    value >= 1_000L -> String.format(Locale.US, "%.1fK", value / 1_000.0)
-    else -> value.toString()
-}
-
-private fun formatParamCount(params: Long): String = when {
-    params >= 1_000_000_000L -> String.format(Locale.US, "%.1fB", params / 1_000_000_000.0)
-    params >= 1_000_000L -> String.format(Locale.US, "%.0fM", params / 1_000_000.0)
-    else -> params.toString()
 }

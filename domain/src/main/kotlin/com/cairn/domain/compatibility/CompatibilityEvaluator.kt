@@ -115,9 +115,15 @@ class CompatibilityEvaluator @Inject constructor() {
             fileGroup.totalSizeBytes <= 0L ->
                 CompatibilityLabel.EXPERIMENTAL to
                     "Model file size could not be verified from Hugging Face metadata."
+            effectiveArch != null && isUnsupportedMtpOrAuxiliaryArch(effectiveArch) ->
+                CompatibilityLabel.UNSUPPORTED to
+                    "Auxiliary multi-token prediction (MTP) / draft architecture '$effectiveArch' is not a standalone text-chat model."
             effectiveArch != null && effectiveArch in UNSUPPORTED_ARCHITECTURES ->
                 CompatibilityLabel.UNSUPPORTED to
-                    "Architecture '$effectiveArch' is not supported for text chat by Cairn's bundled llama.cpp runtime."
+                    "Architecture '$effectiveArch' is not supported for text chat by Cairn's bundled llama.cpp b5120 runtime."
+            MTP_FILENAME_REGEX.containsMatchIn(fileGroup.displayName) ->
+                CompatibilityLabel.UNSUPPORTED to
+                    "This looks like a multi-token prediction (MTP) or speculative draft file, not a standalone chat model."
             else -> null
         }
         return blocker?.let { (label, reason) ->
@@ -216,8 +222,20 @@ class CompatibilityEvaluator @Inject constructor() {
     /**
      * Lightweight summary estimate when only repository metadata (not full file tree) is available.
      */
-    fun estimateSummaryLabel(device: DeviceProfile, estimatedParamCount: Long?): CompatibilityLabel? {
+    fun estimateSummaryLabel(
+        device: DeviceProfile,
+        estimatedParamCount: Long?,
+        architecture: String? = null,
+        repoId: String? = null,
+    ): CompatibilityLabel? {
         if (!device.supportsArm64) return CompatibilityLabel.UNSUPPORTED
+        val normalizedArch = architecture?.trim()?.lowercase()
+        if (normalizedArch != null && (normalizedArch in UNSUPPORTED_ARCHITECTURES || isUnsupportedMtpOrAuxiliaryArch(normalizedArch))) {
+            return CompatibilityLabel.UNSUPPORTED
+        }
+        if (repoId != null && (ASR_FILENAME_REGEX.containsMatchIn(repoId) || MTP_FILENAME_REGEX.containsMatchIn(repoId))) {
+            return CompatibilityLabel.UNSUPPORTED
+        }
         val params = estimatedParamCount?.takeIf { it > 0L } ?: return null
         // Approximate Q4_K_M footprint (~0.62 bytes/param)
         val estimatedWeights = (params.toDouble() * 0.62).toLong()
@@ -230,7 +248,12 @@ class CompatibilityEvaluator @Inject constructor() {
             isComplete = true,
             files = emptyList(),
         )
-        return evaluate(device = device, fileGroup = syntheticGroup, paramCount = params).label
+        return evaluate(
+            device = device,
+            fileGroup = syntheticGroup,
+            architecture = normalizedArch,
+            paramCount = params,
+        ).label
     }
 
     private fun resolveTargetContext(requested: Int, headerContext: Int?, modelContext: Int?): Int {
@@ -310,27 +333,9 @@ class CompatibilityEvaluator @Inject constructor() {
         }
     }
 
-    private fun labelRank(label: CompatibilityLabel?): Int = when (label) {
-        CompatibilityLabel.EXCELLENT -> 0
-        CompatibilityLabel.GOOD -> 1
-        CompatibilityLabel.LIMITED -> 2
-        CompatibilityLabel.EXPERIMENTAL -> 3
-        CompatibilityLabel.NOT_RECOMMENDED -> 4
-        CompatibilityLabel.UNSUPPORTED, null -> 5
-    }
+    fun labelRank(label: CompatibilityLabel?): Int = rankOf(label)
 
-    private fun quantPreferenceRank(quant: String?): Int = when (quant?.uppercase()) {
-        "Q4_K_M" -> 0
-        "Q4_K_S" -> 1
-        "Q5_K_M" -> 2
-        "IQ4_XS" -> 3
-        "Q5_K_S" -> 4
-        "Q3_K_M" -> 5
-        "Q6_K" -> 6
-        "Q8_0" -> 7
-        "Q4_0" -> 8
-        else -> 10
-    }
+    private fun quantPreferenceRank(quant: String?): Int = quantRankOf(quant)
 
     private fun formatGiB(bytes: Long): String {
         val gib = bytes.toDouble() / BYTES_PER_GIB
@@ -359,31 +364,87 @@ class CompatibilityEvaluator @Inject constructor() {
         const val GOOD_RATIO = 0.82
         const val LIMITED_RATIO = 0.96
 
+        fun rankOf(label: CompatibilityLabel?): Int = when (label) {
+            CompatibilityLabel.EXCELLENT -> 0
+            CompatibilityLabel.GOOD -> 1
+            CompatibilityLabel.LIMITED -> 2
+            CompatibilityLabel.EXPERIMENTAL -> 3
+            CompatibilityLabel.NOT_RECOMMENDED -> 4
+            CompatibilityLabel.UNSUPPORTED, null -> 5
+        }
+
+        fun quantRankOf(quant: String?): Int = when (quant?.uppercase()) {
+            "Q4_K_M" -> 0
+            "Q4_K_S" -> 1
+            "Q5_K_M" -> 2
+            "IQ4_XS" -> 3
+            "Q5_K_S" -> 4
+            "Q3_K_M" -> 5
+            "Q6_K" -> 6
+            "Q8_0" -> 7
+            "Q4_0" -> 8
+            else -> 10
+        }
+
+        fun isUnsupportedMtpOrAuxiliaryArch(arch: String): Boolean {
+            val lower = arch.trim().lowercase()
+            return lower == "mtp" ||
+                lower.endsWith("-mtp") ||
+                lower.endsWith("_mtp") ||
+                lower.contains("qwen4exp") ||
+                lower.endsWith("-eagle") ||
+                lower.endsWith("-medusa") ||
+                lower.endsWith("-dflash")
+        }
+
+        fun looksLikeAuxiliaryFileName(name: String): Boolean =
+            MTP_FILENAME_REGEX.containsMatchIn(name) || ASR_FILENAME_REGEX.containsMatchIn(name)
+
+        // Causal text-chat architectures verified in vendored llama.cpp b5120 llama-arch.cpp
         private val KNOWN_SUPPORTED_ARCHITECTURES = setOf(
             "llama",
+            "llama4",
+            "qwen",
             "qwen2",
+            "qwen2moe",
             "qwen3",
+            "qwen3moe",
             "gemma",
             "gemma2",
             "gemma3",
             "phi2",
             "phi3",
+            "phimoe",
             "mistral",
             "mixtral",
             "smollm",
             "starcoder2",
+            "deepseek",
             "deepseek2",
             "command-r",
+            "cohere2",
             "granite",
+            "granitemoe",
             "internlm2",
+            "minicpm",
+            "minicpm3",
+            "olmo",
             "olmo2",
+            "olmoe",
+            "glm4",
+            "nemotron",
+            "exaone",
+            "stablelm",
+            "bloom",
+            "bitnet",
             "baichuan",
             "falcon",
             "mpt",
             "gpt2",
         )
 
-        private val ASR_FILENAME_REGEX = Regex("(?i)(?:^|[-_.\\s])(asr|whisper)(?:$|[-_.\\s])")
+        private val ASR_FILENAME_REGEX = Regex("(?i)(?:^|[-_./\\s])(asr|whisper)(?:$|[-_./\\s])")
+        private val MTP_FILENAME_REGEX = Regex("(?i)(?:^|[-_./\\s])(mtp|eagle|medusa|dflash)(?:$|[-_./\\s])")
 
         private val UNSUPPORTED_ARCHITECTURES = setOf(
             "mamba-vision-unsupported",
@@ -391,6 +452,10 @@ class CompatibilityEvaluator @Inject constructor() {
             "safetensors",
             "tensorrt",
             "mlx",
+            "qwen4exp",
+            "qwen4exp-mtp",
+            "qwen4_exp",
+            "qwen4",
             "qwen3asr",
             "qwen3_asr",
             "qwen3-asr",

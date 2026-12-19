@@ -69,6 +69,11 @@
     <string name="chat_error_bubble_title">Generation interrupted</string>
     <string name="chat_error_retry">Retry</string>
     <string name="chat_open_runtime_menu">Model runtime</string>
+    <string name="chat_offline_pill">100% On-device</string>
+    <string name="chat_composer_loading_placeholder">Loading model into RAM…</string>
+    <string name="chat_speed_badge">%1$.1f tok/s</string>
+    <string name="chat_stats_summary">%1$d tok • %2$.1f tok/s • %3$d ms TTFT</string>
+    <string name="chat_starter_eyebrow">Local private workspace</string>
 
     <!-- Chat Settings Screen (Screen 13) -->
     <string name="chat_settings_title">Chat settings</string>

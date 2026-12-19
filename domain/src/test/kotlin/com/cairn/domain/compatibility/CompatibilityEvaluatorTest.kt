@@ -135,6 +135,40 @@ class CompatibilityEvaluatorTest {
         assertTrue(asrEval.warnings.any { it.contains("ASR", ignoreCase = true) })
     }
 
+    @Test
+    fun `MTP and qwen4exp architectures and filenames are marked UNSUPPORTED and ranked last`() {
+        val device = sampleDevice(totalRamGb = 12, availRamGb = 8.0, freeStorageGb = 40.0)
+        val group = sampleGroup(sizeGb = 0.85, quant = "Q2_0")
+
+        val qwen4Mtp = evaluator.evaluate(device = device, fileGroup = group, architecture = "qwen4exp-mtp")
+        assertEquals(CompatibilityLabel.UNSUPPORTED, qwen4Mtp.label)
+
+        val mtpNamed = group.copy(displayName = "mtp-q2_0.gguf")
+        val mtpFileEval = evaluator.evaluate(device = device, fileGroup = mtpNamed, architecture = null)
+        assertEquals(CompatibilityLabel.UNSUPPORTED, mtpFileEval.label)
+
+        val summaryMtp = evaluator.estimateSummaryLabel(
+            device = device,
+            estimatedParamCount = 1_500_000_000L,
+            architecture = "qwen4exp-mtp",
+            repoId = "org/mtp-q2_0",
+        )
+        assertEquals(CompatibilityLabel.UNSUPPORTED, summaryMtp)
+
+        assertTrue(
+            CompatibilityEvaluator.rankOf(CompatibilityLabel.EXCELLENT) <
+                CompatibilityEvaluator.rankOf(CompatibilityLabel.GOOD),
+        )
+        assertTrue(
+            CompatibilityEvaluator.rankOf(CompatibilityLabel.LIMITED) <
+                CompatibilityEvaluator.rankOf(CompatibilityLabel.NOT_RECOMMENDED),
+        )
+        assertTrue(
+            CompatibilityEvaluator.rankOf(CompatibilityLabel.NOT_RECOMMENDED) <
+                CompatibilityEvaluator.rankOf(CompatibilityLabel.UNSUPPORTED),
+        )
+    }
+
     private fun sampleDevice(
         totalRamGb: Int,
         availRamGb: Double,

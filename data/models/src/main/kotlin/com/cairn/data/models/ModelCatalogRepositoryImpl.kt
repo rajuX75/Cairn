@@ -363,9 +363,17 @@ class ModelCatalogRepositoryImpl @Inject constructor(
             group.copy(compatibility = assessment)
         }
         val recommendedId = compatibilityEvaluator.pickRecommendedGroupId(withCompat)
-        return withCompat.map { group ->
-            group.copy(isRecommended = group.groupId == recommendedId)
-        }
+        return withCompat
+            .map { group -> group.copy(isRecommended = group.groupId == recommendedId) }
+            .sortedWith(
+                compareBy<GgufFileGroup>(
+                    { !it.isRecommended },
+                    { CompatibilityEvaluator.rankOf(it.compatibility?.label) },
+                    { !it.isComplete },
+                    { CompatibilityEvaluator.quantRankOf(it.quantization) },
+                    { it.totalSizeBytes },
+                ),
+            )
     }
 
     private fun assembleModelDetail(
@@ -442,7 +450,14 @@ class ModelCatalogRepositoryImpl @Inject constructor(
     private fun entityToSummary(entity: ModelEntity, device: DeviceProfile?): ModelSummary {
         val tags = decodeTags(entity.tagsJson)
         val paramCount = entity.paramCount ?: inferParamCountFromName(entity.repoId)
-        val compat = device?.let { compatibilityEvaluator.estimateSummaryLabel(it, paramCount) }
+        val compat = device?.let {
+            compatibilityEvaluator.estimateSummaryLabel(
+                device = it,
+                estimatedParamCount = paramCount,
+                architecture = entity.architecture,
+                repoId = entity.repoId,
+            )
+        }
         return ModelSummary(
             repoId = entity.repoId,
             author = entity.author,

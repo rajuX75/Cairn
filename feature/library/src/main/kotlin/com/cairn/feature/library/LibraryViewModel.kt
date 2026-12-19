@@ -85,7 +85,14 @@ class LibraryViewModel @Inject constructor(
             observeInstalledModelsUseCase()
                 .catch { t -> _uiState.update { it.copy(isLoading = false, error = AppError.Unknown(t.message)) } }
                 .collect { items ->
-                    _uiState.update { it.copy(isLoading = false, models = items) }
+                    val sorted = items.sortedWith(
+                        compareBy<InstalledModel>(
+                            { com.cairn.domain.compatibility.CompatibilityEvaluator.looksLikeAuxiliaryFileName(it.displayName) },
+                            { !it.isDefault },
+                            { it.totalSizeBytes },
+                        ),
+                    )
+                    _uiState.update { it.copy(isLoading = false, models = sorted) }
                 }
         }
         viewModelScope.launch {

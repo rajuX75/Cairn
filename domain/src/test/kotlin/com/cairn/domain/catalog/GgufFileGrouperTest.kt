@@ -53,4 +53,20 @@ class GgufFileGrouperTest {
         assertEquals("Q5_K_S", grouper.extractQuantization("llama-3.2-q5_k_s.gguf"))
         assertEquals("BF16", grouper.extractQuantization("tiny-bf16.gguf"))
     }
+
+    @Test
+    fun `excludes MTP and speculative draft files while keeping MPT models`() {
+        val rawFiles = listOf(
+            RawRepoFile("mtp-q2_0.gguf", 850_000_000L, "sha-mtp"),
+            RawRepoFile("model-mtp-f16.gguf", 500_000_000L, "sha-mtp2"),
+            RawRepoFile("eagle-head-q4_k_m.gguf", 300_000_000L, "sha-eagle"),
+            RawRepoFile("mpt-7b-Q4_K_M.gguf", 4_100_000_000L, "sha-mpt"),
+        )
+
+        val result = grouper.groupFiles(repoId = "org/model", revision = "rev1", rawFiles = rawFiles)
+
+        assertEquals(3, result.excludedCount)
+        assertEquals(1, result.groups.size)
+        assertEquals("mpt-7b-Q4_K_M.gguf", result.groups.first().displayName)
+    }
 }

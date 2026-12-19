@@ -339,9 +339,8 @@ class LlamaCppEngine @Inject constructor(
     }
 
     /**
-     * Advanced adaptive model loading with intelligent multi-stage fallback.
-     * Optimized for high-end devices (e.g., Samsung S25 Ultra) with smart context reduction,
-     * KV cache optimization, and memory pressure handling.
+     * Adaptive model loading with multi-stage fallback (KV cache switch, context reduction,
+     * and emergency mmap-disabled recovery) tailored to device memory limits.
      */
     private suspend fun adaptiveLoadModel(
         modelPath: String,
@@ -509,7 +508,14 @@ class LlamaCppEngine @Inject constructor(
     ): String {
         val sizeMb = modelSize / (1024.0 * 1024.0)
         val fileName = modelPath.substringAfterLast('/')
-        val looksLikeAsr = modelArch?.lowercase()?.let { it.contains("asr") || it.contains("whisper") } == true ||
+        val lowerArch = modelArch?.lowercase().orEmpty()
+        val looksLikeMtp = lowerArch == "mtp" ||
+            lowerArch.endsWith("-mtp") ||
+            lowerArch.endsWith("_mtp") ||
+            lowerArch.contains("qwen4exp") ||
+            MTP_MODEL_REGEX.containsMatchIn(fileName)
+        val looksLikeAsr = lowerArch.contains("asr") ||
+            lowerArch.contains("whisper") ||
             ASR_MODEL_REGEX.containsMatchIn(fileName)
         return buildString {
             append("llama.cpp failed to initialize model context after $attemptsCount attempt(s).\n")
@@ -517,19 +523,29 @@ class LlamaCppEngine @Inject constructor(
                 append("Native detail: $nativeReason\n")
             }
             append("Model: ${modelArch ?: "unknown"} (${String.format("%.1f", sizeMb)} MB) @ $requestedContext ctx")
-            if (looksLikeAsr) {
-                append("\n\nThis looks like a speech recognition (ASR) model. ")
-                append("Cairn's llama.cpp runtime only supports causal text-chat LLMs ")
-                append("(such as Llama, Qwen2/Qwen3 instruct, Gemma, or Phi).")
-            } else {
-                append("\n\nTry reducing context length in Model settings, switching KV cache to F16, ")
-                append("closing background apps, or selecting a smaller text-chat GGUF quantization.")
+            when {
+                looksLikeMtp -> {
+                    append("\n\nThis is a Multi-Token Prediction (MTP) / speculative draft file ")
+                    append("or experimental architecture not supported as a standalone chat model ")
+                    append("in llama.cpp b5120. Select a full causal text-chat GGUF ")
+                    append("(such as Llama-3.2, Qwen2.5/Qwen3 instruct, Gemma-3, or Phi).")
+                }
+                looksLikeAsr -> {
+                    append("\n\nThis looks like a speech recognition (ASR) model. ")
+                    append("Cairn's llama.cpp runtime only supports causal text-chat LLMs ")
+                    append("(such as Llama, Qwen2/Qwen3 instruct, Gemma, or Phi).")
+                }
+                else -> {
+                    append("\n\nTry reducing context length in Model settings, switching KV cache to F16, ")
+                    append("closing background apps, or selecting a smaller text-chat GGUF quantization.")
+                }
             }
         }
     }
 
     private companion object {
         val ASR_MODEL_REGEX = Regex("(?i)(?:^|[-_.\\s])(asr|whisper)(?:$|[-_.\\s])")
+        val MTP_MODEL_REGEX = Regex("(?i)(?:^|[-_.\\s])(mtp|eagle|medusa|dflash)(?:$|[-_.\\s])")
     }
 
     private data class LoadResult(

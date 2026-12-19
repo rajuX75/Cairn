@@ -143,12 +143,22 @@ class ChatViewModel @Inject constructor(
                 .catch { /* keep existing */ }
                 .collect { models ->
                     mutableUiState.update { state ->
-                        val nextSelected = state.selectedModelId?.takeIf { id -> models.any { it.id == id } }
+                        val sorted = models.sortedWith(
+                            compareBy<InstalledModel>(
+                                { com.cairn.domain.compatibility.CompatibilityEvaluator.looksLikeAuxiliaryFileName(it.displayName) },
+                                { !it.isDefault },
+                                { it.totalSizeBytes },
+                            ),
+                        )
+                        val nextSelected = state.selectedModelId?.takeIf { id -> sorted.any { it.id == id } }
                             ?: state.conversation?.settings?.preferredModelId
                             ?: state.runtimeStatus.loadedModelId
-                            ?: models.firstOrNull { it.isDefault }?.id
-                            ?: models.firstOrNull()?.id
-                        state.copy(installedModels = models, selectedModelId = nextSelected)
+                            ?: sorted.firstOrNull {
+                                it.isDefault &&
+                                    !com.cairn.domain.compatibility.CompatibilityEvaluator.looksLikeAuxiliaryFileName(it.displayName)
+                            }?.id
+                            ?: sorted.firstOrNull()?.id
+                        state.copy(installedModels = sorted, selectedModelId = nextSelected)
                     }
                     recomputeContextFit()
                 }

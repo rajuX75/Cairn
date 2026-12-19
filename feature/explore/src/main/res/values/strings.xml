@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="explore_title">Explore models</string>
-    <string name="explore_search_placeholder">Search GGUF models on Hugging Face</string>
+    <string name="explore_subtitle">On-device GGUF catalog</string>
+    <string name="explore_search_placeholder">Search Qwen, Llama, Gemma, Phi…</string>
     <string name="explore_search_clear_cd">Clear search</string>
     <string name="explore_hardware_profile_cd">Open device hardware profile</string>
     <string name="explore_sort_cd">Sort models</string>
@@ -10,6 +11,7 @@
     <string name="explore_sort_likes">Most liked</string>
     <string name="explore_sort_recent">Recently updated</string>
 
+    <string name="explore_filter_compatible_first">Compatible first</string>
     <string name="explore_filter_compat_all">All ratings</string>
     <string name="explore_filter_compat_compatible">Compatible</string>
     <string name="explore_filter_compat_best">Excellent / Good</string>
@@ -20,16 +22,34 @@
     <string name="explore_filter_params_4b_8b">4B–8B</string>
     <string name="explore_filter_params_over_8b">8B+</string>
 
+    <string name="explore_device_fit_title">Device fit • %1$s</string>
+    <string name="explore_device_fit_metrics">%1$s RAM budget • %2$s free storage</string>
+    <string name="explore_device_fit_range">Recommended: %1$s</string>
+    <string name="explore_device_fit_action">Hardware</string>
+
     <string name="explore_offline_banner">Showing cached catalog offline. Reconnect to refresh Hugging Face listings.</string>
-    <string name="explore_estimate_banner">Compatibility badges are hardware estimates based on your device profile.</string>
+    <string name="explore_estimate_banner">Hardware estimates only — compatible models are shown first.</string>
+    <string name="explore_results_count">%1$d models</string>
+    <string name="explore_results_compatible_format">%1$d models • %2$d compatible</string>
+    <string name="explore_sort_chip_prefix">Sort: %1$s</string>
+    <string name="explore_clear_filters_short">Clear</string>
+
     <string name="explore_gated_badge">Gated</string>
-    <string name="explore_downloads_format">%1$s downloads</string>
-    <string name="explore_likes_format">%1$s likes</string>
-    <string name="explore_params_format">~%1$s params</string>
+    <string name="explore_downloads_format">%1$s</string>
+    <string name="explore_likes_format">%1$s</string>
+    <string name="explore_params_format">~%1$s</string>
+    <string name="explore_est_size_format">~%1$s Q4</string>
+    <string name="explore_view_files_cta">Files</string>
+    <string name="explore_updated_today">Today</string>
+    <string name="explore_updated_days">%1$dd ago</string>
+    <string name="explore_updated_weeks">%1$dw ago</string>
+    <string name="explore_updated_months">%1$dmo ago</string>
+    <string name="explore_updated_years">%1$dy ago</string>
+
     <string name="explore_load_more">Load more models</string>
     <string name="explore_load_more_offline">Offline — reconnect to load more</string>
     <string name="explore_loading">Fetching GGUF models from Hugging Face…</string>
     <string name="explore_empty_title">No matching GGUF models</string>
-    <string name="explore_empty_description">Try clearing a size or compatibility filter, or search for a family such as Qwen, Llama, Gemma, or Phi.</string>
+    <string name="explore_empty_description">Try clearing a size or compatibility filter, or tap a family chip such as Qwen, Llama, Gemma, or Phi.</string>
     <string name="explore_reset_filters_cta">Reset filters</string>
 </resources>

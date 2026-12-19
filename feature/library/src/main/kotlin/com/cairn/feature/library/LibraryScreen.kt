@@ -614,6 +614,13 @@ private fun InstalledModelCard(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
+        if (com.cairn.domain.compatibility.CompatibilityEvaluator.looksLikeAuxiliaryFileName(model.displayName)) {
+            Spacer(modifier = Modifier.height(6.dp))
+            com.cairn.core.ui.components.CompatibilityBadge(
+                label = com.cairn.domain.model.CompatibilityLabel.UNSUPPORTED,
+            )
+        }
+
         if (model.isLocalImport) {
             Spacer(modifier = Modifier.height(8.dp))
             Row(

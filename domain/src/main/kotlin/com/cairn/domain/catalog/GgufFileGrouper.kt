@@ -81,7 +81,9 @@ class GgufFileGrouper @Inject constructor() {
         val lower = path.lowercase(Locale.US)
         if (!lower.endsWith(".gguf")) return false
         val fileName = lower.substringAfterLast('/')
-        return EXCLUDED_NAME_TOKENS.none { token -> fileName.contains(token) }
+        if (EXCLUDED_NAME_TOKENS.any { token -> fileName.contains(token) }) return false
+        if (AUXILIARY_HEAD_REGEX.containsMatchIn(lower)) return false
+        return true
     }
 
     private fun parseGgufPath(repoId: String, revision: String, raw: RawRepoFile): ParsedShard {
@@ -143,6 +145,11 @@ class GgufFileGrouper @Inject constructor() {
                 "|MXFP4(?:_MOE)?" +
                 "|BF16|FP16|F16|F32" +
                 ")(?:[._-]|\\.gguf|$)",
+            RegexOption.IGNORE_CASE,
+        )
+
+        private val AUXILIARY_HEAD_REGEX = Regex(
+            """(?:^|[/._-])(mtp|eagle|medusa|dflash)(?:[/._-]|\.gguf|$)""",
             RegexOption.IGNORE_CASE,
         )
 

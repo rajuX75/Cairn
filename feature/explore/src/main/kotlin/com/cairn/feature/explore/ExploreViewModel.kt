@@ -2,6 +2,7 @@ package com.cairn.feature.explore
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.cairn.domain.compatibility.CompatibilityEvaluator
 import com.cairn.domain.error.AppError
 import com.cairn.domain.error.AppResult
 import com.cairn.domain.model.CompatibilityFilter
@@ -29,6 +30,7 @@ data class ExploreUiState(
     val sort: ModelSort = ModelSort.DOWNLOADS,
     val parameterSize: ParameterSizeFilter = ParameterSizeFilter.ANY,
     val compatibilityFilter: CompatibilityFilter = CompatibilityFilter.ALL,
+    val compatibleFirst: Boolean = true,
     val models: List<ModelSummary> = emptyList(),
     val nextCursorUrl: String? = null,
     val isLoading: Boolean = true,
@@ -37,15 +39,22 @@ data class ExploreUiState(
     val isOffline: Boolean = false,
     val error: AppError? = null,
     val deviceProfile: DeviceProfile? = null,
-)
+) {
+    val hasActiveFilters: Boolean
+        get() = searchText.isNotBlank() ||
+            parameterSize != ParameterSizeFilter.ANY ||
+            compatibilityFilter != CompatibilityFilter.ALL
+}
 
 sealed interface ExploreEvent {
     data class SearchChanged(val text: String) : ExploreEvent
+    data class QuickFamilySelected(val family: String) : ExploreEvent
     data object SubmitSearch : ExploreEvent
     data object ClearSearch : ExploreEvent
     data class SelectSort(val sort: ModelSort) : ExploreEvent
     data class SelectParameterSize(val filter: ParameterSizeFilter) : ExploreEvent
     data class SelectCompatibility(val filter: CompatibilityFilter) : ExploreEvent
+    data object ToggleCompatibleFirst : ExploreEvent
     data object ResetFilters : ExploreEvent
     data object Retry : ExploreEvent
     data object LoadMore : ExploreEvent
@@ -62,11 +71,17 @@ class ExploreViewModel @Inject constructor(
     val uiState: StateFlow<ExploreUiState> = _uiState.asStateFlow()
 
     private var searchJob: Job? = null
+    private var rawModels: List<ModelSummary> = emptyList()
 
     init {
         viewModelScope.launch {
             observeDeviceProfileUseCase().collect { profile ->
-                _uiState.update { it.copy(deviceProfile = profile) }
+                _uiState.update { state ->
+                    state.copy(
+                        deviceProfile = profile,
+                        models = sortModelsForDisplay(rawModels, state.compatibleFirst),
+                    )
+                }
             }
         }
         viewModelScope.launch {
@@ -91,6 +106,12 @@ class ExploreViewModel @Inject constructor(
                 _uiState.update { it.copy(searchText = event.text) }
                 loadPage(reset = true, debounceMs = SEARCH_DEBOUNCE_MS)
             }
+            is ExploreEvent.QuickFamilySelected -> {
+                val current = _uiState.value.searchText.trim()
+                val next = if (current.equals(event.family, ignoreCase = true)) "" else event.family
+                _uiState.update { it.copy(searchText = next) }
+                loadPage(reset = true, debounceMs = 0L)
+            }
             ExploreEvent.SubmitSearch -> loadPage(reset = true, debounceMs = 0L)
             ExploreEvent.ClearSearch -> {
                 _uiState.update { it.copy(searchText = "") }
@@ -108,12 +129,22 @@ class ExploreViewModel @Inject constructor(
                 _uiState.update { it.copy(compatibilityFilter = event.filter) }
                 loadPage(reset = true, debounceMs = 0L)
             }
+            ExploreEvent.ToggleCompatibleFirst -> {
+                _uiState.update { state ->
+                    val next = !state.compatibleFirst
+                    state.copy(
+                        compatibleFirst = next,
+                        models = sortModelsForDisplay(rawModels, next),
+                    )
+                }
+            }
             ExploreEvent.ResetFilters -> {
                 _uiState.update {
                     it.copy(
                         searchText = "",
                         parameterSize = ParameterSizeFilter.ANY,
                         compatibilityFilter = CompatibilityFilter.ALL,
+                        compatibleFirst = true,
                     )
                 }
                 loadPage(reset = true, debounceMs = 0L)
@@ -153,14 +184,14 @@ class ExploreViewModel @Inject constructor(
             when (val result = searchModelsUseCase(query)) {
                 is AppResult.Success -> {
                     val page = result.data
+                    rawModels = if (reset) {
+                        page.items
+                    } else {
+                        (rawModels + page.items).distinctBy { it.repoId }
+                    }
                     _uiState.update { state ->
-                        val merged = if (reset) {
-                            page.items
-                        } else {
-                            (state.models + page.items).distinctBy { it.repoId }
-                        }
                         state.copy(
-                            models = merged,
+                            models = sortModelsForDisplay(rawModels, state.compatibleFirst),
                             nextCursorUrl = page.nextCursorUrl,
                             isLoading = false,
                             isLoadingMore = false,
@@ -180,6 +211,14 @@ class ExploreViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    private fun sortModelsForDisplay(
+        items: List<ModelSummary>,
+        compatibleFirst: Boolean,
+    ): List<ModelSummary> {
+        if (!compatibleFirst) return items
+        return items.sortedBy { CompatibilityEvaluator.rankOf(it.bestCompatibility) }
     }
 
     companion object {
