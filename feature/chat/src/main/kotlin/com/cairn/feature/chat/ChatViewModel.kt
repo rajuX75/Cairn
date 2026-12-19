@@ -145,7 +145,10 @@ class ChatViewModel @Inject constructor(
                     mutableUiState.update { state ->
                         val sorted = models.sortedWith(
                             compareBy<InstalledModel>(
-                                { com.cairn.domain.compatibility.CompatibilityEvaluator.looksLikeAuxiliaryFileName(it.displayName) },
+                                {
+                                    com.cairn.domain.compatibility.CompatibilityEvaluator
+                                        .looksLikeAuxiliaryFileName(it.displayName)
+                                },
                                 { !it.isDefault },
                                 { it.totalSizeBytes },
                             ),
@@ -155,7 +158,8 @@ class ChatViewModel @Inject constructor(
                             ?: state.runtimeStatus.loadedModelId
                             ?: sorted.firstOrNull {
                                 it.isDefault &&
-                                    !com.cairn.domain.compatibility.CompatibilityEvaluator.looksLikeAuxiliaryFileName(it.displayName)
+                                    !com.cairn.domain.compatibility.CompatibilityEvaluator
+                                        .looksLikeAuxiliaryFileName(it.displayName)
                             }?.id
                             ?: sorted.firstOrNull()?.id
                         state.copy(installedModels = sorted, selectedModelId = nextSelected)

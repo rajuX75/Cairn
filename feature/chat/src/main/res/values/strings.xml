@@ -74,6 +74,25 @@
     <string name="chat_speed_badge">%1$.1f tok/s</string>
     <string name="chat_stats_summary">%1$d tok • %2$.1f tok/s • %3$d ms TTFT</string>
     <string name="chat_starter_eyebrow">Local private workspace</string>
+    <string name="chat_greeting_line_1">Hi there,</string>
+    <string name="chat_greeting_prefix">How can I </string>
+    <string name="chat_greeting_accent">help you</string>
+    <string name="chat_greeting_suffix"> today?</string>
+    <string name="chat_greeting_subtitle">What would you like to explore offline?</string>
+    <string name="chat_chip_summarize">Summarize</string>
+    <string name="chat_chip_code">Review code</string>
+    <string name="chat_chip_draft">Draft note</string>
+    <string name="chat_chip_explain">Explain topic</string>
+    <string name="chat_suggested_header">Suggested for you</string>
+    <string name="chat_suggested_1">Key decisions &amp; action items from meeting notes</string>
+    <string name="chat_suggested_2">Spot bugs and improve a Kotlin function</string>
+    <string name="chat_suggested_3">Write a clear offline project update</string>
+    <string name="chat_followup_1">Give an example</string>
+    <string name="chat_followup_2">Shorter summary</string>
+    <string name="chat_today_time">Today · %1$s</string>
+    <string name="chat_composer_type_hint">Type your message</string>
+    <string name="chat_composer_offline_cd">On-device private mode</string>
+    <string name="chat_suggested_more_cd">Scroll suggestions</string>
 
     <!-- Chat Settings Screen (Screen 13) -->
     <string name="chat_settings_title">Chat settings</string>

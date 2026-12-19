@@ -14,6 +14,7 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,7 +36,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -44,10 +45,12 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Send
-import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -57,7 +60,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -78,6 +80,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -88,6 +91,7 @@ import com.cairn.core.ui.components.CairnLoadingState
 import com.cairn.core.ui.components.ModelStatusChip
 import com.cairn.core.ui.theme.CairnMonoStyle
 import com.cairn.core.ui.theme.CairnTheme
+import com.cairn.core.ui.theme.CairnThemeTokens
 import com.cairn.domain.model.ActiveModelStatus
 import com.cairn.domain.model.ChatExportFormat
 import com.cairn.domain.model.ChatMessage
@@ -100,6 +104,8 @@ import com.cairn.domain.model.InstalledModel
 import com.cairn.domain.model.InstalledModelStatus
 import com.cairn.domain.model.ThemeMode
 import com.cairn.domain.model.VisibleChatMessage
+import java.text.DateFormat
+import java.util.Date
 
 @Composable
 fun ChatRoute(
@@ -168,7 +174,6 @@ fun ChatScreen(
     modifier: Modifier = Modifier,
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
-    val activeModel = uiState.activeModel
     val palette = rememberChatGlassPalette()
 
     Box(
@@ -183,7 +188,7 @@ fun ChatScreen(
             containerColor = Color.Transparent,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
-                ChatLiquidGlassTopBar(
+                ChatHeaderBar(
                     uiState = uiState,
                     palette = palette,
                     menuExpanded = menuExpanded,
@@ -261,7 +266,7 @@ fun ChatScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ChatLiquidGlassTopBar(
+private fun ChatHeaderBar(
     uiState: ChatUiState,
     palette: ChatGlassPalette,
     menuExpanded: Boolean,
@@ -273,6 +278,7 @@ private fun ChatLiquidGlassTopBar(
 ) {
     val activeModel = uiState.activeModel
     val runtime = uiState.runtimeStatus
+    val hasMessages = uiState.visibleBranch.isNotEmpty()
     val chipStatus = when {
         runtime.state == InferenceLifecycleState.LOADING -> ActiveModelStatus.LOADING
         runtime.state == InferenceLifecycleState.GENERATING ||
@@ -292,92 +298,108 @@ private fun ChatLiquidGlassTopBar(
                 brush = Brush.verticalGradient(
                     colorStops = arrayOf(
                         0.0f to palette.headerScrimTop,
-                        0.76f to palette.headerScrimTop.copy(alpha = palette.headerScrimTop.alpha * 0.85f),
+                        0.80f to palette.headerScrimTop.copy(alpha = palette.headerScrimTop.alpha * 0.72f),
                         1.0f to palette.headerScrimBottom,
                     ),
                 ),
             ),
     ) {
-        TopAppBar(
+        CenterAlignedTopAppBar(
             navigationIcon = {
                 GlassHeaderIconButton(
                     icon = Icons.AutoMirrored.Outlined.ArrowBack,
                     contentDescription = stringResource(R.string.chat_back_cd),
                     palette = palette,
                     onClick = onNavigateBack,
-                    modifier = Modifier.testTag("chat_back_button"),
+                    modifier = Modifier
+                        .padding(start = 4.dp)
+                        .testTag("chat_back_button"),
                 )
             },
             title = {
-                Text(
-                    text = uiState.conversation?.title ?: stringResource(R.string.chat_default_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier
-                        .padding(horizontal = 4.dp)
-                        .clickable(enabled = uiState.conversation != null) {
-                            onEvent(ChatEvent.OpenRenameDialog)
-                        },
-                )
-            },
-            actions = {
-                GlassHeaderIconButton(
-                    icon = Icons.Outlined.Tune,
-                    contentDescription = stringResource(R.string.chat_settings_cd),
-                    palette = palette,
-                    enabled = uiState.conversation != null,
-                    onClick = onOpenChatSettings,
-                    modifier = Modifier.testTag("chat_settings_button"),
-                )
-                Box {
-                    GlassHeaderIconButton(
-                        icon = Icons.Outlined.MoreVert,
-                        contentDescription = stringResource(R.string.chat_more_cd),
-                        palette = palette,
-                        onClick = { onMenuExpandedChange(true) },
-                        modifier = Modifier.testTag("chat_more_button"),
-                    )
-                    DropdownMenu(
-                        expanded = menuExpanded,
-                        onDismissRequest = { onMenuExpandedChange(false) },
-                        containerColor = palette.sheetContainer,
-                    ) {
-                        DropdownMenuItem(
-                            text = { Text(text = stringResource(R.string.chats_rename_cta)) },
-                            onClick = {
-                                onMenuExpandedChange(false)
+                if (hasMessages) {
+                    Text(
+                        text = uiState.conversation?.title ?: stringResource(R.string.chat_default_title),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .padding(horizontal = 8.dp)
+                            .clickable(enabled = uiState.conversation != null) {
                                 onEvent(ChatEvent.OpenRenameDialog)
                             },
+                    )
+                }
+            },
+            actions = {
+                if (!hasMessages) {
+                    GlassHeaderIconButton(
+                        icon = Icons.Outlined.Tune,
+                        contentDescription = stringResource(R.string.chat_settings_cd),
+                        palette = palette,
+                        enabled = uiState.conversation != null,
+                        onClick = onOpenChatSettings,
+                        modifier = Modifier
+                            .padding(end = 4.dp)
+                            .testTag("chat_settings_button"),
+                    )
+                } else {
+                    Box(modifier = Modifier.padding(end = 4.dp)) {
+                        GlassHeaderIconButton(
+                            icon = Icons.Outlined.MoreHoriz,
+                            contentDescription = stringResource(R.string.chat_more_cd),
+                            palette = palette,
+                            onClick = { onMenuExpandedChange(true) },
+                            modifier = Modifier.testTag("chat_more_button"),
                         )
-                        DropdownMenuItem(
-                            text = { Text(text = stringResource(R.string.chats_export_md_cta)) },
-                            onClick = {
-                                onMenuExpandedChange(false)
-                                onEvent(ChatEvent.RequestExport(ChatExportFormat.MARKDOWN))
-                            },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(text = stringResource(R.string.chats_export_json_cta)) },
-                            onClick = {
-                                onMenuExpandedChange(false)
-                                onEvent(ChatEvent.RequestExport(ChatExportFormat.JSON))
-                            },
-                        )
-                        activeModel?.let { model ->
+                        DropdownMenu(
+                            expanded = menuExpanded,
+                            onDismissRequest = { onMenuExpandedChange(false) },
+                            containerColor = palette.sheetContainer,
+                        ) {
                             DropdownMenuItem(
-                                text = { Text(text = stringResource(R.string.chat_open_runtime_menu)) },
+                                text = { Text(text = stringResource(R.string.chat_settings_cd)) },
                                 onClick = {
                                     onMenuExpandedChange(false)
-                                    onOpenModelLoading(model.id)
+                                    onOpenChatSettings()
                                 },
                             )
+                            DropdownMenuItem(
+                                text = { Text(text = stringResource(R.string.chats_rename_cta)) },
+                                onClick = {
+                                    onMenuExpandedChange(false)
+                                    onEvent(ChatEvent.OpenRenameDialog)
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(text = stringResource(R.string.chats_export_md_cta)) },
+                                onClick = {
+                                    onMenuExpandedChange(false)
+                                    onEvent(ChatEvent.RequestExport(ChatExportFormat.MARKDOWN))
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(text = stringResource(R.string.chats_export_json_cta)) },
+                                onClick = {
+                                    onMenuExpandedChange(false)
+                                    onEvent(ChatEvent.RequestExport(ChatExportFormat.JSON))
+                                },
+                            )
+                            activeModel?.let { model ->
+                                DropdownMenuItem(
+                                    text = { Text(text = stringResource(R.string.chat_open_runtime_menu)) },
+                                    onClick = {
+                                        onMenuExpandedChange(false)
+                                        onOpenModelLoading(model.id)
+                                    },
+                                )
+                            }
                         }
                     }
                 }
             },
-            colors = TopAppBarDefaults.topAppBarColors(
+            colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
                 containerColor = Color.Transparent,
                 scrolledContainerColor = Color.Transparent,
             ),
@@ -392,12 +414,13 @@ private fun ChatLiquidGlassTopBar(
                     .fillMaxWidth()
                     .widthIn(max = 720.dp)
                     .padding(horizontal = 16.dp)
-                    .padding(bottom = 8.dp),
+                    .padding(bottom = 6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     ModelStatusChip(
@@ -408,7 +431,7 @@ private fun ChatLiquidGlassTopBar(
                             .weight(1f, fill = false)
                             .testTag("chat_model_chip"),
                     )
-                    if (runtime.lastTokensPerSecond > 0.0) {
+                    if (runtime.lastTokensPerSecond > 0.0 && hasMessages) {
                         Spacer(modifier = Modifier.width(8.dp))
                         Row(
                             modifier = Modifier
@@ -445,7 +468,7 @@ private fun ChatLiquidGlassTopBar(
                     )
                 }
 
-                if (uiState.visibleBranch.isNotEmpty() || uiState.isNearingContextLimit) {
+                if (hasMessages || uiState.isNearingContextLimit) {
                     ContextFitBanner(
                         estimatedTokens = uiState.estimatedContextTokens,
                         contextWindow = uiState.activeContextWindow,
@@ -476,8 +499,10 @@ private fun GlassHeaderIconButton(
     ) {
         Box(
             modifier = Modifier
-                .size(38.dp)
-                .chatLiquidGlassPill(palette = palette, shape = CircleShape),
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(palette.pillSurface)
+                .border(1.dp, palette.pillRim, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -507,12 +532,20 @@ private fun ChatBodyContent(
     val density = LocalDensity.current
     val bottomInsets = WindowInsets.ime.union(WindowInsets.navigationBars)
     val imeBottomPx = WindowInsets.ime.getBottom(density)
+    val lastAssistantId = remember(uiState.visibleBranch) {
+        uiState.visibleBranch.lastOrNull { it.message.role == ChatRole.ASSISTANT }?.message?.id
+    }
 
     val listState = rememberLazyListState()
     LaunchedEffect(uiState.visibleBranch.size, uiState.streamingText.length, imeBottomPx > 0) {
         if (uiState.visibleBranch.isNotEmpty()) {
-            listState.scrollToItem(uiState.visibleBranch.lastIndex)
+            listState.scrollToItem(uiState.visibleBranch.size)
         }
+    }
+
+    val timeLabel = remember(uiState.visibleBranch.firstOrNull()?.message?.createdAtMillis) {
+        val ts = uiState.visibleBranch.firstOrNull()?.message?.createdAtMillis ?: System.currentTimeMillis()
+        DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(ts))
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -528,7 +561,7 @@ private fun ChatBodyContent(
                 start = 16.dp,
                 end = 16.dp,
                 top = 6.dp,
-                bottom = 12.dp,
+                bottom = 14.dp,
             ),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -542,22 +575,48 @@ private fun ChatBodyContent(
                     )
                 }
             } else {
-                items(
+                item(key = "conversation_timestamp") {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 2.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(palette.subtleSurface)
+                                .padding(horizontal = 12.dp, vertical = 4.dp),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.chat_today_time, timeLabel),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+
+                itemsIndexed(
                     items = uiState.visibleBranch,
-                    key = { it.message.id },
-                ) { visibleItem ->
+                    key = { _, item -> item.message.id },
+                ) { _, visibleItem ->
                     val isStreamingThis = visibleItem.message.id == uiState.streamingMessageId
                     ChatMessageCard(
                         item = visibleItem,
                         isStreamingThisMessage = isStreamingThis,
                         streamingText = uiState.streamingText,
                         isBusy = uiState.isGenerating,
+                        isLastAssistantMessage = visibleItem.message.id == lastAssistantId,
                         palette = palette,
                         onCopyText = onCopyText,
                         onRegenerate = { id -> onEvent(ChatEvent.RegenerateAssistant(id)) },
                         onEditUserMessage = { msg -> onEvent(ChatEvent.StartEditMessage(msg)) },
                         onDeleteMessage = { id -> onEvent(ChatEvent.DeleteMessage(id)) },
                         onSwitchBranch = { siblingId -> onEvent(ChatEvent.SwitchBranch(siblingId)) },
+                        onSendFollowUp = { prompt ->
+                            onEvent(ChatEvent.SendMessage(promptOverride = prompt))
+                        },
                     )
                 }
             }
@@ -579,7 +638,7 @@ private fun ChatBodyContent(
             }
         }
 
-        // Floating liquid glass composer pinned cleanly above ime.union(navigationBars) with zero gap.
+        // Detached floating pill composer + circular Ember action button matching the reference layout.
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -587,7 +646,7 @@ private fun ChatBodyContent(
                     brush = Brush.verticalGradient(
                         colorStops = arrayOf(
                             0.0f to Color.Transparent,
-                            0.35f to palette.bottomScrim.copy(alpha = palette.bottomScrim.alpha * 0.45f),
+                            0.40f to palette.bottomScrim.copy(alpha = palette.bottomScrim.alpha * 0.45f),
                             1.0f to palette.bottomScrim,
                         ),
                     ),
@@ -620,65 +679,77 @@ private fun ChatComposerBar(
     onStop: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val capsuleShape = RoundedCornerShape(28.dp)
+    val capsuleShape = RoundedCornerShape(999.dp)
     val canSend = composerText.isNotBlank() && !isLoadingModel
     val cs = MaterialTheme.colorScheme
+    val ext = CairnThemeTokens.extendedColors
     val placeholder = stringResource(
         if (isLoadingModel) {
             R.string.chat_composer_loading_placeholder
         } else {
-            R.string.chat_composer_placeholder
+            R.string.chat_composer_type_hint
         },
     )
 
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 8.dp)
-            .chatLiquidGlass(
-                shape = capsuleShape,
-                topColor = palette.bodyTop,
-                midColor = palette.bodyMid,
-                bottomColor = palette.bodyBottom,
-                rimTop = if (canSend || isGenerating) palette.userRimTop else palette.rimTop,
-                rimMid = palette.rimMid,
-                rimBottom = if (canSend || isGenerating) palette.userRimBottom else palette.rimBottom,
-                sheenTop = palette.sheenTop,
-                shadowOuter = palette.shadowOuter,
-                shadowInner = palette.shadowInner,
-                strokeWidth = 1.dp,
-                elevationSpread = 10.dp,
-            )
-            .padding(start = 18.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+            .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.Bottom,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Box(
+        Row(
             modifier = Modifier
                 .weight(1f)
-                .defaultMinSize(minHeight = 40.dp)
-                .padding(vertical = 8.dp),
-            contentAlignment = Alignment.CenterStart,
+                .defaultMinSize(minHeight = 50.dp)
+                .chatLiquidGlass(
+                    shape = capsuleShape,
+                    topColor = palette.pillSurface,
+                    midColor = palette.pillSurface,
+                    bottomColor = palette.bodyBottom,
+                    rimTop = palette.rimTop,
+                    rimMid = palette.pillRim,
+                    rimBottom = palette.rimBottom,
+                    sheenTop = palette.sheenTop,
+                    shadowOuter = palette.shadowOuter,
+                    elevationSpread = 6.dp,
+                )
+                .padding(start = 18.dp, end = 14.dp, top = 4.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            if (composerText.isEmpty()) {
-                Text(
-                    text = placeholder,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = cs.onSurfaceVariant.copy(alpha = 0.78f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(vertical = 8.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                if (composerText.isEmpty()) {
+                    Text(
+                        text = placeholder,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = cs.onSurfaceVariant.copy(alpha = 0.78f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                BasicTextField(
+                    value = composerText,
+                    onValueChange = onComposerChange,
+                    textStyle = MaterialTheme.typography.bodyMedium.copy(color = cs.onSurface),
+                    cursorBrush = SolidColor(cs.primary),
+                    maxLines = 5,
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("chat_composer_input"),
                 )
             }
-            BasicTextField(
-                value = composerText,
-                onValueChange = onComposerChange,
-                textStyle = MaterialTheme.typography.bodyLarge.copy(color = cs.onSurface),
-                cursorBrush = SolidColor(cs.primary),
-                maxLines = 5,
-                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("chat_composer_input"),
+            Icon(
+                imageVector = Icons.Outlined.Lock,
+                contentDescription = stringResource(R.string.chat_composer_offline_cd),
+                tint = ext.offlineReady.copy(alpha = 0.85f),
+                modifier = Modifier.size(18.dp),
             )
         }
 
@@ -697,26 +768,22 @@ private fun ChatComposerBar(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(40.dp)
+                            .size(48.dp)
                             .drawBehind {
                                 drawCircle(
-                                    color = cs.error.copy(alpha = 0.24f),
-                                    radius = size.minDimension * 0.62f,
+                                    color = cs.error.copy(alpha = 0.28f),
+                                    radius = size.minDimension * 0.60f,
                                 )
                             }
                             .clip(CircleShape)
-                            .background(
-                                Brush.linearGradient(
-                                    colors = listOf(cs.error, cs.error.copy(alpha = 0.82f)),
-                                ),
-                            ),
+                            .background(cs.error),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Stop,
                             contentDescription = stringResource(R.string.chat_stop_cd),
                             tint = cs.onError,
-                            modifier = Modifier.size(20.dp),
+                            modifier = Modifier.size(22.dp),
                         )
                     }
                 }
@@ -728,34 +795,29 @@ private fun ChatComposerBar(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(40.dp)
+                            .size(48.dp)
                             .drawBehind {
-                                if (canSend) {
-                                    drawCircle(
-                                        color = palette.composerGlow,
-                                        radius = size.minDimension * 0.62f,
-                                    )
+                                val glowColor = if (canSend) {
+                                    palette.composerGlow
+                                } else {
+                                    palette.composerGlow.copy(alpha = 0.16f)
                                 }
+                                drawCircle(
+                                    color = glowColor,
+                                    radius = size.minDimension * 0.60f,
+                                )
                             }
                             .clip(CircleShape)
                             .background(
-                                if (canSend) {
-                                    Brush.linearGradient(
-                                        colors = listOf(cs.primary, cs.primary.copy(alpha = 0.82f)),
-                                    )
-                                } else {
-                                    Brush.linearGradient(
-                                        colors = listOf(palette.subtleSurface, palette.subtleSurface),
-                                    )
-                                },
+                                if (canSend) cs.primary else cs.primary.copy(alpha = 0.72f),
                             ),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.Send,
                             contentDescription = stringResource(R.string.chat_send_cd),
-                            tint = if (canSend) cs.onPrimary else cs.onSurfaceVariant.copy(alpha = 0.55f),
-                            modifier = Modifier.size(19.dp),
+                            tint = cs.onPrimary.copy(alpha = if (canSend) 1f else 0.78f),
+                            modifier = Modifier.size(20.dp),
                         )
                     }
                 }
@@ -764,9 +826,8 @@ private fun ChatComposerBar(
     }
 }
 
-@Preview(name = "Chat Dark", showBackground = true, backgroundColor = 0xFF14161A)
-@Preview(name = "Chat Light", showBackground = true, backgroundColor = 0xFFF6F4F0)
-@Preview(name = "Chat Large Font", fontScale = 2.0f, showBackground = true, backgroundColor = 0xFF14161A)
+@Preview(name = "Chat Active Dark", showBackground = true, backgroundColor = 0xFF14161A)
+@Preview(name = "Chat Active Light", showBackground = true, backgroundColor = 0xFFF6F4F0)
 @Composable
 private fun ChatScreenPreview() {
     val sampleModel = InstalledModel(
@@ -827,6 +888,30 @@ private fun ChatScreenPreview() {
                 ),
                 estimatedContextTokens = 420,
                 activeContextWindow = 4096,
+            ),
+            onEvent = {},
+            onNavigateBack = {},
+            onOpenChatSettings = {},
+            onOpenModelLoading = {},
+            onCopyText = {},
+        )
+    }
+}
+
+@Preview(name = "Chat Empty Dark", showBackground = true, backgroundColor = 0xFF14161A)
+@Preview(name = "Chat Empty Light", showBackground = true, backgroundColor = 0xFFF6F4F0)
+@Composable
+private fun ChatScreenEmptyPreview() {
+    CairnTheme(themeMode = ThemeMode.LIGHT) {
+        ChatScreen(
+            uiState = ChatUiState(
+                isLoading = false,
+                conversation = Conversation(
+                    id = "c1",
+                    title = "New chat",
+                    createdAtMillis = 1000L,
+                    updatedAtMillis = 1000L,
+                ),
             ),
             onEvent = {},
             onNavigateBack = {},

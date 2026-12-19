@@ -230,11 +230,13 @@ class CompatibilityEvaluator @Inject constructor() {
     ): CompatibilityLabel? {
         if (!device.supportsArm64) return CompatibilityLabel.UNSUPPORTED
         val normalizedArch = architecture?.trim()?.lowercase()
-        if (normalizedArch != null && (normalizedArch in UNSUPPORTED_ARCHITECTURES || isUnsupportedMtpOrAuxiliaryArch(normalizedArch))) {
-            return CompatibilityLabel.UNSUPPORTED
+        if (normalizedArch != null) {
+            if (normalizedArch in UNSUPPORTED_ARCHITECTURES) return CompatibilityLabel.UNSUPPORTED
+            if (isUnsupportedMtpOrAuxiliaryArch(normalizedArch)) return CompatibilityLabel.UNSUPPORTED
         }
-        if (repoId != null && (ASR_FILENAME_REGEX.containsMatchIn(repoId) || MTP_FILENAME_REGEX.containsMatchIn(repoId))) {
-            return CompatibilityLabel.UNSUPPORTED
+        if (repoId != null) {
+            if (ASR_FILENAME_REGEX.containsMatchIn(repoId)) return CompatibilityLabel.UNSUPPORTED
+            if (MTP_FILENAME_REGEX.containsMatchIn(repoId)) return CompatibilityLabel.UNSUPPORTED
         }
         val params = estimatedParamCount?.takeIf { it > 0L } ?: return null
         // Approximate Q4_K_M footprint (~0.62 bytes/param)
