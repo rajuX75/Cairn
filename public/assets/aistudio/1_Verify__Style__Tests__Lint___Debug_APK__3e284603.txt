@@ -1,0 +1,1541 @@
+﻿2026-12-20T05:26:45.7033875Z Current runner version: '2.338.2'
+2026-12-20T05:26:45.7059730Z ##[group]Runner Image Provisioner
+2026-12-20T05:26:45.7060890Z Hosted Compute Agent
+2026-12-20T05:26:45.7061687Z Version: 20261207.648
+2026-12-20T05:26:45.7062532Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-20T05:26:45.7063467Z Build Date: 2026-12-07T12:11:09Z
+2026-12-20T05:26:45.7064308Z Worker ID: {be55e112-ca4b-49c4-9966-2c61fc0bff24}
+2026-12-20T05:26:45.7065224Z Region: centralus
+2026-12-20T05:26:45.7065939Z Cloud: Azure
+2026-12-20T05:26:45.7066610Z ##[endgroup]
+2026-12-20T05:26:45.7068637Z ##[group]Operating System
+2026-12-20T05:26:45.7069194Z Ubuntu
+2026-12-20T05:26:45.7069688Z 26.04.1
+2026-12-20T05:26:45.7070127Z LTS
+2026-12-20T05:26:45.7070557Z ##[endgroup]
+2026-12-20T05:26:45.7071101Z ##[group]Runner Image
+2026-12-20T05:26:45.7071641Z Image: ubuntu-26.04
+2026-12-20T05:26:45.7072136Z Version: 20261214.36.1
+2026-12-20T05:26:45.7073202Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-20T05:26:45.7074481Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-20T05:26:45.7075328Z ##[endgroup]
+2026-12-20T05:26:45.7076264Z ##[group]GITHUB_TOKEN Permissions
+2026-12-20T05:26:45.7078628Z Contents: read
+2026-12-20T05:26:45.7079196Z Metadata: read
+2026-12-20T05:26:45.7079667Z ##[endgroup]
+2026-12-20T05:26:45.7081356Z Secret source: Actions
+2026-12-20T05:26:45.7082183Z Cache mode: write
+2026-12-20T05:26:45.7083045Z Prepare workflow directory
+2026-12-20T05:26:45.7621439Z Prepare all required actions
+2026-12-20T05:26:45.7683146Z Getting action download info
+2026-12-20T05:26:46.1358198Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-20T05:26:46.7905642Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-20T05:26:47.3734691Z Download action repository 'gradle/actions@v4' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+2026-12-20T05:26:48.8253844Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-20T05:26:49.5406106Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-20T05:26:50.2930180Z Complete job name: Verify (Style, Tests, Lint & Debug APK)
+2026-12-20T05:26:50.3698124Z ##[group]Run actions/checkout@v4
+2026-12-20T05:26:50.3698737Z with:
+2026-12-20T05:26:50.3699078Z   fetch-depth: 0
+2026-12-20T05:26:50.3699382Z   repository: rajuX75/Cairn
+2026-12-20T05:26:50.3701431Z   token: ***
+2026-12-20T05:26:50.3701720Z   ssh-strict: true
+2026-12-20T05:26:50.3701992Z   ssh-user: git
+2026-12-20T05:26:50.3702286Z   persist-credentials: true
+2026-12-20T05:26:50.3702589Z   clean: true
+2026-12-20T05:26:50.3702853Z   sparse-checkout-cone-mode: true
+2026-12-20T05:26:50.3703219Z   fetch-tags: false
+2026-12-20T05:26:50.3703499Z   show-progress: true
+2026-12-20T05:26:50.3703803Z   lfs: false
+2026-12-20T05:26:50.3704100Z   submodules: false
+2026-12-20T05:26:50.3704410Z   set-safe-directory: true
+2026-12-20T05:26:50.3704749Z   allow-unsafe-pr-checkout: false
+2026-12-20T05:26:50.3705179Z env:
+2026-12-20T05:26:50.3705443Z   JAVA_VERSION: 17
+2026-12-20T05:26:50.3705734Z   CMAKE_VERSION: 3.22.1
+2026-12-20T05:26:50.3706045Z   LLAMA_CPP_TAG: b5120
+2026-12-20T05:26:50.3706480Z   LLAMA_CPP_COMMIT: e8a62631b3b05bcf2ad0e0c686881a9f3e3f03ca
+2026-12-20T05:26:50.3706918Z   LLAMA_CPP_DIR: inference/llamacpp/src/main/cpp/third_party/llama.cpp
+2026-12-20T05:26:50.3707313Z ##[endgroup]
+2026-12-20T05:26:50.4727349Z Syncing repository: rajuX75/Cairn
+2026-12-20T05:26:50.4729663Z ##[group]Getting Git version info
+2026-12-20T05:26:50.4730337Z Working directory is '/home/runner/work/Cairn/Cairn'
+2026-12-20T05:26:50.4758795Z [command]/usr/bin/git version
+2026-12-20T05:26:50.4809011Z git version 2.56.1
+2026-12-20T05:26:50.4870607Z ##[endgroup]
+2026-12-20T05:26:50.4889042Z Temporarily overriding HOME='/home/runner/work/_temp/20309838-cd15-43ae-969b-6a921c7d8495' before making global git config changes
+2026-12-20T05:26:50.4891014Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-20T05:26:50.4892806Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Cairn/Cairn
+2026-12-20T05:26:50.5064199Z Deleting the contents of '/home/runner/work/Cairn/Cairn'
+2026-12-20T05:26:50.5065787Z ##[group]Initializing the repository
+2026-12-20T05:26:50.5102757Z [command]/usr/bin/git init /home/runner/work/Cairn/Cairn
+2026-12-20T05:26:50.5348450Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-20T05:26:50.5354164Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-20T05:26:50.5355655Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-20T05:26:50.5356399Z hint: call:
+2026-12-20T05:26:50.5356861Z hint:
+2026-12-20T05:26:50.5357921Z hint: 	git config --global init.defaultBranch <name>
+2026-12-20T05:26:50.5358652Z hint:
+2026-12-20T05:26:50.5359298Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-20T05:26:50.5360227Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-20T05:26:50.5360946Z hint:
+2026-12-20T05:26:50.5373593Z hint: 	git branch -m <name>
+2026-12-20T05:26:50.5375102Z hint:
+2026-12-20T05:26:50.5375923Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-20T05:26:50.5376976Z Initialized empty Git repository in /home/runner/work/Cairn/Cairn/.git/
+2026-12-20T05:26:50.5379196Z [command]/usr/bin/git remote add origin https://github.com/rajuX75/Cairn
+2026-12-20T05:26:50.5599125Z ##[endgroup]
+2026-12-20T05:26:50.5600303Z ##[group]Disabling automatic garbage collection
+2026-12-20T05:26:50.5601163Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-20T05:26:50.5701119Z ##[endgroup]
+2026-12-20T05:26:50.5701761Z ##[group]Setting up auth
+2026-12-20T05:26:50.5731126Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-20T05:26:50.5757162Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-20T05:26:50.6093185Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-20T05:26:50.6117113Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-20T05:26:50.6315483Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-20T05:26:50.6342361Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-20T05:26:50.6532256Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-20T05:26:50.9446358Z ##[endgroup]
+2026-12-20T05:26:50.9460617Z ##[group]Fetching the repository
+2026-12-20T05:26:50.9462149Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-20T05:26:52.4731254Z From https://github.com/rajuX75/Cairn
+2026-12-20T05:26:52.4738341Z  * [new branch]      main       -> origin/main
+2026-12-20T05:26:52.4740406Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-20T05:26:52.4759071Z   origin/main
+2026-12-20T05:26:52.4765894Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-20T05:26:52.4785249Z df028e31503fffa549273e68f83b45ff740ba0de
+2026-12-20T05:26:52.4787828Z ##[endgroup]
+2026-12-20T05:26:52.4788878Z ##[group]Determining the checkout info
+2026-12-20T05:26:52.4789930Z ##[endgroup]
+2026-12-20T05:26:52.4803493Z [command]/usr/bin/git sparse-checkout disable
+2026-12-20T05:26:52.4850572Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-20T05:26:52.4874663Z ##[group]Checking out the ref
+2026-12-20T05:26:52.4878242Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-20T05:26:52.8029615Z Switched to a new branch 'main'
+2026-12-20T05:26:52.8038856Z branch 'main' set up to track 'origin/main'.
+2026-12-20T05:26:52.8054676Z ##[endgroup]
+2026-12-20T05:26:52.8148915Z [command]/usr/bin/git log -1 --format=%H
+2026-12-20T05:26:52.8150543Z df028e31503fffa549273e68f83b45ff740ba0de
+2026-12-20T05:26:52.8386035Z ##[group]Run actions/setup-java@v4
+2026-12-20T05:26:52.8386338Z with:
+2026-12-20T05:26:52.8386588Z   java-version: 17
+2026-12-20T05:26:52.8386861Z   distribution: temurin
+2026-12-20T05:26:52.8387088Z   java-package: jdk
+2026-12-20T05:26:52.8387295Z   check-latest: false
+2026-12-20T05:26:52.8387657Z   server-id: github
+2026-12-20T05:26:52.8387882Z   server-username: GITHUB_ACTOR
+2026-12-20T05:26:52.8388119Z   server-password: GITHUB_TOKEN
+2026-12-20T05:26:52.8388353Z   overwrite-settings: true
+2026-12-20T05:26:52.8388606Z   job-status: success
+2026-12-20T05:26:52.8390452Z   token: ***
+2026-12-20T05:26:52.8390671Z env:
+2026-12-20T05:26:52.8390849Z   JAVA_VERSION: 17
+2026-12-20T05:26:52.8391054Z   CMAKE_VERSION: 3.22.1
+2026-12-20T05:26:52.8391271Z   LLAMA_CPP_TAG: b5120
+2026-12-20T05:26:52.8391533Z   LLAMA_CPP_COMMIT: e8a62631b3b05bcf2ad0e0c686881a9f3e3f03ca
+2026-12-20T05:26:52.8391903Z   LLAMA_CPP_DIR: inference/llamacpp/src/main/cpp/third_party/llama.cpp
+2026-12-20T05:26:52.8392259Z ##[endgroup]
+2026-12-20T05:26:52.9839818Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-20T05:26:52.9848368Z ##[group]Installed distributions
+2026-12-20T05:26:52.9867860Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-20T05:26:52.9868390Z Setting Java 17.0.21+2 as the default
+2026-12-20T05:26:52.9874646Z (node:2006) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-20T05:26:52.9875806Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-20T05:26:52.9878328Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-20T05:26:52.9937147Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-20T05:26:52.9937886Z 
+2026-12-20T05:26:52.9938375Z Java configuration:
+2026-12-20T05:26:52.9938953Z   Distribution: temurin
+2026-12-20T05:26:52.9939643Z   Version: 17.0.21+2
+2026-12-20T05:26:52.9940259Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:26:52.9940934Z 
+2026-12-20T05:26:52.9941543Z ##[endgroup]
+2026-12-20T05:26:52.9972445Z Creating settings.xml with server-id: github
+2026-12-20T05:26:53.0011896Z Writing to /home/runner/.m2/settings.xml
+2026-12-20T05:26:53.0350440Z ##[group]Run gradle/actions/setup-gradle@v4
+2026-12-20T05:26:53.0350900Z with:
+2026-12-20T05:26:53.0351223Z   cache-disabled: false
+2026-12-20T05:26:53.0351594Z   cache-read-only: false
+2026-12-20T05:26:53.0351958Z   cache-write-only: false
+2026-12-20T05:26:53.0352359Z   cache-overwrite-existing: false
+2026-12-20T05:26:53.0352810Z   cache-cleanup: on-success
+2026-12-20T05:26:53.0353266Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-20T05:26:53.0353735Z   add-job-summary: always
+2026-12-20T05:26:53.0354126Z   add-job-summary-as-pr-comment: never
+2026-12-20T05:26:53.0354557Z   dependency-graph: disabled
+2026-12-20T05:26:53.0355032Z   dependency-graph-report-dir: dependency-graph-reports
+2026-12-20T05:26:53.0355639Z   dependency-graph-continue-on-failure: true
+2026-12-20T05:26:53.0356127Z   build-scan-publish: false
+2026-12-20T05:26:53.0356532Z   validate-wrappers: true
+2026-12-20T05:26:53.0356903Z   allow-snapshot-wrappers: false
+2026-12-20T05:26:53.0357388Z   gradle-home-cache-strict-match: false
+2026-12-20T05:26:53.0358037Z   workflow-job-context: null
+2026-12-20T05:26:53.0361436Z   github-token: ***
+2026-12-20T05:26:53.0361750Z env:
+2026-12-20T05:26:53.0362028Z   JAVA_VERSION: 17
+2026-12-20T05:26:53.0362362Z   CMAKE_VERSION: 3.22.1
+2026-12-20T05:26:53.0363136Z   LLAMA_CPP_TAG: b5120
+2026-12-20T05:26:53.0363616Z   LLAMA_CPP_COMMIT: e8a62631b3b05bcf2ad0e0c686881a9f3e3f03ca
+2026-12-20T05:26:53.0364279Z   LLAMA_CPP_DIR: inference/llamacpp/src/main/cpp/third_party/llama.cpp
+2026-12-20T05:26:53.0365066Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:26:53.0366041Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:26:53.0366603Z ##[endgroup]
+2026-12-20T05:26:53.5196701Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-20T05:26:53.5220603Z Preparing cache for cleanup.
+2026-12-20T05:26:53.5261160Z ##[group]Restore Gradle state from cache
+2026-12-20T05:26:53.6616257Z Cache hit for restore-key: gradle-home-v1|Linux-X64|verify[5d29c6383850b4a75991989da87e4f12]-1309e42b45c326a8bb6ab986abe646d736b10234
+2026-12-20T05:26:54.3451023Z Received 14715361 of 14715361 (100.0%), 26.0 MBs/sec
+2026-12-20T05:26:54.3451904Z Cache Size: ~14 MB (14715361 B)
+2026-12-20T05:26:54.3501115Z [command]/usr/bin/tar -xf /home/runner/work/_temp/cee861d0-2b4e-426a-bc6e-8eabcf653e5e/cache.tzst -P -C /home/runner/work/Cairn/Cairn --use-compress-program unzstd
+2026-12-20T05:26:54.4587328Z Cache restored successfully
+2026-12-20T05:26:54.4596234Z Restored cache entry with key gradle-home-v1|Linux-X64|verify[5d29c6383850b4a75991989da87e4f12]-df028e31503fffa549273e68f83b45ff740ba0de to /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 953ms
+2026-12-20T05:26:54.5911040Z Cache hit for: gradle-groovy-dsl-v1-28b9a41f693ba754e53f6f5a3dfc445c
+2026-12-20T05:26:54.5959820Z Cache hit for: gradle-kotlin-dsl-v1-475b88bfe159ce5742776c9980b0e1a1
+2026-12-20T05:26:54.6022371Z Cache hit for: gradle-dependencies-v1-4fba675fcaa1c0c80d128a3e7befb2a4
+2026-12-20T05:26:54.6064160Z Cache hit for: gradle-wrapper-zips-v1-8c0de4c6bda6041d6e054bf825a89c98
+2026-12-20T05:26:54.6090657Z Cache hit for: gradle-transforms-v1-1c066b4ea0da5908ad220943c344d526
+2026-12-20T05:26:54.6124783Z Cache hit for: gradle-generated-gradle-jars-v1-cb4b032a7d08b9bf1e84e9eacaebcc29
+2026-12-20T05:26:54.6200232Z Cache hit for: gradle-instrumented-jars-v1-da27189608cc64b8ccdc1e8234084779
+2026-12-20T05:26:54.9578155Z Received 90811 of 90811 (100.0%), 0.4 MBs/sec
+2026-12-20T05:26:54.9578791Z Cache Size: ~0 MB (90811 B)
+2026-12-20T05:26:54.9646174Z [command]/usr/bin/tar -xf /home/runner/work/_temp/9963df45-b89e-4ec6-a2e3-576c56b03de8/cache.tzst -P -C /home/runner/work/Cairn/Cairn --use-compress-program unzstd
+2026-12-20T05:26:54.9740579Z Cache restored successfully
+2026-12-20T05:26:54.9742834Z Restored cache entry with key gradle-groovy-dsl-v1-28b9a41f693ba754e53f6f5a3dfc445c to /home/runner/.gradle/caches/*/groovy-dsl/*/ in 514ms
+2026-12-20T05:26:55.0089648Z Received 60971 of 60971 (100.0%), 0.2 MBs/sec
+2026-12-20T05:26:55.0090513Z Cache Size: ~0 MB (60971 B)
+2026-12-20T05:26:55.0116632Z [command]/usr/bin/tar -xf /home/runner/work/_temp/8cb0f72e-c8d7-49db-93ac-73ab917ec860/cache.tzst -P -C /home/runner/work/Cairn/Cairn --use-compress-program unzstd
+2026-12-20T05:26:55.0185401Z Cache restored successfully
+2026-12-20T05:26:55.0187113Z Restored cache entry with key gradle-instrumented-jars-v1-da27189608cc64b8ccdc1e8234084779 to /home/runner/.gradle/caches/jars-*/*/ in 558ms
+2026-12-20T05:26:55.1409032Z Received 858010 of 858010 (100.0%), 2.2 MBs/sec
+2026-12-20T05:26:55.1409701Z Cache Size: ~1 MB (858010 B)
+2026-12-20T05:26:55.1423044Z [command]/usr/bin/tar -xf /home/runner/work/_temp/55ad1e0e-c6bf-4366-b48a-1ef217646e0e/cache.tzst -P -C /home/runner/work/Cairn/Cairn --use-compress-program unzstd
+2026-12-20T05:26:55.7538013Z Received 46137344 of 825963725 (5.6%), 43.4 MBs/sec
+2026-12-20T05:26:55.7558516Z Received 54525952 of 136331462 (40.0%), 51.8 MBs/sec
+2026-12-20T05:26:55.7876999Z Received 50331648 of 194326289 (25.9%), 47.2 MBs/sec
+2026-12-20T05:26:55.7975452Z Received 29410488 of 41993400 (70.0%), 27.9 MBs/sec
+2026-12-20T05:26:55.8418410Z Cache restored successfully
+2026-12-20T05:26:55.8710113Z Restored cache entry with key gradle-kotlin-dsl-v1-475b88bfe159ce5742776c9980b0e1a1 to /home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/,/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/ in 1410ms
+2026-12-20T05:26:56.1007828Z Received 41993400 of 41993400 (100.0%), 30.6 MBs/sec
+2026-12-20T05:26:56.1008889Z Cache Size: ~40 MB (41993400 B)
+2026-12-20T05:26:56.2545308Z [command]/usr/bin/tar -xf /home/runner/work/_temp/d3bb31b7-06a6-4034-9c04-46ceb8e5c83a/cache.tzst -P -C /home/runner/work/Cairn/Cairn --use-compress-program unzstd
+2026-12-20T05:26:56.9276856Z Received 134217728 of 825963725 (16.2%), 58.3 MBs/sec
+2026-12-20T05:26:56.9286677Z Received 134217728 of 136331462 (98.4%), 58.6 MBs/sec
+2026-12-20T05:26:56.9290460Z Received 134217728 of 194326289 (69.1%), 58.9 MBs/sec
+2026-12-20T05:26:56.9798753Z Received 136331462 of 136331462 (100.0%), 58.1 MBs/sec
+2026-12-20T05:26:56.9823529Z Cache Size: ~130 MB (136331462 B)
+2026-12-20T05:26:57.1341314Z [command]/usr/bin/tar -xf /home/runner/work/_temp/c6efadbb-9eb6-4010-b02e-8dc5785be09d/cache.tzst -P -C /home/runner/work/Cairn/Cairn --use-compress-program unzstd
+2026-12-20T05:26:57.7833416Z Received 194326289 of 194326289 (100.0%), 61.2 MBs/sec
+2026-12-20T05:26:57.7849123Z Cache Size: ~185 MB (194326289 B)
+2026-12-20T05:26:57.8194755Z Cache restored successfully
+2026-12-20T05:26:57.8479177Z Restored cache entry with key gradle-generated-gradle-jars-v1-cb4b032a7d08b9bf1e84e9eacaebcc29 to /home/runner/.gradle/caches/9.3.1/generated-gradle-jars/gradle-api-9.3.1.jar in 3387ms
+2026-12-20T05:26:57.9240869Z [command]/usr/bin/tar -xf /home/runner/work/_temp/65922fd8-5d70-458f-b1a6-c6c01f1bb7ef/cache.tzst -P -C /home/runner/work/Cairn/Cairn --use-compress-program unzstd
+2026-12-20T05:26:57.9329577Z Received 201326592 of 825963725 (24.4%), 60.0 MBs/sec
+2026-12-20T05:26:59.8599457Z Received 268435456 of 825963725 (32.5%), 49.9 MBs/sec
+2026-12-20T05:26:59.8649726Z Cache restored successfully
+2026-12-20T05:26:59.8858801Z Restored cache entry with key gradle-wrapper-zips-v1-8c0de4c6bda6041d6e054bf825a89c98 to /home/runner/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks in 5417ms
+2026-12-20T05:27:01.9308868Z Received 402653184 of 825963725 (48.7%), 53.4 MBs/sec
+2026-12-20T05:27:05.0348877Z Received 536870912 of 825963725 (65.0%), 49.7 MBs/sec
+2026-12-20T05:27:08.1298660Z Received 671088640 of 825963725 (81.2%), 47.8 MBs/sec
+2026-12-20T05:27:10.6448735Z Received 805306368 of 825963725 (97.5%), 48.3 MBs/sec
+2026-12-20T05:27:11.1452275Z Received 825963725 of 825963725 (100.0%), 48.0 MBs/sec
+2026-12-20T05:27:11.1459018Z Cache Size: ~788 MB (825963725 B)
+2026-12-20T05:27:11.1489203Z [command]/usr/bin/tar -xf /home/runner/work/_temp/124c5d79-6ab7-4b1d-b093-4e31450680bc/cache.tzst -P -C /home/runner/work/Cairn/Cairn --use-compress-program unzstd
+2026-12-20T05:27:11.9785223Z Cache restored successfully
+2026-12-20T05:27:11.9866327Z Restored cache entry with key gradle-transforms-v1-1c066b4ea0da5908ad220943c344d526 to /home/runner/.gradle/caches/transforms-4/*/,/home/runner/.gradle/caches/*/transforms/*/ in 17525ms
+2026-12-20T05:27:21.4731733Z Cache restored successfully
+2026-12-20T05:27:21.6694208Z Restored cache entry with key gradle-dependencies-v1-4fba675fcaa1c0c80d128a3e7befb2a4 to /home/runner/.gradle/caches/modules-*/files-*/*/*/*/* in 27209ms
+2026-12-20T05:27:21.7017345Z ##[endgroup]
+2026-12-20T05:27:21.7255375Z ##[group]All Gradle Wrapper jars are valid
+2026-12-20T05:27:21.7259001Z ✓ Found known Gradle Wrapper JAR files:
+2026-12-20T05:27:21.7259822Z   b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13 gradle/wrapper/gradle-wrapper.jar
+2026-12-20T05:27:21.7260785Z ##[endgroup]
+2026-12-20T05:27:21.8321400Z ##[group]Run chmod +x gradlew
+2026-12-20T05:27:21.8321932Z [36;1mchmod +x gradlew[0m
+2026-12-20T05:27:21.8346097Z shell: /usr/bin/bash -e {0}
+2026-12-20T05:27:21.8346392Z env:
+2026-12-20T05:27:21.8346628Z   JAVA_VERSION: 17
+2026-12-20T05:27:21.8346876Z   CMAKE_VERSION: 3.22.1
+2026-12-20T05:27:21.8347142Z   LLAMA_CPP_TAG: b5120
+2026-12-20T05:27:21.8347780Z   LLAMA_CPP_COMMIT: e8a62631b3b05bcf2ad0e0c686881a9f3e3f03ca
+2026-12-20T05:27:21.8348228Z   LLAMA_CPP_DIR: inference/llamacpp/src/main/cpp/third_party/llama.cpp
+2026-12-20T05:27:21.8348688Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:27:21.8349168Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:27:21.8349587Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T05:27:21.8349919Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-20T05:27:21.8350244Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T05:27:21.8350617Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T05:27:21.8351045Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T05:27:21.8351503Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T05:27:21.8351839Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T05:27:21.8352136Z ##[endgroup]
+2026-12-20T05:27:22.2998012Z ##[group]Run actions/cache@v4
+2026-12-20T05:27:22.2998454Z with:
+2026-12-20T05:27:22.2998862Z   path: inference/llamacpp/src/main/cpp/third_party/llama.cpp
+2026-12-20T05:27:22.2999490Z   key: llamacpp-b5120-e8a62631b3b05bcf2ad0e0c686881a9f3e3f03ca
+2026-12-20T05:27:22.2999972Z   enableCrossOsArchive: false
+2026-12-20T05:27:22.3000325Z   fail-on-cache-miss: false
+2026-12-20T05:27:22.3000671Z   lookup-only: false
+2026-12-20T05:27:22.3001006Z   save-always: false
+2026-12-20T05:27:22.3001397Z env:
+2026-12-20T05:27:22.3001698Z   JAVA_VERSION: 17
+2026-12-20T05:27:22.3002026Z   CMAKE_VERSION: 3.22.1
+2026-12-20T05:27:22.3002371Z   LLAMA_CPP_TAG: b5120
+2026-12-20T05:27:22.3002829Z   LLAMA_CPP_COMMIT: e8a62631b3b05bcf2ad0e0c686881a9f3e3f03ca
+2026-12-20T05:27:22.3003457Z   LLAMA_CPP_DIR: inference/llamacpp/src/main/cpp/third_party/llama.cpp
+2026-12-20T05:27:22.3004115Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:27:22.3004859Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:27:22.3005493Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T05:27:22.3006003Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-20T05:27:22.3006587Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T05:27:22.3007113Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T05:27:22.3007871Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T05:27:22.3008787Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T05:27:22.3009243Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T05:27:22.3009647Z ##[endgroup]
+2026-12-20T05:27:22.3943085Z (node:2125) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-20T05:27:22.3944253Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-20T05:27:22.5145891Z Cache not found for input keys: llamacpp-b5120-e8a62631b3b05bcf2ad0e0c686881a9f3e3f03ca
+2026-12-20T05:27:22.7208540Z ##[group]Run if [ ! -f "$LLAMA_CPP_DIR/CMakeLists.txt" ] || [ ! -f "$LLAMA_CPP_DIR/include/llama.h" ] || [ ! -f "$LLAMA_CPP_DIR/src/llama.cpp" ]; then
+2026-12-20T05:27:22.7209839Z [36;1mif [ ! -f "$LLAMA_CPP_DIR/CMakeLists.txt" ] || [ ! -f "$LLAMA_CPP_DIR/include/llama.h" ] || [ ! -f "$LLAMA_CPP_DIR/src/llama.cpp" ]; then[0m
+2026-12-20T05:27:22.7210796Z [36;1m  echo "Fetching pinned llama.cpp $LLAMA_CPP_TAG ($LLAMA_CPP_COMMIT)..."[0m
+2026-12-20T05:27:22.7211410Z [36;1m  rm -rf "$LLAMA_CPP_DIR"[0m
+2026-12-20T05:27:22.7211916Z [36;1m  mkdir -p "$(dirname "$LLAMA_CPP_DIR")"[0m
+2026-12-20T05:27:22.7212749Z [36;1m  git clone --depth 1 --branch "$LLAMA_CPP_TAG" https://github.com/ggml-org/llama.cpp.git "$LLAMA_CPP_DIR"[0m
+2026-12-20T05:27:22.7213613Z [36;1m  ACTUAL_SHA="$(git -C "$LLAMA_CPP_DIR" rev-parse HEAD)"[0m
+2026-12-20T05:27:22.7214198Z [36;1m  if [ "$ACTUAL_SHA" != "$LLAMA_CPP_COMMIT" ]; then[0m
+2026-12-20T05:27:22.7214973Z [36;1m    echo "::error::llama.cpp commit mismatch! Expected $LLAMA_CPP_COMMIT, got $ACTUAL_SHA"[0m
+2026-12-20T05:27:22.7216542Z [36;1m    exit 1[0m
+2026-12-20T05:27:22.7216895Z [36;1m  fi[0m
+2026-12-20T05:27:22.7217260Z [36;1m  rm -rf "$LLAMA_CPP_DIR/.git"[0m
+2026-12-20T05:27:22.7217800Z [36;1melse[0m
+2026-12-20T05:27:22.7218207Z [36;1m  echo "Using vendored llama.cpp already present in repository."[0m
+2026-12-20T05:27:22.7218627Z [36;1mfi[0m
+2026-12-20T05:27:22.7247946Z shell: /usr/bin/bash -e {0}
+2026-12-20T05:27:22.7248365Z env:
+2026-12-20T05:27:22.7248678Z   JAVA_VERSION: 17
+2026-12-20T05:27:22.7249024Z   CMAKE_VERSION: 3.22.1
+2026-12-20T05:27:22.7249390Z   LLAMA_CPP_TAG: b5120
+2026-12-20T05:27:22.7249933Z   LLAMA_CPP_COMMIT: e8a62631b3b05bcf2ad0e0c686881a9f3e3f03ca
+2026-12-20T05:27:22.7250664Z   LLAMA_CPP_DIR: inference/llamacpp/src/main/cpp/third_party/llama.cpp
+2026-12-20T05:27:22.7251339Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:27:22.7252172Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:27:22.7252868Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T05:27:22.7253366Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-20T05:27:22.7253826Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T05:27:22.7254295Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T05:27:22.7254942Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T05:27:22.7255632Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T05:27:22.7256118Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T05:27:22.7256522Z ##[endgroup]
+2026-12-20T05:27:22.9269866Z Using vendored llama.cpp already present in repository.
+2026-12-20T05:27:23.1640755Z ##[group]Run SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+2026-12-20T05:27:23.1641726Z [36;1mSDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"[0m
+2026-12-20T05:27:23.1642398Z [36;1mSDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"[0m
+2026-12-20T05:27:23.1642953Z [36;1myes | "$SDKMANAGER" --licenses >/dev/null || true[0m
+2026-12-20T05:27:23.1643435Z [36;1mif [ ! -d "$SDK_ROOT/cmake/$CMAKE_VERSION" ]; then[0m
+2026-12-20T05:27:23.1643888Z [36;1m  "$SDKMANAGER" "cmake;$CMAKE_VERSION"[0m
+2026-12-20T05:27:23.1644354Z [36;1mfi[0m
+2026-12-20T05:27:23.1644735Z [36;1mif [ ! -d "$SDK_ROOT/ndk/27.2.12479018" ]; then[0m
+2026-12-20T05:27:23.1645158Z [36;1m  "$SDKMANAGER" "ndk;27.2.12479018"[0m
+2026-12-20T05:27:23.1645581Z [36;1mfi[0m
+2026-12-20T05:27:23.1671062Z shell: /usr/bin/bash -e {0}
+2026-12-20T05:27:23.1671613Z env:
+2026-12-20T05:27:23.1671967Z   JAVA_VERSION: 17
+2026-12-20T05:27:23.1672451Z   CMAKE_VERSION: 3.22.1
+2026-12-20T05:27:23.1672844Z   LLAMA_CPP_TAG: b5120
+2026-12-20T05:27:23.1673321Z   LLAMA_CPP_COMMIT: e8a62631b3b05bcf2ad0e0c686881a9f3e3f03ca
+2026-12-20T05:27:23.1673841Z   LLAMA_CPP_DIR: inference/llamacpp/src/main/cpp/third_party/llama.cpp
+2026-12-20T05:27:23.1674447Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:27:23.1675010Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:27:23.1675597Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T05:27:23.1676033Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-20T05:27:23.1676471Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T05:27:23.1676888Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T05:27:23.1677443Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T05:27:23.1678342Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T05:27:23.1678796Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T05:27:23.1679242Z ##[endgroup]
+2026-12-20T05:27:28.4945829Z yes: standard output: Broken pipe
+2026-12-20T05:27:29.4325851Z Loading package information...                                                  
+2026-12-20T05:27:29.5715925Z Loading local repository...                                                     
+2026-12-20T05:27:29.5721908Z [                                       ] 3% Loading local repository...        
+2026-12-20T05:27:29.5818615Z [                                       ] 3% Fetch remote repository...         
+2026-12-20T05:27:29.9349145Z [=                                      ] 3% Fetch remote repository...         
+2026-12-20T05:27:29.9966249Z [=                                      ] 4% Fetch remote repository...         
+2026-12-20T05:27:30.0208586Z [=                                      ] 5% Fetch remote repository...         
+2026-12-20T05:27:30.0968666Z [==                                     ] 5% Fetch remote repository...         
+2026-12-20T05:27:30.1600836Z [==                                     ] 6% Fetch remote repository...         
+2026-12-20T05:27:30.2358601Z [==                                     ] 7% Fetch remote repository...         
+2026-12-20T05:27:30.2378450Z [==                                     ] 7% Computing updates...               
+2026-12-20T05:27:30.2490396Z [===                                    ] 8% Computing updates...               
+2026-12-20T05:27:30.2695218Z [===                                    ] 10% Computing updates...              
+2026-12-20T05:27:30.6224398Z [===                                    ] 10% Installing CMake 3.22.1           
+2026-12-20T05:27:30.6770624Z [===                                    ] 10% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.7063858Z [====                                   ] 10% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.7398645Z [====                                   ] 11% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.7690124Z [====                                   ] 12% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.7892944Z [=====                                  ] 13% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.8075714Z [=====                                  ] 14% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.8152223Z [=====                                  ] 15% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.8173958Z [======                                 ] 15% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.8268394Z [======                                 ] 16% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.8445345Z [======                                 ] 17% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.8526599Z [=======                                ] 18% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.8664371Z [=======                                ] 19% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.8717019Z [=======                                ] 20% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.8795061Z [========                               ] 20% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.8908746Z [========                               ] 21% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.9048560Z [========                               ] 22% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.9117031Z [=========                              ] 23% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.9248939Z [=========                              ] 24% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.9302415Z [=========                              ] 25% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.9355353Z [==========                             ] 25% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.9489199Z [==========                             ] 26% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.9599893Z [==========                             ] 27% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.9716556Z [===========                            ] 28% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.9819087Z [===========                            ] 29% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.9869073Z [===========                            ] 30% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:30.9943951Z [============                           ] 30% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:31.0044154Z [============                           ] 31% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:31.0168419Z [============                           ] 32% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:31.0181865Z [============                           ] 33% Downloading cmake-3.22.1-linux.zip
+2026-12-20T05:27:31.3069060Z [============                           ] 33% Unzipping...                      
+2026-12-20T05:27:31.3108264Z [============                           ] 33% Unzipping... bin/cmake            
+2026-12-20T05:27:31.3326132Z [=============                          ] 33% Unzipping... bin/cmake            
+2026-12-20T05:27:31.3518460Z [=============                          ] 34% Unzipping... bin/cmake            
+2026-12-20T05:27:31.3628446Z [=============                          ] 35% Unzipping... bin/cmake            
+2026-12-20T05:27:31.3719563Z [==============                         ] 35% Unzipping... bin/cmake            
+2026-12-20T05:27:31.3918514Z [==============                         ] 36% Unzipping... bin/cmake            
+2026-12-20T05:27:31.4098383Z [==============                         ] 37% Unzipping... bin/cmake            
+2026-12-20T05:27:31.4268479Z [===============                        ] 38% Unzipping... bin/cmake            
+2026-12-20T05:27:31.5904270Z [===============                        ] 39% Unzipping... bin/cmake            
+2026-12-20T05:27:31.6089085Z [===============                        ] 39% Unzipping... bin/ctest            
+2026-12-20T05:27:31.6169971Z [===============                        ] 40% Unzipping... bin/ctest            
+2026-12-20T05:27:31.6258379Z [================                       ] 40% Unzipping... bin/ctest            
+2026-12-20T05:27:31.6408654Z [================                       ] 41% Unzipping... bin/ctest            
+2026-12-20T05:27:31.6628337Z [================                       ] 42% Unzipping... bin/ctest            
+2026-12-20T05:27:31.6811517Z [=================                      ] 43% Unzipping... bin/ctest            
+2026-12-20T05:27:31.6960725Z [=================                      ] 44% Unzipping... bin/ctest            
+2026-12-20T05:27:31.7025590Z [=================                      ] 45% Unzipping... bin/ctest            
+2026-12-20T05:27:31.7098526Z [==================                     ] 45% Unzipping... bin/ctest            
+2026-12-20T05:27:31.7468640Z [==================                     ] 46% Unzipping... bin/ctest            
+2026-12-20T05:27:31.7580827Z [==================                     ] 46% Unzipping... bin/cpack            
+2026-12-20T05:27:31.7718934Z [==================                     ] 47% Unzipping... bin/cpack            
+2026-12-20T05:27:31.7846318Z [===================                    ] 48% Unzipping... bin/cpack            
+2026-12-20T05:27:31.7995313Z [===================                    ] 49% Unzipping... bin/cpack            
+2026-12-20T05:27:31.8079655Z [===================                    ] 50% Unzipping... bin/cpack            
+2026-12-20T05:27:31.8128244Z [====================                   ] 50% Unzipping... bin/cpack            
+2026-12-20T05:27:31.8257116Z [====================                   ] 51% Unzipping... bin/cpack            
+2026-12-20T05:27:31.8493989Z [====================                   ] 52% Unzipping... bin/cpack            
+2026-12-20T05:27:31.8500102Z [====================                   ] 52% Unzipping... share/vim/vimfiles/in
+2026-12-20T05:27:31.8518389Z [====================                   ] 52% Unzipping... share/vim/vimfiles/sy
+2026-12-20T05:27:31.9825120Z [====================                   ] 52% Unzipping... share/aclocal/cmake.m
+2026-12-20T05:27:31.9826022Z [====================                   ] 52% Unzipping... share/emacs/site-lisp
+2026-12-20T05:27:31.9838444Z [====================                   ] 52% Unzipping... share/cmake-3.22/incl
+2026-12-20T05:27:32.2241956Z [====================                   ] 52% Unzipping... share/cmake-3.22/Help
+2026-12-20T05:27:32.4289584Z [=====================                  ] 53% Unzipping... share/cmake-3.22/Help
+2026-12-20T05:27:32.4519224Z [=====================                  ] 53% Unzipping... share/cmake-3.22/Temp
+2026-12-20T05:27:32.5715041Z [=====================                  ] 53% Unzipping... share/cmake-3.22/Modu
+2026-12-20T05:27:32.8414931Z [=====================                  ] 54% Unzipping... share/cmake-3.22/Modu
+2026-12-20T05:27:32.8416016Z [=====================                  ] 54% Unzipping... share/bash-completion
+2026-12-20T05:27:32.8420922Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/Copyri
+2026-12-20T05:27:32.8421697Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmzlib
+2026-12-20T05:27:32.8422516Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmzstd
+2026-12-20T05:27:32.8423958Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmnght
+2026-12-20T05:27:32.8425397Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmsys/
+2026-12-20T05:27:32.8426701Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmcurl
+2026-12-20T05:27:32.8427572Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmlibr
+2026-12-20T05:27:32.8428392Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmliba
+2026-12-20T05:27:32.8430752Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmlibl
+2026-12-20T05:27:32.8431479Z [=====================                  ] 54% Unzipping... doc/cmake-3.22/cmlibu
+2026-12-20T05:27:32.8432500Z [=====================                  ] 54% Unzipping... doc/openssl-1.1.1l/LI
+2026-12-20T05:27:32.8609367Z [=====================                  ] 54% Unzipping... source.properties    
+2026-12-20T05:27:32.8632477Z [=====================                  ] 54% Unzipping... bin/ninja            
+2026-12-20T05:27:32.8634537Z [=====================                  ] 54% Unzipping... doc/ninja/LICENSE    
+2026-12-20T05:27:32.8637189Z [=====================                  ] 54% Unzipping... share/cmake-3.22/Modu
+2026-12-20T05:27:32.8707770Z [=====================                  ] 55% Unzipping... share/cmake-3.22/Modu
+2026-12-20T05:27:32.8708657Z [=======================================] 100% Unzipping... share/cmake-3.22/Mod
+2026-12-20T05:27:33.1714129Z 
+2026-12-20T05:27:34.1659356Z Loading package information...                                                  
+2026-12-20T05:27:34.2809111Z Loading local repository...                                                     
+2026-12-20T05:27:34.2825490Z [                                       ] 3% Loading local repository...        
+2026-12-20T05:27:34.2898897Z [                                       ] 3% Fetch remote repository...         
+2026-12-20T05:27:34.6068938Z [=                                      ] 3% Fetch remote repository...         
+2026-12-20T05:27:34.6708788Z [=                                      ] 4% Fetch remote repository...         
+2026-12-20T05:27:34.6990757Z [=                                      ] 5% Fetch remote repository...         
+2026-12-20T05:27:34.7999242Z [==                                     ] 5% Fetch remote repository...         
+2026-12-20T05:27:34.8828956Z [==                                     ] 6% Fetch remote repository...         
+2026-12-20T05:27:34.9356427Z [==                                     ] 7% Fetch remote repository...         
+2026-12-20T05:27:34.9416986Z [==                                     ] 7% Computing updates...               
+2026-12-20T05:27:34.9645060Z [===                                    ] 8% Computing updates...               
+2026-12-20T05:27:34.9808486Z [===                                    ] 10% Computing updates...              
+2026-12-20T05:27:35.3299408Z [===                                    ] 10% Installing NDK (Side by side) 27.2
+2026-12-20T05:27:35.5956795Z [===                                    ] 10% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:35.8551177Z [====                                   ] 10% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:36.1299570Z [====                                   ] 11% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:36.3383352Z [====                                   ] 12% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:36.5701810Z [=====                                  ] 13% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:36.7966568Z [=====                                  ] 14% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:36.9630508Z [=====                                  ] 15% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:37.0421922Z [======                                 ] 15% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:37.1788636Z [======                                 ] 16% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:37.3518213Z [======                                 ] 17% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:37.4924419Z [=======                                ] 18% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:37.7440650Z [=======                                ] 19% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:37.8219639Z [=======                                ] 20% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:37.9244317Z [========                               ] 20% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:38.0970730Z [========                               ] 21% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:38.2724580Z [========                               ] 22% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:38.4692412Z [=========                              ] 23% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:38.6634383Z [=========                              ] 24% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:38.7354555Z [=========                              ] 25% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:38.7962954Z [==========                             ] 25% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:38.9463633Z [==========                             ] 26% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:39.0579346Z [==========                             ] 27% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:39.2338179Z [===========                            ] 28% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:39.3459546Z [===========                            ] 29% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:39.4101510Z [===========                            ] 30% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:39.5012998Z [============                           ] 30% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:39.6217035Z [============                           ] 31% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:39.7334070Z [============                           ] 32% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:39.7334657Z [============                           ] 33% Downloading android-ndk-r27c-linux
+2026-12-20T05:27:40.0959197Z [============                           ] 33% Unzipping...                      
+2026-12-20T05:27:40.0979221Z [============                           ] 33% Unzipping... android-ndk-r27c/    
+2026-12-20T05:27:40.0979967Z [============                           ] 33% Unzipping... android-ndk-r27c/READ
+2026-12-20T05:27:40.2578616Z [=============                          ] 33% Unzipping... android-ndk-r27c/READ
+2026-12-20T05:27:40.4967421Z [=============                          ] 33% Unzipping... android-ndk-r27c/meta
+2026-12-20T05:27:41.3239334Z [=============                          ] 33% Unzipping... android-ndk-r27c/shad
+2026-12-20T05:27:41.3244061Z [=============                          ] 33% Unzipping... android-ndk-r27c/ndk-
+2026-12-20T05:27:41.3260611Z [=============                          ] 33% Unzipping... android-ndk-r27c/wrap
+2026-12-20T05:27:41.3278828Z [=============                          ] 33% Unzipping... android-ndk-r27c/ndk-
+2026-12-20T05:27:41.7049568Z [=============                          ] 33% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:43.4405589Z [=============                          ] 34% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:43.6960750Z [=============                          ] 35% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:43.8432359Z [==============                         ] 35% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:46.5906830Z [==============                         ] 36% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:47.7421612Z [==============                         ] 37% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:48.8580122Z [===============                        ] 38% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:50.3917771Z [===============                        ] 39% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:50.8294652Z [===============                        ] 40% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:51.4449584Z [================                       ] 40% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:52.7509166Z [================                       ] 41% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:53.9043533Z [================                       ] 42% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:55.7344227Z [=================                      ] 43% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:57.0022688Z [=================                      ] 44% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:57.6581085Z [=================                      ] 45% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:57.8488648Z [==================                     ] 45% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:58.6947379Z [==================                     ] 46% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:27:59.9341008Z [==================                     ] 47% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:28:00.8226496Z [===================                    ] 48% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:28:01.6734169Z [===================                    ] 49% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:28:01.8691734Z [===================                    ] 50% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:28:02.0814985Z [====================                   ] 50% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:28:03.9393254Z [====================                   ] 51% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:28:04.5915628Z [====================                   ] 52% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:28:06.0436386Z [=====================                  ] 53% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:28:06.5213796Z [=====================                  ] 54% Unzipping... android-ndk-r27c/tool
+2026-12-20T05:28:06.6645117Z [=====================                  ] 54% Unzipping... android-ndk-r27c/buil
+2026-12-20T05:28:07.3219566Z [=====================                  ] 54% Unzipping... android-ndk-r27c/sour
+2026-12-20T05:28:07.3238691Z [=====================                  ] 54% Unzipping... android-ndk-r27c/NOTI
+2026-12-20T05:28:07.3239735Z [=====================                  ] 54% Unzipping... android-ndk-r27c/ndk-
+2026-12-20T05:28:07.3251345Z [=====================                  ] 54% Unzipping... android-ndk-r27c/NOTI
+2026-12-20T05:28:07.3314436Z [=====================                  ] 54% Unzipping... android-ndk-r27c/pyth
+2026-12-20T05:28:07.3730340Z [=====================                  ] 54% Unzipping... android-ndk-r27c/preb
+2026-12-20T05:28:07.3731361Z [=====================                  ] 54% Unzipping... android-ndk-r27c/ndk-
+2026-12-20T05:28:07.3732518Z [=====================                  ] 54% Unzipping... android-ndk-r27c/sour
+2026-12-20T05:28:07.5516009Z [=====================                  ] 54% Unzipping... android-ndk-r27c/simp
+2026-12-20T05:28:07.8374809Z [=====================                  ] 55% Unzipping... android-ndk-r27c/simp
+2026-12-20T05:28:07.9109015Z [=====================                  ] 55% Unzipping... android-ndk-r27c/CHAN
+2026-12-20T05:28:07.9110179Z [=======================================] 100% Unzipping... android-ndk-r27c/CHA
+2026-12-20T05:28:08.0418702Z 
+2026-12-20T05:28:08.0776314Z ##[group]Run if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+2026-12-20T05:28:08.0776906Z [36;1mif [ -n "$DEBUG_KEYSTORE_BASE64" ]; then[0m
+2026-12-20T05:28:08.0777642Z [36;1m  echo "Decoding DEBUG_KEYSTORE_BASE64 secret to debug.keystore"[0m
+2026-12-20T05:28:08.0778347Z [36;1m  printf '%s' "$DEBUG_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > debug.keystore[0m
+2026-12-20T05:28:08.0778936Z [36;1melif [ -f debug.keystore.base64 ]; then[0m
+2026-12-20T05:28:08.0779467Z [36;1m  echo "Decoding committed debug.keystore.base64 to debug.keystore"[0m
+2026-12-20T05:28:08.0780120Z [36;1m  tr -d '[:space:]' < debug.keystore.base64 | base64 --decode > debug.keystore[0m
+2026-12-20T05:28:08.0780651Z [36;1melse[0m
+2026-12-20T05:28:08.0781133Z [36;1m  echo "Generating ephemeral debug.keystore matching debugConfig"[0m
+2026-12-20T05:28:08.0781660Z [36;1m  keytool -genkeypair -noprompt \[0m
+2026-12-20T05:28:08.0781968Z [36;1m    -keystore debug.keystore \[0m
+2026-12-20T05:28:08.0782308Z [36;1m    -storepass android \[0m
+2026-12-20T05:28:08.0782591Z [36;1m    -keypass android \[0m
+2026-12-20T05:28:08.0782870Z [36;1m    -alias androiddebugkey \[0m
+2026-12-20T05:28:08.0783156Z [36;1m    -keyalg RSA \[0m
+2026-12-20T05:28:08.0783435Z [36;1m    -keysize 2048 \[0m
+2026-12-20T05:28:08.0783706Z [36;1m    -validity 10000 \[0m
+2026-12-20T05:28:08.0783997Z [36;1m    -dname "CN=Android Debug,O=Android,C=US"[0m
+2026-12-20T05:28:08.0784297Z [36;1mfi[0m
+2026-12-20T05:28:08.0784719Z [36;1mkeytool -list -keystore debug.keystore -storepass android -alias androiddebugkey </dev/null >/dev/null[0m
+2026-12-20T05:28:08.0814831Z shell: /usr/bin/bash -e {0}
+2026-12-20T05:28:08.0815156Z env:
+2026-12-20T05:28:08.0815401Z   JAVA_VERSION: 17
+2026-12-20T05:28:08.0815712Z   CMAKE_VERSION: 3.22.1
+2026-12-20T05:28:08.0816007Z   LLAMA_CPP_TAG: b5120
+2026-12-20T05:28:08.0816393Z   LLAMA_CPP_COMMIT: e8a62631b3b05bcf2ad0e0c686881a9f3e3f03ca
+2026-12-20T05:28:08.0816899Z   LLAMA_CPP_DIR: inference/llamacpp/src/main/cpp/third_party/llama.cpp
+2026-12-20T05:28:08.0817419Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:28:08.0818106Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:28:08.0818595Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T05:28:08.0818992Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-20T05:28:08.0819421Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T05:28:08.0819873Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T05:28:08.0820483Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T05:28:08.0821008Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T05:28:08.0821394Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T05:28:08.0821800Z   DEBUG_KEYSTORE_BASE64: 
+2026-12-20T05:28:08.0822147Z ##[endgroup]
+2026-12-20T05:28:08.0863399Z Generating ephemeral debug.keystore matching debugConfig
+2026-12-20T05:28:08.7198645Z Generating 2,048 bit RSA key pair and self-signed certificate (SHA256withRSA) with a validity of 10,000 days
+2026-12-20T05:28:08.7209210Z 	for: CN=Android Debug, O=Android, C=US
+2026-12-20T05:28:09.5432943Z ##[group]Run ./gradlew ktlintCheck detekt --max-workers=2 --no-daemon --stacktrace
+2026-12-20T05:28:09.5433820Z [36;1m./gradlew ktlintCheck detekt --max-workers=2 --no-daemon --stacktrace[0m
+2026-12-20T05:28:09.5463340Z shell: /usr/bin/bash -e {0}
+2026-12-20T05:28:09.5463770Z env:
+2026-12-20T05:28:09.5464093Z   JAVA_VERSION: 17
+2026-12-20T05:28:09.5464455Z   CMAKE_VERSION: 3.22.1
+2026-12-20T05:28:09.5464823Z   LLAMA_CPP_TAG: b5120
+2026-12-20T05:28:09.5465284Z   LLAMA_CPP_COMMIT: e8a62631b3b05bcf2ad0e0c686881a9f3e3f03ca
+2026-12-20T05:28:09.5465938Z   LLAMA_CPP_DIR: inference/llamacpp/src/main/cpp/third_party/llama.cpp
+2026-12-20T05:28:09.5466894Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:28:09.5467938Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:28:09.5468590Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T05:28:09.5469064Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-20T05:28:09.5469538Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T05:28:09.5469996Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T05:28:09.5470646Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T05:28:09.5471343Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T05:28:09.5471891Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T05:28:09.5472339Z ##[endgroup]
+2026-12-20T05:28:10.3399811Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-20T05:28:11.7383976Z Daemon will be stopped at the end of the build 
+2026-12-20T05:28:13.1392159Z Calculating task graph as no cached configuration is available for tasks: ktlintCheck detekt
+2026-12-20T05:28:16.0387033Z Type-safe project accessors is an incubating feature.
+2026-12-20T05:28:23.7449017Z > Task :build-logic:convention:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-20T05:28:24.0421302Z > Task :build-logic:convention:compileKotlin FROM-CACHE
+2026-12-20T05:28:24.0422185Z > Task :build-logic:convention:compileJava NO-SOURCE
+2026-12-20T05:28:24.0439461Z > Task :build-logic:convention:pluginDescriptors
+2026-12-20T05:28:24.0465328Z > Task :build-logic:convention:processResources
+2026-12-20T05:28:24.0496940Z > Task :build-logic:convention:classes
+2026-12-20T05:28:24.1380904Z > Task :build-logic:convention:jar
+2026-12-20T05:28:37.5381448Z > Task :app:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:37.5398377Z > Task :domain:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:37.5438518Z > Task :app:runKtlintCheckOverAndroidTestDebugSourceSet FROM-CACHE
+2026-12-20T05:28:37.5473189Z > Task :app:runKtlintCheckOverAndroidTestReleaseSourceSet FROM-CACHE
+2026-12-20T05:28:37.5506117Z > Task :app:ktlintAndroidTestDebugSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.5523133Z > Task :app:ktlintAndroidTestReleaseSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.5547205Z > Task :app:runKtlintCheckOverDebugSourceSet FROM-CACHE
+2026-12-20T05:28:37.5548313Z > Task :app:runKtlintCheckOverAndroidTestSourceSet FROM-CACHE
+2026-12-20T05:28:37.5549036Z > Task :app:ktlintAndroidTestSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.5549671Z > Task :app:ktlintDebugSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.5550305Z > Task :app:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:37.5551000Z > Task :app:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:37.6383721Z > Task :app:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:37.6438306Z > Task :app:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.6468405Z > Task :app:runKtlintCheckOverReleaseSourceSet FROM-CACHE
+2026-12-20T05:28:37.6478394Z > Task :app:runKtlintCheckOverTestDebugSourceSet FROM-CACHE
+2026-12-20T05:28:37.6512176Z > Task :app:ktlintReleaseSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.6528315Z > Task :app:ktlintTestDebugSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.7386696Z > Task :app:runKtlintCheckOverTestFixturesDebugSourceSet FROM-CACHE
+2026-12-20T05:28:37.7408437Z > Task :app:runKtlintCheckOverTestFixturesReleaseSourceSet FROM-CACHE
+2026-12-20T05:28:37.7409454Z > Task :app:ktlintTestFixturesDebugSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.7428370Z > Task :app:ktlintTestFixturesReleaseSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.7446590Z > Task :app:runKtlintCheckOverTestFixturesSourceSet FROM-CACHE
+2026-12-20T05:28:37.7468222Z > Task :app:runKtlintCheckOverTestReleaseSourceSet FROM-CACHE
+2026-12-20T05:28:37.7469055Z > Task :app:ktlintTestFixturesSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.7488337Z > Task :app:ktlintTestReleaseSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.7508318Z > Task :app:runKtlintCheckOverTestSourceSet FROM-CACHE
+2026-12-20T05:28:37.7528354Z > Task :domain:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:37.8418217Z > Task :app:ktlintTestSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.8439769Z > Task :app:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:37.8464416Z > Task :domain:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:37.8478428Z > Task :domain:runKtlintCheckOverTestSourceSet FROM-CACHE
+2026-12-20T05:28:37.8492216Z > Task :domain:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:37.8513774Z > Task :domain:ktlintTestSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.8543048Z > Task :domain:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.8565934Z > Task :domain:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:37.8598409Z > Task :core:common:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:37.8599066Z > Task :core:common:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:37.8599788Z > Task :core:common:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:37.8600340Z > Task :core:database:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:37.8600884Z > Task :core:common:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:37.8601518Z > Task :core:common:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:37.8602195Z > Task :core:common:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:37.8602853Z > Task :core:common:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:37.8603452Z > Task :core:common:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:37.8604067Z > Task :core:common:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:37.8604677Z > Task :core:common:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:37.8605327Z > Task :core:common:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:37.8605943Z > Task :core:common:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:37.8606550Z > Task :core:common:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.8607161Z > Task :core:common:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:37.8642273Z > Task :core:common:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:37.8642943Z > Task :core:common:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:37.8643590Z > Task :core:common:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:37.8644261Z > Task :core:common:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:37.8644997Z > Task :core:common:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:37.8645735Z > Task :core:common:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:37.8646440Z > Task :core:common:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:37.8647164Z > Task :core:common:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:37.8670450Z > Task :core:common:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:37.8671218Z > Task :core:common:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:37.8671917Z > Task :core:common:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:37.8672573Z > Task :core:common:runKtlintCheckOverTestSourceSet NO-SOURCE
+2026-12-20T05:28:37.8673458Z > Task :core:common:ktlintTestSourceSetCheck SKIPPED
+2026-12-20T05:28:37.8674296Z > Task :core:common:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:37.8674947Z > Task :core:database:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:37.8675694Z > Task :core:database:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:37.8676385Z > Task :core:database:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:37.8677063Z > Task :core:database:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:37.9418904Z > Task :core:database:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:37.9438267Z > Task :core:database:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:37.9458250Z > Task :core:database:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:37.9468293Z > Task :core:database:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:37.9489116Z > Task :core:database:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:37.9508511Z > Task :core:database:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:37.9534454Z > Task :core:database:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:37.9548784Z > Task :core:database:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:37.9558537Z > Task :core:database:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:37.9578339Z > Task :core:database:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.9602028Z > Task :core:database:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:37.9618492Z > Task :core:database:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:37.9628574Z > Task :core:database:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:37.9648385Z > Task :core:database:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:37.9668580Z > Task :core:database:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:37.9688676Z > Task :core:database:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:37.9689698Z > Task :core:database:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:37.9708350Z > Task :core:database:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:37.9723447Z > Task :core:database:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:37.9748421Z > Task :core:database:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:37.9758954Z > Task :core:database:runKtlintCheckOverTestSourceSet FROM-CACHE
+2026-12-20T05:28:37.9778461Z > Task :core:datastore:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:37.9788549Z > Task :core:datastore:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:37.9818550Z > Task :core:datastore:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:37.9819457Z > Task :core:database:ktlintTestSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.9822002Z > Task :core:database:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:37.9823659Z > Task :core:datastore:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:37.9827859Z > Task :core:datastore:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:37.9858493Z > Task :core:datastore:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:37.9868580Z > Task :core:datastore:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:37.9888374Z > Task :core:datastore:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:37.9908554Z > Task :core:datastore:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:37.9918507Z > Task :core:datastore:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:37.9938458Z > Task :core:datastore:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:37.9948302Z > Task :core:datastore:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:37.9954771Z > Task :core:datastore:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:37.9973444Z > Task :core:datastore:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:37.9988525Z > Task :core:datastore:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:37.9997054Z > Task :core:datastore:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.0014732Z > Task :core:datastore:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0038439Z > Task :core:datastore:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.0048523Z > Task :core:datastore:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0064815Z > Task :core:datastore:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.0078544Z > Task :core:datastore:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0097358Z > Task :core:datastore:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.0118287Z > Task :core:datastore:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0129783Z > Task :core:datastore:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.0138362Z > Task :core:datastore:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0403385Z > Task :core:datastore:runKtlintCheckOverTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.0418354Z > Task :core:datastore:ktlintTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0438274Z > Task :core:datastore:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.0439143Z > Task :core:device:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.0458618Z > Task :core:device:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.0478476Z > Task :core:device:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0498348Z > Task :core:device:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.0499548Z > Task :core:device:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0518554Z > Task :core:network:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.0538325Z > Task :core:device:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.0558278Z > Task :core:device:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0559157Z > Task :core:device:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.0578566Z > Task :core:device:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0598785Z > Task :core:device:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.0618786Z > Task :core:device:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.0619638Z > Task :core:device:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.0638307Z > Task :core:device:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.0658533Z > Task :core:device:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.0678431Z > Task :core:device:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0690171Z > Task :core:device:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.0698479Z > Task :core:device:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0718656Z > Task :core:device:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.0738320Z > Task :core:device:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.0758489Z > Task :core:device:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0759511Z > Task :core:device:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0778554Z > Task :core:device:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.0798328Z > Task :core:device:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0818332Z > Task :core:device:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.0819239Z > Task :core:device:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0838543Z > Task :core:network:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.0858570Z > Task :core:network:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0878421Z > Task :core:network:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.0898312Z > Task :core:network:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0899506Z > Task :core:network:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.0918338Z > Task :core:network:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0938847Z > Task :core:device:runKtlintCheckOverTestSourceSet FROM-CACHE
+2026-12-20T05:28:38.0958263Z > Task :core:network:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.0959043Z > Task :core:network:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.0978529Z > Task :core:device:ktlintTestSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.0997028Z > Task :core:device:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.1018505Z > Task :core:network:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.1019675Z > Task :core:network:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.1038611Z > Task :core:network:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.1058721Z > Task :core:network:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.1078819Z > Task :core:network:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.1408269Z > Task :core:network:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.1409114Z > Task :core:network:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.1448201Z > Task :core:network:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.1449335Z > Task :core:network:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.1488558Z > Task :core:network:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.1528575Z > Task :core:network:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.1541338Z > Task :core:network:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.1568394Z > Task :core:network:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.1608393Z > Task :core:network:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.1638969Z > Task :core:network:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.1663310Z > Task :core:network:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.1691263Z > Task :core:network:runKtlintCheckOverTestSourceSet FROM-CACHE
+2026-12-20T05:28:38.1718423Z > Task :core:storage:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.1754010Z > Task :core:storage:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.1795754Z > Task :core:storage:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.1817285Z > Task :core:storage:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.1843218Z > Task :core:storage:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.1890474Z > Task :core:network:ktlintTestSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.1908510Z > Task :core:network:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.1930883Z > Task :core:storage:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.1975080Z > Task :core:storage:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.1978213Z > Task :core:storage:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.2018268Z > Task :core:storage:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2058512Z > Task :core:storage:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.2092040Z > Task :core:storage:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.2122751Z > Task :core:storage:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.2128307Z > Task :core:storage:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.2164085Z > Task :core:storage:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.2208296Z > Task :core:storage:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2233841Z > Task :core:storage:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.2248677Z > Task :core:storage:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2286284Z > Task :core:storage:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.2328935Z > Task :core:storage:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2368364Z > Task :core:storage:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.2369200Z > Task :core:storage:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2419314Z > Task :core:storage:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.2458302Z > Task :core:storage:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2478695Z > Task :core:storage:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.2507085Z > Task :core:storage:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2538725Z > Task :core:storage:runKtlintCheckOverTestSourceSet FROM-CACHE
+2026-12-20T05:28:38.2579028Z > Task :core:ui:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.2589310Z > Task :core:ui:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.2608715Z > Task :core:ui:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2628754Z > Task :core:storage:ktlintTestSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.2648160Z > Task :core:storage:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.2668326Z > Task :core:ui:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.2669306Z > Task :core:ui:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2688338Z > Task :core:ui:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.2708520Z > Task :core:ui:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2714440Z > Task :core:ui:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.2728307Z > Task :core:ui:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2748613Z > Task :core:ui:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.2755150Z > Task :core:ui:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.2776302Z > Task :core:ui:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.2798300Z > Task :core:ui:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.2799028Z > Task :core:ui:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.2818676Z > Task :core:ui:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2838555Z > Task :core:ui:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.2849485Z > Task :core:ui:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2868908Z > Task :core:ui:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.2878845Z > Task :core:ui:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2894879Z > Task :core:ui:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.2918646Z > Task :core:ui:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2929638Z > Task :core:ui:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.2958541Z > Task :core:ui:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2959330Z > Task :core:ui:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.2978602Z > Task :core:ui:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.2998267Z > Task :core:ui:runKtlintCheckOverTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.3018165Z > Task :core:ui:ktlintTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.3018910Z > Task :core:ui:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.3038278Z > Task :data:chat:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.3043891Z > Task :data:downloads:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.3046920Z > Task :data:chat:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.3048031Z > Task :data:chat:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.3048793Z > Task :data:chat:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.3049611Z > Task :data:chat:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.3050360Z > Task :data:chat:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.3051080Z > Task :data:chat:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.3052042Z > Task :data:chat:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.3053142Z > Task :data:chat:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.3053793Z > Task :data:chat:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.3054466Z > Task :data:chat:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.3055088Z > Task :data:chat:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.3055738Z > Task :data:chat:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.3056398Z > Task :data:chat:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.3057031Z > Task :data:chat:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.3386927Z > Task :data:chat:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.3448539Z > Task :data:chat:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.3488402Z > Task :data:chat:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.3518734Z > Task :data:chat:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.3543626Z > Task :data:chat:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.3587143Z > Task :data:chat:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.3595706Z > Task :data:chat:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.3628252Z > Task :data:chat:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.3638294Z > Task :data:chat:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.3658684Z > Task :data:chat:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.3678426Z > Task :data:downloads:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.3679412Z > Task :data:downloads:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.3698180Z > Task :data:downloads:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.3718720Z > Task :data:downloads:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.3743571Z > Task :data:chat:runKtlintCheckOverTestSourceSet FROM-CACHE
+2026-12-20T05:28:38.3768358Z > Task :data:downloads:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.3783638Z > Task :data:downloads:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.3811945Z > Task :data:downloads:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.3848250Z > Task :data:downloads:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.3868215Z > Task :data:chat:ktlintTestSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.3875860Z > Task :data:chat:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.3899689Z > Task :data:downloads:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.3938278Z > Task :data:downloads:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.3968501Z > Task :data:downloads:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.3969342Z > Task :data:downloads:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.4002684Z > Task :data:downloads:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4024051Z > Task :data:downloads:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.4048296Z > Task :data:downloads:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.4055941Z > Task :data:downloads:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4078354Z > Task :data:downloads:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.4091002Z > Task :data:downloads:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4101616Z > Task :data:downloads:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.4127171Z > Task :data:downloads:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4151001Z > Task :data:downloads:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.4164784Z > Task :data:downloads:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4188267Z > Task :data:downloads:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.4228579Z > Task :data:downloads:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4241271Z > Task :data:downloads:runKtlintCheckOverTestSourceSet FROM-CACHE
+2026-12-20T05:28:38.4265884Z > Task :data:models:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.4298387Z > Task :data:models:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.4338272Z > Task :data:models:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4348667Z > Task :data:downloads:ktlintTestSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.4368240Z > Task :data:downloads:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.4399574Z > Task :data:models:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.4428280Z > Task :data:models:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4453123Z > Task :data:models:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.4470166Z > Task :data:models:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4488941Z > Task :data:models:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.4515837Z > Task :data:models:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4534523Z > Task :data:models:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.4548626Z > Task :data:models:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.4558610Z > Task :data:models:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.4568393Z > Task :data:models:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.4608549Z > Task :data:models:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4632212Z > Task :data:models:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.4662810Z > Task :data:models:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.4688324Z > Task :data:models:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.4718692Z > Task :data:models:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4747425Z > Task :data:models:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4775865Z > Task :data:models:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.4798927Z > Task :data:models:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.4808581Z > Task :data:models:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4818306Z > Task :data:models:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4838771Z > Task :data:models:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.4858209Z > Task :data:models:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4880058Z > Task :data:models:runKtlintCheckOverTestSourceSet FROM-CACHE
+2026-12-20T05:28:38.4888252Z > Task :feature:chat:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.4912195Z > Task :data:models:ktlintTestSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.4942948Z > Task :feature:chat:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.4962281Z > Task :data:models:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.4988400Z > Task :feature:chat:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.4989274Z > Task :feature:chat:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.5008334Z > Task :feature:chat:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5028426Z > Task :feature:chat:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5049124Z > Task :feature:chat:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5051271Z > Task :feature:chat:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5052034Z > Task :feature:chat:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5052812Z > Task :feature:chat:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.5053553Z > Task :feature:chat:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.5054288Z > Task :feature:chat:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.5055083Z > Task :feature:chat:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5056087Z > Task :feature:chat:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5056790Z > Task :feature:chat:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.5057682Z > Task :feature:chat:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5058598Z > Task :feature:chat:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5059368Z > Task :feature:chat:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5060155Z > Task :feature:chat:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5060920Z > Task :feature:chat:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5061988Z > Task :feature:chat:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5062804Z > Task :feature:chat:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5063672Z > Task :feature:chat:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.5064471Z > Task :feature:chat:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5065243Z > Task :feature:chat:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5065981Z > Task :feature:chat:runKtlintCheckOverTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.5066611Z > Task :feature:chat:ktlintTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5067213Z > Task :feature:chat:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.5068023Z > Task :feature:downloads:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.5068780Z > Task :feature:downloads:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5069562Z > Task :feature:downloads:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5070367Z > Task :feature:downloads:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5071690Z > Task :feature:downloads:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5072398Z > Task :feature:explore:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.5073112Z > Task :feature:downloads:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5074164Z > Task :feature:downloads:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5074967Z > Task :feature:downloads:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.5075804Z > Task :feature:downloads:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5076615Z > Task :feature:downloads:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.5077429Z > Task :feature:downloads:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.5078277Z > Task :feature:downloads:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.5078961Z > Task :feature:downloads:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.5079816Z > Task :feature:downloads:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5080627Z > Task :feature:downloads:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5081358Z > Task :feature:downloads:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5082150Z > Task :feature:downloads:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5082990Z > Task :feature:downloads:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5083796Z > Task :feature:downloads:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5084625Z > Task :feature:downloads:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5087695Z > Task :feature:downloads:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5088790Z > Task :feature:downloads:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5089599Z > Task :feature:downloads:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5090405Z > Task :feature:downloads:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.5091309Z > Task :feature:downloads:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5092036Z > Task :feature:downloads:runKtlintCheckOverTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.5092986Z > Task :feature:downloads:ktlintTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5093658Z > Task :feature:downloads:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.5094441Z > Task :feature:explore:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5095436Z > Task :feature:explore:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5096351Z > Task :feature:explore:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5097291Z > Task :feature:explore:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.5098328Z > Task :feature:explore:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5099330Z > Task :feature:explore:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5418483Z > Task :feature:explore:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5438320Z > Task :feature:explore:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5458125Z > Task :feature:explore:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.5463783Z > Task :feature:explore:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.5464587Z > Task :feature:explore:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.5465280Z > Task :feature:explore:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5465985Z > Task :feature:explore:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5466640Z > Task :feature:explore:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.5467359Z > Task :feature:explore:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5468427Z > Task :feature:explore:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5469212Z > Task :feature:explore:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5470022Z > Task :feature:explore:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5470856Z > Task :feature:explore:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5471694Z > Task :feature:explore:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5472471Z > Task :feature:explore:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.5473219Z > Task :feature:explore:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5474251Z > Task :feature:explore:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5474981Z > Task :feature:explore:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5475685Z > Task :feature:explore:runKtlintCheckOverTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.5476373Z > Task :feature:explore:ktlintTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5476983Z > Task :feature:explore:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.5477681Z > Task :feature:library:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.5478332Z > Task :feature:home:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.5479145Z > Task :feature:library:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5480037Z > Task :feature:home:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5480839Z > Task :feature:home:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5481665Z > Task :feature:home:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5482516Z > Task :feature:home:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5483320Z > Task :feature:home:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5484061Z > Task :feature:home:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5484829Z > Task :feature:home:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.5485629Z > Task :feature:home:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5486385Z > Task :feature:home:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.5487161Z > Task :feature:home:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.5488065Z > Task :feature:home:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.5489002Z > Task :feature:home:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.5489761Z > Task :feature:home:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5490516Z > Task :feature:home:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5491403Z > Task :feature:home:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5492254Z > Task :feature:home:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5493071Z > Task :feature:home:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5493821Z > Task :feature:home:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5494741Z > Task :feature:home:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.5495622Z > Task :feature:home:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5496459Z > Task :feature:home:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5497315Z > Task :feature:home:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5498176Z > Task :feature:home:runKtlintCheckOverTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.5498902Z > Task :feature:home:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5499609Z > Task :feature:home:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5500229Z > Task :feature:home:ktlintTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5500742Z > Task :feature:home:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.5501466Z > Task :feature:library:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5502296Z > Task :feature:library:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.5503205Z > Task :feature:library:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.5504077Z > Task :feature:library:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5504872Z > Task :feature:library:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.5505703Z > Task :feature:library:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.5506454Z > Task :feature:library:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6391321Z > Task :feature:library:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.6428349Z > Task :feature:library:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.6429041Z > Task :feature:library:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.6465193Z > Task :feature:library:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.6496703Z > Task :feature:library:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.6538616Z > Task :feature:library:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6578328Z > Task :feature:library:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.6606271Z > Task :feature:library:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6645940Z > Task :feature:library:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.6678174Z > Task :feature:library:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6728611Z > Task :feature:library:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.6767835Z > Task :feature:library:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6828406Z > Task :feature:library:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.6858453Z > Task :feature:library:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6859496Z > Task :feature:library:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.6860349Z > Task :feature:library:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6861131Z > Task :feature:library:runKtlintCheckOverTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.6862472Z > Task :feature:library:ktlintTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6863008Z > Task :feature:library:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.6863536Z > Task :feature:model-details:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.6864425Z > Task :feature:model-details:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.6865179Z > Task :feature:model-details:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6866025Z > Task :feature:model-details:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.6866895Z > Task :feature:model-details:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6867945Z > Task :feature:onboarding:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.6870476Z > Task :feature:model-details:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.6871306Z > Task :feature:model-details:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6872407Z > Task :feature:model-details:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.6873220Z > Task :feature:model-details:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6874320Z > Task :feature:model-details:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.6875131Z > Task :feature:model-details:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.6875900Z > Task :feature:model-details:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.6876703Z > Task :feature:model-details:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.6877613Z > Task :feature:model-details:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6878403Z > Task :feature:model-details:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.6879147Z > Task :feature:model-details:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6879949Z > Task :feature:model-details:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.6880820Z > Task :feature:model-details:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6881514Z > Task :feature:model-details:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.6882317Z > Task :feature:model-details:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.6883196Z > Task :feature:model-details:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6884054Z > Task :feature:model-details:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.6884873Z > Task :feature:model-details:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6885628Z > Task :feature:model-details:runKtlintCheckOverTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.6886404Z > Task :feature:model-details:ktlintTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6887155Z > Task :feature:model-details:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.6888145Z > Task :feature:model-details:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6888836Z > Task :feature:model-details:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.6889581Z > Task :feature:onboarding:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.6890436Z > Task :feature:onboarding:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6891417Z > Task :feature:onboarding:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.6892290Z > Task :feature:onboarding:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6893078Z > Task :feature:onboarding:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.6893837Z > Task :feature:onboarding:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6894586Z > Task :feature:onboarding:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.6895308Z > Task :feature:onboarding:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.6895987Z > Task :feature:onboarding:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.6896767Z > Task :feature:onboarding:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.6897783Z > Task :feature:onboarding:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.6898589Z > Task :feature:onboarding:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.6899312Z > Task :feature:onboarding:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7385697Z > Task :feature:onboarding:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.7408475Z > Task :feature:onboarding:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.7441535Z > Task :feature:onboarding:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7458386Z > Task :feature:onboarding:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.7487253Z > Task :feature:onboarding:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7488157Z > Task :feature:onboarding:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.7488698Z > Task :feature:onboarding:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.7489386Z > Task :feature:onboarding:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7489854Z > Task :feature:onboarding:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7490331Z > Task :feature:onboarding:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.7490792Z > Task :feature:onboarding:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7491271Z > Task :feature:onboarding:runKtlintCheckOverTestSourceSet FROM-CACHE
+2026-12-20T05:28:38.7491701Z > Task :feature:settings:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.7492145Z > Task :feature:settings:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.7492614Z > Task :feature:settings:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7493041Z > Task :feature:onboarding:ktlintTestSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.7493420Z > Task :feature:onboarding:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.7493867Z > Task :feature:settings:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.7494364Z > Task :feature:settings:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7494829Z > Task :feature:settings:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.7495355Z > Task :feature:settings:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7495795Z > Task :feature:settings:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.7496192Z > Task :feature:settings:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7496594Z > Task :feature:settings:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.7497136Z > Task :feature:settings:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.7497696Z > Task :feature:settings:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.7498401Z > Task :feature:settings:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.7499122Z > Task :feature:settings:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.7499770Z > Task :feature:settings:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7500528Z > Task :feature:settings:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.7501328Z > Task :feature:settings:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7502170Z > Task :feature:settings:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.7503003Z > Task :feature:settings:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7503759Z > Task :feature:settings:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.7504446Z > Task :feature:settings:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7505157Z > Task :feature:settings:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:38.7505903Z > Task :feature:settings:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7506596Z > Task :feature:settings:runKtlintCheckOverTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.7507243Z > Task :feature:settings:ktlintTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7508729Z > Task :feature:settings:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.7509455Z > Task :feature:settings:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7510064Z > Task :feature:settings:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.7510819Z > Task :inference:api:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.7511408Z > Task :inference:llamacpp:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:38.7512031Z > Task :inference:api:runKtlintCheckOverKotlinScripts FROM-CACHE
+2026-12-20T05:28:38.7512690Z > Task :inference:api:runKtlintCheckOverMainSourceSet FROM-CACHE
+2026-12-20T05:28:38.7513306Z > Task :inference:api:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:38.7513937Z > Task :inference:api:runKtlintCheckOverTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.7514556Z > Task :inference:api:ktlintTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7515290Z > Task :inference:api:ktlintMainSourceSetCheck FROM-CACHE
+2026-12-20T05:28:38.7515848Z > Task :inference:api:ktlintCheck UP-TO-DATE
+2026-12-20T05:28:38.7516549Z > Task :inference:llamacpp:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.7517360Z > Task :inference:llamacpp:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7518345Z > Task :inference:llamacpp:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:38.7519132Z > Task :inference:llamacpp:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7519779Z > Task :inference:llamacpp:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:38.7520445Z > Task :inference:llamacpp:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:38.7521088Z > Task :inference:llamacpp:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:38.7521707Z > Task :inference:llamacpp:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:42.1428779Z > Task :inference:llamacpp:runKtlintCheckOverKotlinScripts
+2026-12-20T05:28:42.1498474Z > Task :inference:llamacpp:ktlintKotlinScriptCheck FROM-CACHE
+2026-12-20T05:28:42.1518482Z > Task :inference:llamacpp:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:42.1574555Z > Task :inference:llamacpp:ktlintReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:42.1658494Z > Task :inference:llamacpp:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:42.1698287Z > Task :inference:llamacpp:ktlintTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:42.1732522Z > Task :inference:llamacpp:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+2026-12-20T05:28:42.1788334Z > Task :inference:llamacpp:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:42.1827583Z > Task :inference:llamacpp:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:42.1868270Z > Task :inference:llamacpp:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:42.1901391Z > Task :inference:llamacpp:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+2026-12-20T05:28:42.1930494Z > Task :inference:llamacpp:ktlintTestFixturesSourceSetCheck SKIPPED
+2026-12-20T05:28:42.1998293Z > Task :inference:llamacpp:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:42.2038218Z > Task :inference:llamacpp:ktlintTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:43.0398869Z > Task :inference:llamacpp:runKtlintCheckOverTestSourceSet
+2026-12-20T05:28:43.3428690Z > Task :inference:llamacpp:ktlintTestSourceSetCheck
+2026-12-20T05:28:43.3468682Z > Task :inference:service:loadKtlintReporters FROM-CACHE
+2026-12-20T05:28:43.3548575Z > Task :inference:service:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+2026-12-20T05:28:43.3578353Z > Task :inference:service:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:43.3648431Z > Task :inference:service:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+2026-12-20T05:28:43.3688565Z > Task :inference:service:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+2026-12-20T05:28:43.3768434Z > Task :inference:service:runKtlintCheckOverAndroidTestSourceSet NO-SOURCE
+2026-12-20T05:28:43.3808349Z > Task :inference:service:ktlintAndroidTestSourceSetCheck SKIPPED
+2026-12-20T05:28:43.3866691Z > Task :inference:service:runKtlintCheckOverDebugSourceSet NO-SOURCE
+2026-12-20T05:28:43.3928353Z > Task :inference:service:ktlintDebugSourceSetCheck SKIPPED
+2026-12-20T05:28:43.4418678Z > Task :inference:service:runKtlintCheckOverKotlinScripts
+2026-12-20T05:28:43.6416718Z > Task :inference:service:ktlintKotlinScriptCheck
+2026-12-20T05:28:45.1388697Z > Task :inference:llamacpp:runKtlintCheckOverMainSourceSet
+2026-12-20T05:28:45.2378125Z > Task :inference:service:runKtlintCheckOverMainSourceSet
+2026-12-20T05:28:45.3381622Z 
+2026-12-20T05:28:45.3398595Z > Task :inference:llamacpp:ktlintMainSourceSetCheck FAILED
+2026-12-20T05:28:45.3400183Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:42:9 No whitespace expected between opening parenthesis and first parameter name
+2026-12-20T05:28:45.3419355Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:43:9 Single whitespace expected before parameter
+2026-12-20T05:28:45.3433341Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:44:9 Single whitespace expected before parameter
+2026-12-20T05:28:45.3435426Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:44:23 No whitespace expected between last parameter and closing parenthesis
+2026-12-20T05:28:45.3437633Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:86:9 No whitespace expected between opening parenthesis and first parameter name
+2026-12-20T05:28:45.3458993Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:87:9 Single whitespace expected before parameter
+2026-12-20T05:28:45.3479024Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:88:9 Single whitespace expected before parameter
+2026-12-20T05:28:45.3482758Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:88:23 No whitespace expected between last parameter and closing parenthesis
+2026-12-20T05:28:45.3484791Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:126:9 No whitespace expected between opening parenthesis and first parameter name
+2026-12-20T05:28:45.3486571Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:127:9 Single whitespace expected before parameter
+2026-12-20T05:28:45.3488600Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:127:34 No whitespace expected between last parameter and closing parenthesis
+2026-12-20T05:28:45.3490694Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:128:19 Function body should be replaced with body expression
+2026-12-20T05:28:45.3492915Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:163:9 No whitespace expected between opening parenthesis and first parameter name
+2026-12-20T05:28:45.3495003Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:164:9 Single whitespace expected before parameter
+2026-12-20T05:28:45.3496936Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:164:34 No whitespace expected between last parameter and closing parenthesis
+2026-12-20T05:28:45.3499064Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:165:19 Function body should be replaced with body expression
+2026-12-20T05:28:45.3501405Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:175:9 No whitespace expected between opening parenthesis and first parameter name
+2026-12-20T05:28:45.3503515Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:176:9 Single whitespace expected before parameter
+2026-12-20T05:28:45.3505355Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:177:9 Single whitespace expected before parameter
+2026-12-20T05:28:45.3507234Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:177:23 No whitespace expected between last parameter and closing parenthesis
+2026-12-20T05:28:45.3509409Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:191:9 No whitespace expected between opening parenthesis and first parameter name
+2026-12-20T05:28:45.3511109Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:192:9 Single whitespace expected before parameter
+2026-12-20T05:28:45.3512691Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:192:31 No whitespace expected between last parameter and closing parenthesis
+2026-12-20T05:28:45.3514362Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:225:9 No whitespace expected between opening parenthesis and first parameter name
+2026-12-20T05:28:45.3515969Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:226:9 Single whitespace expected before parameter
+2026-12-20T05:28:45.3517636Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:227:9 Single whitespace expected before parameter
+2026-12-20T05:28:45.3519500Z /home/runner/work/Cairn/Cairn/inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt:227:30 No whitespace expected between last parameter and closing parenthesis
+2026-12-20T05:28:45.3520454Z 
+2026-12-20T05:28:45.3520733Z > Task :inference:service:ktlintMainSourceSetCheck
+2026-12-20T05:28:45.3521707Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797744494224.json
+2026-12-20T05:28:45.4399538Z 
+2026-12-20T05:28:45.4400160Z FAILURE: Build failed with an exception.
+2026-12-20T05:28:45.4400594Z 
+2026-12-20T05:28:45.4400816Z * What went wrong:
+2026-12-20T05:28:45.4401454Z Execution failed for task ':inference:llamacpp:ktlintMainSourceSetCheck'.
+2026-12-20T05:28:45.4402491Z > A failure occurred while executing org.jlleitschuh.gradle.ktlint.worker.ConsoleReportWorkAction
+2026-12-20T05:28:45.4403362Z    > KtLint found code style violations. Please see the following reports:
+2026-12-20T05:28:45.4404587Z      - /home/runner/work/Cairn/Cairn/inference/llamacpp/build/reports/ktlint/ktlintMainSourceSetCheck/ktlintMainSourceSetCheck.txt
+2026-12-20T05:28:45.4405454Z 
+2026-12-20T05:28:45.4405695Z * Try:
+2026-12-20T05:28:45.4406304Z > Run with --info or --debug option to get more log output.
+2026-12-20T05:28:45.4406977Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-12-20T05:28:45.4407730Z 161 actionable tasks: 12 executed, 149 from cache
+2026-12-20T05:28:45.4408701Z > Get more help at https://help.gradle.org.
+2026-12-20T05:28:45.4409132Z 
+2026-12-20T05:28:45.4409393Z * Exception is:
+2026-12-20T05:28:45.4410266Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':inference:llamacpp:ktlintMainSourceSetCheck'.
+2026-12-20T05:28:45.4411791Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+2026-12-20T05:28:45.4412994Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+2026-12-20T05:28:45.4414417Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+2026-12-20T05:28:45.4415939Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+2026-12-20T05:28:45.4417620Z 	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+2026-12-20T05:28:45.4422072Z Configuration cache entry stored.
+2026-12-20T05:28:45.4423385Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+2026-12-20T05:28:45.4424966Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+2026-12-20T05:28:45.4426651Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+2026-12-20T05:28:45.4428407Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+2026-12-20T05:28:45.4429832Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+2026-12-20T05:28:45.4431257Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+2026-12-20T05:28:45.4432575Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+2026-12-20T05:28:45.4433864Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+2026-12-20T05:28:45.4435359Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-20T05:28:45.4436975Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-20T05:28:45.4438644Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-20T05:28:45.4439950Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T05:28:45.4441157Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-20T05:28:45.4446046Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T05:28:45.4458055Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-20T05:28:45.4459295Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+2026-12-20T05:28:45.4462379Z 	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+2026-12-20T05:28:45.4463695Z 	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+2026-12-20T05:28:45.4465126Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+2026-12-20T05:28:45.4466767Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+2026-12-20T05:28:45.4468873Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+2026-12-20T05:28:45.4470244Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+2026-12-20T05:28:45.4471930Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+2026-12-20T05:28:45.4498698Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+2026-12-20T05:28:45.4500307Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+2026-12-20T05:28:45.4501728Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+2026-12-20T05:28:45.4503298Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+2026-12-20T05:28:45.4505278Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+2026-12-20T05:28:45.4548142Z Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jlleitschuh.gradle.ktlint.worker.ConsoleReportWorkAction
+2026-12-20T05:28:45.4571119Z 	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:289)
+2026-12-20T05:28:45.4594793Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:130)
+2026-12-20T05:28:45.4602877Z 	at org.gradle.internal.Factories$1.create(Factories.java:30)
+2026-12-20T05:28:45.4603997Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$withoutLocks$2(DefaultWorkerLeaseService.java:344)
+2026-12-20T05:28:45.4605225Z 	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:42)
+2026-12-20T05:28:45.4606545Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:342)
+2026-12-20T05:28:45.4607883Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:326)
+2026-12-20T05:28:45.4617876Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLock(DefaultWorkerLeaseService.java:331)
+2026-12-20T05:28:45.4626094Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:126)
+2026-12-20T05:28:45.4641518Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:92)
+2026-12-20T05:28:45.4642924Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForAll(DefaultAsyncWorkTracker.java:78)
+2026-12-20T05:28:45.4643934Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForCompletion(DefaultAsyncWorkTracker.java:66)
+2026-12-20T05:28:45.4644923Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:267)
+2026-12-20T05:28:45.4645959Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+2026-12-20T05:28:45.4647805Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+2026-12-20T05:28:45.4649196Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-20T05:28:45.4650523Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T05:28:45.4651733Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-20T05:28:45.4653070Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T05:28:45.4654334Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+2026-12-20T05:28:45.4655501Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+2026-12-20T05:28:45.4656665Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+2026-12-20T05:28:45.4658071Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+2026-12-20T05:28:45.4659622Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+2026-12-20T05:28:45.4660752Z 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:110)
+2026-12-20T05:28:45.4661813Z 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+2026-12-20T05:28:45.4663053Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:64)
+2026-12-20T05:28:45.4664020Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:61)
+2026-12-20T05:28:45.4665316Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-20T05:28:45.4666911Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-20T05:28:45.4668600Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-20T05:28:45.4672790Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T05:28:45.4674238Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-20T05:28:45.4675630Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T05:28:45.4677273Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-20T05:28:45.4678830Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:61)
+2026-12-20T05:28:45.4680089Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:47)
+2026-12-20T05:28:45.4681454Z 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+2026-12-20T05:28:45.4683023Z 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+2026-12-20T05:28:45.4686796Z 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+2026-12-20T05:28:45.4688155Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+2026-12-20T05:28:45.4689305Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+2026-12-20T05:28:45.4690496Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:70)
+2026-12-20T05:28:45.4691778Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:40)
+2026-12-20T05:28:45.4692825Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-20T05:28:45.4693934Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:62)
+2026-12-20T05:28:45.4695279Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:27)
+2026-12-20T05:28:45.4696722Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+2026-12-20T05:28:45.4698272Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+2026-12-20T05:28:45.4699642Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+2026-12-20T05:28:45.4700951Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+2026-12-20T05:28:45.4702062Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-20T05:28:45.4703099Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:192)
+2026-12-20T05:28:45.4704240Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeAndStoreInCache(BuildCacheStep.java:148)
+2026-12-20T05:28:45.4705420Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$4(BuildCacheStep.java:104)
+2026-12-20T05:28:45.4706642Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$5(BuildCacheStep.java:104)
+2026-12-20T05:28:45.4707622Z 	at org.gradle.internal.Try$Success.map(Try.java:170)
+2026-12-20T05:28:45.4708794Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithCache(BuildCacheStep.java:88)
+2026-12-20T05:28:45.4709981Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$0(BuildCacheStep.java:75)
+2026-12-20T05:28:45.4710934Z 	at org.gradle.internal.Either$Left.fold(Either.java:116)
+2026-12-20T05:28:45.4711760Z 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+2026-12-20T05:28:45.4712791Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+2026-12-20T05:28:45.4713975Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+2026-12-20T05:28:45.4715293Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+2026-12-20T05:28:45.4716535Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+2026-12-20T05:28:45.4718043Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+2026-12-20T05:28:45.4719086Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+2026-12-20T05:28:45.4720038Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+2026-12-20T05:28:45.4720914Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+2026-12-20T05:28:45.4721983Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+2026-12-20T05:28:45.4723251Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+2026-12-20T05:28:45.4724734Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+2026-12-20T05:28:45.4726279Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+2026-12-20T05:28:45.4727839Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+2026-12-20T05:28:45.4729308Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+2026-12-20T05:28:45.4730634Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+2026-12-20T05:28:45.4731852Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+2026-12-20T05:28:45.4732946Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-20T05:28:45.4733925Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:64)
+2026-12-20T05:28:45.4734923Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:42)
+2026-12-20T05:28:45.4736253Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:77)
+2026-12-20T05:28:45.4738180Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:46)
+2026-12-20T05:28:45.4739622Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:133)
+2026-12-20T05:28:45.4740962Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:59)
+2026-12-20T05:28:45.4742162Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:36)
+2026-12-20T05:28:45.4743530Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+2026-12-20T05:28:45.4744897Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+2026-12-20T05:28:45.4746322Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+2026-12-20T05:28:45.4747665Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+2026-12-20T05:28:45.4749038Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+2026-12-20T05:28:45.4750217Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-20T05:28:45.4751414Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+2026-12-20T05:28:45.4752823Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+2026-12-20T05:28:45.4754046Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+2026-12-20T05:28:45.4755386Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+2026-12-20T05:28:45.4756632Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+2026-12-20T05:28:45.4757872Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+2026-12-20T05:28:45.4759130Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-20T05:28:45.4760621Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-20T05:28:45.4761945Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+2026-12-20T05:28:45.4763053Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+2026-12-20T05:28:45.4764019Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+2026-12-20T05:28:45.4764901Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:44)
+2026-12-20T05:28:45.4765708Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:31)
+2026-12-20T05:28:45.4766610Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+2026-12-20T05:28:45.4767794Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+2026-12-20T05:28:45.4768706Z 	... 30 more
+2026-12-20T05:28:45.4769675Z Caused by: org.gradle.api.GradleException: KtLint found code style violations. Please see the following reports:
+2026-12-20T05:28:45.4771270Z - /home/runner/work/Cairn/Cairn/inference/llamacpp/build/reports/ktlint/ktlintMainSourceSetCheck/ktlintMainSourceSetCheck.txt
+2026-12-20T05:28:45.4772628Z 	at org.jlleitschuh.gradle.ktlint.worker.ConsoleReportWorkAction.execute(ConsoleReportWorkAction.kt:48)
+2026-12-20T05:28:45.4773795Z 	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+2026-12-20T05:28:45.4775001Z 	at org.gradle.workers.internal.AbstractClassLoaderWorker$1.create(AbstractClassLoaderWorker.java:54)
+2026-12-20T05:28:45.4776186Z 	at org.gradle.workers.internal.AbstractClassLoaderWorker$1.create(AbstractClassLoaderWorker.java:48)
+2026-12-20T05:28:45.4777380Z 	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:102)
+2026-12-20T05:28:45.4778924Z 	at org.gradle.workers.internal.AbstractClassLoaderWorker.executeInClassLoader(AbstractClassLoaderWorker.java:48)
+2026-12-20T05:28:45.4780217Z 	at org.gradle.workers.internal.IsolatedClassloaderWorker.run(IsolatedClassloaderWorker.java:49)
+2026-12-20T05:28:45.4781383Z 	at org.gradle.workers.internal.IsolatedClassloaderWorker.run(IsolatedClassloaderWorker.java:30)
+2026-12-20T05:28:45.4782678Z 	at org.gradle.workers.internal.IsolatedClassloaderWorkerFactory$1.lambda$execute$0(IsolatedClassloaderWorkerFactory.java:60)
+2026-12-20T05:28:45.4784045Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+2026-12-20T05:28:45.4784967Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+2026-12-20T05:28:45.4786237Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-20T05:28:45.4787916Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-20T05:28:45.4789115Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-20T05:28:45.4790494Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T05:28:45.4791692Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-20T05:28:45.4792900Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-20T05:28:45.4794058Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-20T05:28:45.4795320Z 	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+2026-12-20T05:28:45.4796516Z 	at org.gradle.workers.internal.IsolatedClassloaderWorkerFactory$1.execute(IsolatedClassloaderWorkerFactory.java:52)
+2026-12-20T05:28:45.4797819Z 	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:176)
+2026-12-20T05:28:45.4798994Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)
+2026-12-20T05:28:45.4800221Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)
+2026-12-20T05:28:45.4801555Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)
+2026-12-20T05:28:45.4802533Z 	at org.gradle.internal.Factories$1.create(Factories.java:30)
+2026-12-20T05:28:45.4803402Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$withLocksAcquired$0(DefaultWorkerLeaseService.java:269)
+2026-12-20T05:28:45.4804529Z 	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:42)
+2026-12-20T05:28:45.4805619Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:267)
+2026-12-20T05:28:45.4806819Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:259)
+2026-12-20T05:28:45.4808026Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+2026-12-20T05:28:45.4809346Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
+2026-12-20T05:28:45.4810694Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
+2026-12-20T05:28:45.4812227Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
+2026-12-20T05:28:45.4813246Z 	... 2 more
+2026-12-20T05:28:45.4813551Z 
+2026-12-20T05:28:45.4813666Z 
+2026-12-20T05:28:45.4813939Z BUILD FAILED in 35s
+2026-12-20T05:28:45.8069490Z ##[error]Process completed with exit code 1.
+2026-12-20T05:28:45.8131883Z ##[group]Run actions/upload-artifact@v4
+2026-12-20T05:28:45.8132189Z with:
+2026-12-20T05:28:45.8132426Z   name: cairn-ci-reports
+2026-12-20T05:28:45.8132920Z   path: **/build/reports/tests/**
+**/build/reports/lint-results-*.html
+**/build/reports/detekt/**
+**/build/reports/ktlint/**
+
+2026-12-20T05:28:45.8133416Z   retention-days: 7
+2026-12-20T05:28:45.8133668Z   if-no-files-found: ignore
+2026-12-20T05:28:45.8133937Z   compression-level: 6
+2026-12-20T05:28:45.8134183Z   overwrite: false
+2026-12-20T05:28:45.8134428Z   include-hidden-files: false
+2026-12-20T05:28:45.8134695Z env:
+2026-12-20T05:28:45.8134909Z   JAVA_VERSION: 17
+2026-12-20T05:28:45.8135140Z   CMAKE_VERSION: 3.22.1
+2026-12-20T05:28:45.8135386Z   LLAMA_CPP_TAG: b5120
+2026-12-20T05:28:45.8135687Z   LLAMA_CPP_COMMIT: e8a62631b3b05bcf2ad0e0c686881a9f3e3f03ca
+2026-12-20T05:28:45.8136118Z   LLAMA_CPP_DIR: inference/llamacpp/src/main/cpp/third_party/llama.cpp
+2026-12-20T05:28:45.8136588Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:28:45.8137050Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:28:45.8137793Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T05:28:45.8138126Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-20T05:28:45.8138428Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T05:28:45.8138734Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T05:28:45.8139144Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T05:28:45.8139583Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T05:28:45.8139915Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T05:28:45.8140195Z ##[endgroup]
+2026-12-20T05:28:45.9634400Z (node:2612) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-20T05:28:45.9635619Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-20T05:28:46.2089162Z With the provided path, there will be 67 files uploaded
+2026-12-20T05:28:46.2090126Z Artifact name is valid!
+2026-12-20T05:28:46.2090692Z Root directory input is valid!
+2026-12-20T05:28:46.4495953Z Beginning upload of artifact content to blob storage
+2026-12-20T05:28:46.5188824Z (node:2612) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-20T05:28:46.7416064Z Uploaded bytes 18564
+2026-12-20T05:28:46.7901474Z Finished uploading artifact content to blob storage!
+2026-12-20T05:28:46.7902665Z SHA256 digest of uploaded artifact zip is d8f6cdc20a6fc21c4a7e14f4654ae53cb69ee955ba2266cdde06a614edb0a7ba
+2026-12-20T05:28:46.7903565Z Finalizing artifact upload
+2026-12-20T05:28:47.1220243Z Artifact cairn-ci-reports.zip successfully finalized. Artifact ID 17349269375
+2026-12-20T05:28:47.1221400Z Artifact cairn-ci-reports has been successfully uploaded! Final size is 18564 bytes. Artifact ID is 17349269375
+2026-12-20T05:28:47.1227696Z Artifact download URL: https://github.com/rajuX75/Cairn/actions/runs/50585935213/artifacts/17349269375
+2026-12-20T05:28:47.1351289Z ##[group]Run rm -f debug.keystore
+2026-12-20T05:28:47.1351772Z [36;1mrm -f debug.keystore[0m
+2026-12-20T05:28:47.1385282Z shell: /usr/bin/bash -e {0}
+2026-12-20T05:28:47.1385704Z env:
+2026-12-20T05:28:47.1386029Z   JAVA_VERSION: 17
+2026-12-20T05:28:47.1386392Z   CMAKE_VERSION: 3.22.1
+2026-12-20T05:28:47.1386766Z   LLAMA_CPP_TAG: b5120
+2026-12-20T05:28:47.1387248Z   LLAMA_CPP_COMMIT: e8a62631b3b05bcf2ad0e0c686881a9f3e3f03ca
+2026-12-20T05:28:47.1388035Z   LLAMA_CPP_DIR: inference/llamacpp/src/main/cpp/third_party/llama.cpp
+2026-12-20T05:28:47.1388671Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:28:47.1389144Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-20T05:28:47.1389567Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-20T05:28:47.1389904Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-20T05:28:47.1390213Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-20T05:28:47.1390595Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-20T05:28:47.1391026Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-20T05:28:47.1391486Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-20T05:28:47.1391817Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-20T05:28:47.1392108Z ##[endgroup]
+2026-12-20T05:28:47.1584926Z Post job cleanup.
+2026-12-20T05:28:47.3786585Z In post-action step
+2026-12-20T05:28:47.3809161Z ##[group]Stopping Gradle daemons
+2026-12-20T05:28:47.3812227Z Stopping Gradle daemons for /home/runner/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1
+2026-12-20T05:28:47.3848679Z [command]/home/runner/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1/bin/gradle --stop
+2026-12-20T05:28:48.2911921Z No Gradle daemons are running.
+2026-12-20T05:28:48.3001531Z ##[endgroup]
+2026-12-20T05:28:48.3002339Z Not performing cache-cleanup due to build failure
+2026-12-20T05:28:48.3004079Z ##[group]Caching Gradle state
+2026-12-20T05:28:48.3181442Z Not saving configuration-cache state, as no encryption key was provided
+2026-12-20T05:28:49.2358085Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/Cairn/Cairn --files-from manifest.txt --use-compress-program zstdmt
+2026-12-20T05:28:50.6490148Z Sent 833780 of 833780 (100.0%), 2.5 MBs/sec
+2026-12-20T05:28:50.7966935Z Saved cache entry with key gradle-kotlin-dsl-v1-07c5b235aa01445bb0efe7b775244e41 from /home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/,/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/ in 1638ms
+2026-12-20T05:28:51.8687194Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/Cairn/Cairn --files-from manifest.txt --use-compress-program zstdmt
+2026-12-20T05:28:52.8333338Z Sent 14693985 of 14693985 (100.0%), 21.7 MBs/sec
+2026-12-20T05:28:52.9768653Z Saved cache entry with key gradle-home-v1|Linux-X64|verify[5d29c6383850b4a75991989da87e4f12]-df028e31503fffa549273e68f83b45ff740ba0de from /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 1117ms
+2026-12-20T05:28:52.9780570Z ##[endgroup]
+2026-12-20T05:28:52.9782872Z Generating Job Summary
+2026-12-20T05:28:52.9790977Z Completed post-action step
+2026-12-20T05:28:52.9989413Z Post job cleanup.
+2026-12-20T05:28:53.1169989Z (node:2683) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-20T05:28:53.1171477Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-20T05:28:53.1376536Z Post job cleanup.
+2026-12-20T05:28:53.2628466Z [command]/usr/bin/git version
+2026-12-20T05:28:53.2692204Z git version 2.56.1
+2026-12-20T05:28:53.2752353Z Temporarily overriding HOME='/home/runner/work/_temp/cd876053-bfa5-49ab-b010-fe361f4fbf07' before making global git config changes
+2026-12-20T05:28:53.2753873Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-20T05:28:53.2755140Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Cairn/Cairn
+2026-12-20T05:28:53.2798574Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-20T05:28:53.2844187Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-20T05:28:53.3221987Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-20T05:28:53.3269852Z http.https://github.com/.extraheader
+2026-12-20T05:28:53.3310019Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-20T05:28:53.3389124Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-20T05:28:53.3728990Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-20T05:28:53.3751660Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-20T05:28:53.4054859Z Cleaning up orphan processes
+2026-12-20T05:28:53.4342272Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4, gradle/actions/setup-gradle@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
