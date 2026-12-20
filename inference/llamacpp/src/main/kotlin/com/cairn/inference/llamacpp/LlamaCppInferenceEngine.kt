@@ -24,9 +24,8 @@ import kotlinx.coroutines.flow.flow
  * Validates GGUF headers on disk honestly without fabricating model completions.
  */
 @Singleton
-class LlamaCppInferenceEngine @Inject constructor(
-    private val headerParser: GgufHeaderMetadataParser,
-) : InferenceEngine {
+class LlamaCppInferenceEngine @Inject constructor(private val headerParser: GgufHeaderMetadataParser) :
+    InferenceEngine {
 
     override val engineId: String = "llamacpp-cpu"
     override val supportedFormats: Set<ModelFormat> = setOf(ModelFormat.GGUF)

@@ -1,5 +1,7 @@
 package com.cairn.inference.service
 
+import com.cairn.domain.error.AppError
+import com.cairn.inference.api.EngineStats
 import com.cairn.inference.api.GenerationRequest
 import com.cairn.inference.api.InferenceEngineRegistry
 import com.cairn.inference.api.InferenceState
@@ -7,7 +9,6 @@ import com.cairn.inference.api.LoadParams
 import com.cairn.inference.api.LoadState
 import com.cairn.inference.api.ModelFormat
 import com.cairn.inference.api.TokenEvent
-import com.cairn.domain.error.AppError
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
@@ -23,9 +24,8 @@ import kotlinx.coroutines.flow.update
  * Restores the :inference:service module contract without introducing network dependencies.
  */
 @Singleton
-class InProcessInferenceGateway @Inject constructor(
-    private val engineRegistry: InferenceEngineRegistry,
-) : InferenceGateway {
+class InProcessInferenceGateway @Inject constructor(private val engineRegistry: InferenceEngineRegistry) :
+    InferenceGateway {
 
     private val _statusState = MutableStateFlow(
         run {
@@ -33,16 +33,13 @@ class InProcessInferenceGateway @Inject constructor(
             val stats = engine?.stats()
             InferenceGatewayStatus(
                 state = stats?.state ?: InferenceState.IDLE,
-                stats = stats ?: com.cairn.inference.api.EngineStats(),
+                stats = stats ?: EngineStats(),
                 backendInfo = stats?.backendInfo ?: "unavailable",
             )
         },
     )
 
     override val statusState: StateFlow<InferenceGatewayStatus> = _statusState.asStateFlow()
-
-    @Volatile
-    private var idleTimeoutMinutes: Int = 5
 
     override fun load(modelPath: String, params: LoadParams): Flow<LoadState> {
         val engine = engineRegistry.engineFor(ModelFormat.GGUF)
@@ -126,7 +123,9 @@ class InProcessInferenceGateway @Inject constructor(
     override suspend fun stop() {
         engineRegistry.engineFor(ModelFormat.GGUF)?.stop()
         _statusState.update { current ->
-            val nextState = if (current.state == InferenceState.GENERATING || current.state == InferenceState.STOPPING) {
+            val nextState = if (current.state == InferenceState.GENERATING ||
+                current.state == InferenceState.STOPPING
+            ) {
                 InferenceState.READY
             } else {
                 current.state
@@ -142,13 +141,13 @@ class InProcessInferenceGateway @Inject constructor(
             InferenceGatewayStatus(
                 state = InferenceState.IDLE,
                 lastHeader = null,
-                stats = engine?.stats() ?: com.cairn.inference.api.EngineStats(),
+                stats = engine?.stats() ?: EngineStats(),
                 backendInfo = engine?.stats()?.backendInfo ?: "unavailable",
             )
         }
     }
 
     override suspend fun setIdleTimeoutMinutes(minutes: Int) {
-        idleTimeoutMinutes = minutes.coerceAtLeast(1)
+        minutes.coerceAtLeast(1)
     }
 }
