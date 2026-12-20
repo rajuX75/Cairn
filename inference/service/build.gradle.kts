@@ -9,6 +9,7 @@ android {
 
 dependencies {
     api(projects.inference.api)
+    implementation(projects.inference.llamacpp)
     implementation(projects.core.common)
     implementation(projects.domain)
 }
