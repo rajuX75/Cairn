@@ -121,6 +121,15 @@ jobs:
           fi
           keytool -list -keystore debug.keystore -storepass android -alias androiddebugkey </dev/null >/dev/null
 
+      - name: Remove superseded duplicate inference files (if present)
+        run: |
+          rm -f \
+            inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/LlamaCppEngineModule.kt \
+            inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/LlamaCppInferenceEngine.kt \
+            inference/service/src/main/kotlin/com/cairn/inference/service/InProcessInferenceGateway.kt
+          echo "=== Inference Kotlin files on runner ==="
+          find inference -name '*.kt' -not -path '*/third_party/*' -not -path '*/build/*' | sort
+
       - name: Auto-format legacy :inference:llamacpp file (if present)
         run: |
           if [ -f "inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/DeviceOptimizationStrategy.kt" ]; then
@@ -356,6 +365,13 @@ jobs:
             echo "keystore_path=$RELEASE_KS" >> "$GITHUB_OUTPUT"
             echo "mode=test" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Remove superseded duplicate inference files (if present)
+        run: |
+          rm -f \
+            inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/LlamaCppEngineModule.kt \
+            inference/llamacpp/src/main/kotlin/com/cairn/inference/llamacpp/LlamaCppInferenceEngine.kt \
+            inference/service/src/main/kotlin/com/cairn/inference/service/InProcessInferenceGateway.kt
 
       - name: Build signed Release (arm64-v8a) and Universal Debug APKs
         env:
