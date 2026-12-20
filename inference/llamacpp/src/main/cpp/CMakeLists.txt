@@ -11,7 +11,7 @@ add_library(cairn_llama SHARED
     cairn_llama_jni.cpp
 )
 
-if(EXISTS "${LLAMA_CPP_DIR}/CMakeLists.txt")
+if(EXISTS "${LLAMA_CPP_DIR}/CMakeLists.txt" AND EXISTS "${LLAMA_CPP_DIR}/include/llama.h" AND EXISTS "${LLAMA_CPP_DIR}/src/llama.cpp")
     message(STATUS "Cairn: Building vendored llama.cpp (b5120) from ${LLAMA_CPP_DIR}")
 
     # Mandatory offline, mobile-safe build flags (zero network/curl/openssl, no host -march=native).

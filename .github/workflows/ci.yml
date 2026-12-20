@@ -70,7 +70,7 @@ jobs:
       - name: Vendor pinned llama.cpp if missing
         if: steps.cache-llamacpp.outputs.cache-hit != 'true'
         run: |
-          if [ ! -f "$LLAMA_CPP_DIR/CMakeLists.txt" ] || [ ! -f "$LLAMA_CPP_DIR/include/llama.h" ]; then
+          if [ ! -f "$LLAMA_CPP_DIR/CMakeLists.txt" ] || [ ! -f "$LLAMA_CPP_DIR/include/llama.h" ] || [ ! -f "$LLAMA_CPP_DIR/src/llama.cpp" ]; then
             echo "Fetching pinned llama.cpp $LLAMA_CPP_TAG ($LLAMA_CPP_COMMIT)..."
             rm -rf "$LLAMA_CPP_DIR"
             mkdir -p "$(dirname "$LLAMA_CPP_DIR")"
@@ -85,12 +85,16 @@ jobs:
             echo "Using vendored llama.cpp already present in repository."
           fi
 
-      - name: Ensure Android SDK CMake ${{ env.CMAKE_VERSION }}
+      - name: Ensure Android SDK CMake ${{ env.CMAKE_VERSION }} and NDK 27.2.12479018
         run: |
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
           if [ ! -d "$SDK_ROOT/cmake/$CMAKE_VERSION" ]; then
-            yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
-            "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "cmake;$CMAKE_VERSION"
+            "$SDKMANAGER" "cmake;$CMAKE_VERSION"
+          fi
+          if [ ! -d "$SDK_ROOT/ndk/27.2.12479018" ]; then
+            "$SDKMANAGER" "ndk;27.2.12479018"
           fi
 
       - name: Provision debug keystore for debugConfig signing
@@ -118,22 +122,15 @@ jobs:
           keytool -list -keystore debug.keystore -storepass android -alias androiddebugkey </dev/null >/dev/null
 
       - name: Run ktlintCheck and detekt
-        continue-on-error: true
         run: ./gradlew ktlintCheck detekt --max-workers=2 --no-daemon --stacktrace
 
       - name: Run JVM & Robolectric unit tests
         run: ./gradlew :domain:test :inference:api:test testDebugUnitTest --max-workers=2 --no-daemon --stacktrace
 
       - name: Build native llama.cpp (CAIRN_HAS_LLAMA_CPP=1) & Debug APK
-        run: |
-          if grep -q 'externalNativeBuild' inference/llamacpp/build.gradle.kts; then
-            ./gradlew :inference:llamacpp:externalNativeBuildDebug :app:assembleDebug --max-workers=2 --no-daemon --stacktrace
-          else
-            ./gradlew :app:assembleDebug --max-workers=2 --no-daemon --stacktrace
-          fi
+        run: ./gradlew :inference:llamacpp:externalNativeBuildDebug :app:assembleDebug --max-workers=2 --no-daemon --stacktrace
 
       - name: Run Android Lint
-        continue-on-error: true
         run: ./gradlew :app:lintDebug --max-workers=2 --no-daemon --stacktrace
 
       - name: Verify Debug APK & upload artifact
@@ -213,7 +210,7 @@ jobs:
       - name: Vendor pinned llama.cpp if missing
         if: steps.cache-llamacpp.outputs.cache-hit != 'true'
         run: |
-          if [ ! -f "$LLAMA_CPP_DIR/CMakeLists.txt" ] || [ ! -f "$LLAMA_CPP_DIR/include/llama.h" ]; then
+          if [ ! -f "$LLAMA_CPP_DIR/CMakeLists.txt" ] || [ ! -f "$LLAMA_CPP_DIR/include/llama.h" ] || [ ! -f "$LLAMA_CPP_DIR/src/llama.cpp" ]; then
             echo "Fetching pinned llama.cpp $LLAMA_CPP_TAG ($LLAMA_CPP_COMMIT)..."
             rm -rf "$LLAMA_CPP_DIR"
             mkdir -p "$(dirname "$LLAMA_CPP_DIR")"
@@ -226,12 +223,16 @@ jobs:
             rm -rf "$LLAMA_CPP_DIR/.git"
           fi
 
-      - name: Ensure Android SDK CMake ${{ env.CMAKE_VERSION }}
+      - name: Ensure Android SDK CMake ${{ env.CMAKE_VERSION }} and NDK 27.2.12479018
         run: |
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
           if [ ! -d "$SDK_ROOT/cmake/$CMAKE_VERSION" ]; then
-            yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
-            "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "cmake;$CMAKE_VERSION"
+            "$SDKMANAGER" "cmake;$CMAKE_VERSION"
+          fi
+          if [ ! -d "$SDK_ROOT/ndk/27.2.12479018" ]; then
+            "$SDKMANAGER" "ndk;27.2.12479018"
           fi
 
       - name: Resolve version metadata and release channel

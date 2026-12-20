@@ -1,31 +1,24 @@
 package com.cairn.inference.service
 
-import android.app.Notification
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.app.Service
+import android.content.ComponentCallbacks2
 import android.content.Intent
-import android.content.pm.ServiceInfo
-import android.os.Build
+import android.os.Bundle
+import android.os.Handler
 import android.os.IBinder
-import android.os.PowerManager
-import android.os.RemoteCallbackList
-import androidx.core.app.NotificationCompat
-import androidx.core.app.ServiceCompat
+import android.os.Looper
+import android.os.Message
+import android.os.Messenger
+import com.cairn.domain.error.AppError
 import com.cairn.domain.model.KvCacheType
 import com.cairn.inference.api.GenerationRequest
 import com.cairn.inference.api.InferenceEngine
-import com.cairn.inference.api.InferenceEngineRegistry
 import com.cairn.inference.api.InferenceState
 import com.cairn.inference.api.LoadParams
 import com.cairn.inference.api.LoadState
-import com.cairn.inference.api.ModelFormat
 import com.cairn.inference.api.TokenEvent
-import dagger.hilt.android.AndroidEntryPoint
-import java.util.concurrent.TimeUnit
-import java.util.concurrent.atomic.AtomicInteger
-import java.util.concurrent.atomic.AtomicReference
-import javax.inject.Inject
+import com.cairn.inference.llamacpp.LlamaCppEngine
+import com.cairn.inference.llamacpp.LlamaCppNativeBridge
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -37,380 +30,262 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Isolated (:inference) process Service hosting llama.cpp native weights and KV cache.
- * Strictly offline: zero networking APIs are imported or invoked in :inference:service.
+ * Isolated Android service running inside `android:process=":inference"` with zero network
+ * permissions or sockets. Handles GGUF load/generate/stop/unload, idle auto-unload, and
+ * `onTrimMemory` pressure unloading over Binder [Messenger] IPC.
  */
-@AndroidEntryPoint
 class InferenceProcessService : Service() {
 
-    @Inject
-    lateinit var engineRegistry: InferenceEngineRegistry
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val engine: InferenceEngine = LlamaCppEngine(
+        nativeBridge = LlamaCppNativeBridge(),
+        ioDispatcher = Dispatchers.IO,
+    )
 
-    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    private val callbacks = RemoteCallbackList<IInferenceCallback>()
-    private val idleTimeoutMinutes = AtomicInteger(DEFAULT_IDLE_MINUTES)
-    private val currentThermalWarning = AtomicReference<String?>(null)
+    @Volatile
+    private var idleTimeoutMinutes: Int = DEFAULT_IDLE_MINUTES
 
-    private var activeJob: Job? = null
-    private var idleUnloadJob: Job? = null
-    private var thermalListener: Any? = null
+    private var activeLoadJob: Job? = null
+    private var activeGenJob: Job? = null
+    private var idleTimerJob: Job? = null
 
-    private val binder = object : IInferenceService.Stub() {
-        override fun registerCallback(callback: IInferenceCallback?) {
-            if (callback != null) callbacks.register(callback)
-        }
-
-        override fun unregisterCallback(callback: IInferenceCallback?) {
-            if (callback != null) callbacks.unregister(callback)
-        }
-
-        override fun loadModel(
-            modelPath: String,
-            shardPaths: Array<out String>?,
-            contextLength: Int,
-            threads: Int,
-            useMmap: Boolean,
-            gpuLayers: Int,
-            kvCacheOrdinal: Int,
-        ) {
-            cancelIdleTimer()
-            val kvType = KvCacheType.entries.getOrElse(kvCacheOrdinal) { KvCacheType.F16 }
-            val params = LoadParams(
-                contextLength = contextLength,
-                threadCount = threads,
-                useMmap = useMmap,
-                gpuLayers = gpuLayers,
-                kvCacheType = kvType,
-                shardPaths = shardPaths?.toList().orEmpty(),
-            )
-            startLoadTask(modelPath, params)
-        }
-
-        override fun generate(
-            prompt: String,
-            maxTokens: Int,
-            temperature: Float,
-            topP: Float,
-            topK: Int,
-            repeatPenalty: Float,
-            stopSequences: Array<out String>?,
-            reuseKvPrefix: Boolean,
-        ) {
-            cancelIdleTimer()
-            val request = GenerationRequest(
-                prompt = prompt,
-                maxTokens = maxTokens,
-                temperature = temperature,
-                topP = topP,
-                topK = topK,
-                repeatPenalty = repeatPenalty,
-                stopSequences = stopSequences?.toList().orEmpty(),
-                reuseKvPrefix = reuseKvPrefix,
-            )
-            startGenerateTask(request)
-        }
-
-        override fun stopGeneration() {
-            val engine = engineRegistry.engineFor(ModelFormat.GGUF) ?: return
-            notifyCallbacks {
-                it.onStatusChanged(InferenceState.STOPPING.name, currentThermalWarning.get(), null)
-            }
-            serviceScope.launch(start = CoroutineStart.UNDISPATCHED) {
-                engine.stop()
-            }
-        }
-
-        override fun unloadModel() {
-            performUnload(reason = "UNLOADED_USER_REQUEST")
-        }
-
-        override fun setIdleTimeoutMinutes(minutes: Int) {
-            idleTimeoutMinutes.set(minutes.coerceIn(1, 60))
-            if (engineRegistry.engineFor(ModelFormat.GGUF)?.stats()?.state == InferenceState.READY) {
-                scheduleIdleTimer()
-            }
-        }
-
-        override fun getBackendInfo(): String =
-            engineRegistry.engineFor(ModelFormat.GGUF)?.stats()?.backendInfo ?: "unavailable"
+    private val messenger by lazy {
+        Messenger(IncomingHandler(Looper.getMainLooper()))
     }
 
-    override fun onCreate() {
-        super.onCreate()
-        ensureNotificationChannel()
-        registerThermalObserver()
-    }
-
-    override fun onBind(intent: Intent?): IBinder = binder
+    override fun onBind(intent: Intent?): IBinder = messenger.binder
 
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
-        val currentState = engineRegistry.engineFor(ModelFormat.GGUF)?.stats()?.state
-        val isIdleLoaded = currentState == InferenceState.READY
-
-        @Suppress("DEPRECATION")
-        val criticalPressure = level >= TRIM_MEMORY_COMPLETE || level == TRIM_MEMORY_RUNNING_CRITICAL
-
-        @Suppress("DEPRECATION")
-        val backgroundPressure = level >= TRIM_MEMORY_MODERATE
-        if (criticalPressure || (backgroundPressure && isIdleLoaded)) {
-            performUnload(reason = "UNLOADED_LOW_MEMORY")
+        if (shouldUnloadForMemoryPressure(level) && engine.stats().state == InferenceState.READY) {
+            serviceScope.launch(start = CoroutineStart.UNDISPATCHED) {
+                engine.unload()
+            }
         }
     }
 
     override fun onDestroy() {
-        unregisterThermalObserver()
-        cancelIdleTimer()
-        val engine = engineRegistry.engineFor(ModelFormat.GGUF)
+        idleTimerJob?.cancel()
+        activeGenJob?.cancel()
+        activeLoadJob?.cancel()
         serviceScope.launch(start = CoroutineStart.UNDISPATCHED) {
-            runCatching { engine?.stop() }
+            engine.unload()
         }
-        activeJob?.cancel()
-        serviceScope.launch {
-            runCatching {
-                engine?.unload()
-            }
-            serviceScope.cancel()
-        }
-        callbacks.kill()
+        serviceScope.cancel()
         super.onDestroy()
     }
 
-    private fun startLoadTask(modelPath: String, params: LoadParams) {
-        val engine = requireEngine() ?: run {
-            notifyCallbacks { it.onLoadFailed("ENGINE_CRASH", "No GGUF inference engine registered.") }
-            return
-        }
-        activeJob?.cancel()
-        promoteForeground(isLoading = true)
-        notifyCallbacks {
-            it.onStatusChanged(InferenceState.LOADING.name, currentThermalWarning.get(), null)
-        }
+    private fun handleLoad(data: Bundle, replyTo: Messenger?) {
+        val sessionId = data.getLong(InferenceIpcProtocol.KEY_SESSION_ID, 0L)
+        val modelPath = data.getString(InferenceIpcProtocol.KEY_MODEL_PATH).orEmpty()
+        val kvName = data.getString(InferenceIpcProtocol.KEY_KV_TYPE)
+        val kvType = kvName?.let { runCatching { KvCacheType.valueOf(it) }.getOrNull() } ?: KvCacheType.F16
+        val params = LoadParams(
+            contextLength = data.getInt(InferenceIpcProtocol.KEY_CONTEXT_LEN, 2048),
+            threadCount = data.getInt(InferenceIpcProtocol.KEY_THREADS, 4),
+            useMmap = data.getBoolean(InferenceIpcProtocol.KEY_USE_MMAP, true),
+            gpuLayers = data.getInt(InferenceIpcProtocol.KEY_GPU_LAYERS, 0),
+            kvCacheType = kvType,
+            shardPaths = data.getStringArrayList(InferenceIpcProtocol.KEY_SHARD_PATHS).orEmpty(),
+        )
 
-        activeJob = serviceScope.launch {
-            runCatching {
+        idleTimerJob?.cancel()
+        activeGenJob?.cancel()
+        activeLoadJob?.cancel()
+        activeLoadJob = serviceScope.launch {
+            try {
                 engine.load(modelPath, params).collect { state ->
                     when (state) {
-                        LoadState.Preparing -> notifyCallbacks {
-                            it.onLoadProgress(0.05f, "Checking GGUF header…")
-                        }
-                        is LoadState.Progress -> notifyCallbacks {
-                            it.onLoadProgress(state.fraction, state.stage)
+                        LoadState.Preparing -> sendEvent(
+                            replyTo,
+                            InferenceIpcProtocol.EVENT_LOAD_PREPARING,
+                            sessionId,
+                        )
+                        is LoadState.Progress -> sendEvent(
+                            replyTo,
+                            InferenceIpcProtocol.EVENT_LOAD_PROGRESS,
+                            sessionId,
+                        ) {
+                            putFloat(InferenceIpcProtocol.KEY_PROGRESS_FRACTION, state.fraction)
+                            putString(InferenceIpcProtocol.KEY_PROGRESS_STAGE, state.stage)
                         }
                         is LoadState.Ready -> {
-                            notifyCallbacks {
-                                it.onLoadReady(
-                                    state.header.version,
-                                    state.header.tensorCount,
-                                    state.header.metadataKvCount,
-                                    state.header.fileSizeBytes,
-                                    state.header.architecture.orEmpty(),
-                                    state.header.contextLength ?: 0,
-                                    state.header.chatTemplate.orEmpty(),
-                                    engine.stats().backendInfo,
-                                )
+                            sendEvent(replyTo, InferenceIpcProtocol.EVENT_LOAD_READY, sessionId) {
+                                InferenceIpcProtocol.putHeader(this, state.header)
+                                InferenceIpcProtocol.putStats(this, engine.stats())
                             }
-                            scheduleIdleTimer()
+                            scheduleIdleUnload(replyTo)
                         }
-                        is LoadState.Failed -> notifyCallbacks {
-                            it.onLoadFailed(
-                                state.error.code,
-                                state.error.technicalDetail ?: state.error.code,
-                            )
+                        is LoadState.Failed -> sendEvent(
+                            replyTo,
+                            InferenceIpcProtocol.EVENT_LOAD_FAILED,
+                            sessionId,
+                        ) {
+                            InferenceIpcProtocol.putError(this, state.error)
+                            InferenceIpcProtocol.putStats(this, engine.stats())
                         }
                     }
                 }
-            }.onFailure { err ->
-                if (err is CancellationException) throw err
-                notifyCallbacks { it.onLoadFailed("ENGINE_CRASH", err.message ?: "Model load aborted") }
+            } catch (_: CancellationException) {
+                // Intentional cancellation when starting a new load or unloading.
+            } catch (err: UnsatisfiedLinkError) {
+                reportLoadCrash(replyTo, sessionId, err)
+            } catch (err: IllegalStateException) {
+                reportLoadCrash(replyTo, sessionId, err)
+            } catch (err: SecurityException) {
+                reportLoadCrash(replyTo, sessionId, err)
             }
-            demoteForegroundSafely()
         }
     }
 
-    private fun startGenerateTask(request: GenerationRequest) {
-        val engine = requireEngine() ?: run {
-            notifyCallbacks { it.onGenerationFailed("ENGINE_CRASH", "No GGUF inference engine registered.") }
-            return
-        }
-        activeJob?.cancel()
-        promoteForeground(isLoading = false)
-        notifyCallbacks {
-            it.onStatusChanged(InferenceState.GENERATING.name, currentThermalWarning.get(), null)
-        }
+    private fun handleGenerate(data: Bundle, replyTo: Messenger?) {
+        val sessionId = data.getLong(InferenceIpcProtocol.KEY_SESSION_ID, 0L)
+        val request = GenerationRequest(
+            prompt = data.getString(InferenceIpcProtocol.KEY_PROMPT).orEmpty(),
+            maxTokens = data.getInt(InferenceIpcProtocol.KEY_MAX_TOKENS, 256),
+            temperature = data.getFloat(InferenceIpcProtocol.KEY_TEMPERATURE, 0.7f),
+            topP = data.getFloat(InferenceIpcProtocol.KEY_TOP_P, 0.9f),
+            topK = data.getInt(InferenceIpcProtocol.KEY_TOP_K, 40),
+            repeatPenalty = data.getFloat(InferenceIpcProtocol.KEY_REPEAT_PENALTY, 1.1f),
+            stopSequences = data.getStringArrayList(InferenceIpcProtocol.KEY_STOP_SEQUENCES).orEmpty(),
+            reuseKvPrefix = data.getBoolean(InferenceIpcProtocol.KEY_REUSE_KV_PREFIX, true),
+        )
 
-        activeJob = serviceScope.launch {
-            runCatching {
+        idleTimerJob?.cancel()
+        activeGenJob?.cancel()
+        activeGenJob = serviceScope.launch {
+            try {
                 engine.generate(request).collect { event ->
                     when (event) {
-                        is TokenEvent.Token -> notifyCallbacks { it.onToken(event.text, event.tokenId) }
+                        is TokenEvent.Token -> sendEvent(
+                            replyTo,
+                            InferenceIpcProtocol.EVENT_TOKEN,
+                            sessionId,
+                        ) {
+                            putString(InferenceIpcProtocol.KEY_TOKEN_TEXT, event.text)
+                            putInt(InferenceIpcProtocol.KEY_TOKEN_ID, event.tokenId)
+                        }
                         is TokenEvent.Done -> {
-                            notifyCallbacks {
-                                it.onGenerationDone(
-                                    event.stats.tokensGenerated,
-                                    event.stats.tokensPerSecond,
-                                    event.stats.timeToFirstTokenMs,
-                                    event.stats.activeContextTokens,
-                                    event.stats.sharedPrefixTokens,
-                                )
+                            sendEvent(replyTo, InferenceIpcProtocol.EVENT_DONE, sessionId) {
+                                InferenceIpcProtocol.putStats(this, event.stats)
                             }
-                            scheduleIdleTimer()
+                            scheduleIdleUnload(replyTo)
                         }
-                        is TokenEvent.Error -> notifyCallbacks {
-                            it.onGenerationFailed(
-                                event.error.code,
-                                event.error.technicalDetail ?: event.error.code,
-                            )
+                        is TokenEvent.Error -> sendEvent(
+                            replyTo,
+                            InferenceIpcProtocol.EVENT_GEN_ERROR,
+                            sessionId,
+                        ) {
+                            InferenceIpcProtocol.putError(this, event.error)
+                            InferenceIpcProtocol.putStats(this, engine.stats())
                         }
                     }
                 }
-            }.onFailure { err ->
-                if (err is CancellationException) throw err
-                notifyCallbacks {
-                    it.onGenerationFailed("ENGINE_CRASH", err.message ?: "Generation interrupted")
-                }
+            } catch (_: CancellationException) {
+                // Intentional cancellation via stop() or unload().
+            } catch (err: UnsatisfiedLinkError) {
+                reportGenCrash(replyTo, sessionId, err)
+            } catch (err: IllegalStateException) {
+                reportGenCrash(replyTo, sessionId, err)
+            } catch (err: SecurityException) {
+                reportGenCrash(replyTo, sessionId, err)
             }
-            demoteForegroundSafely()
         }
     }
 
-    private fun performUnload(reason: String) {
-        cancelIdleTimer()
-        val engine = engineRegistry.engineFor(ModelFormat.GGUF)
+    private fun handleStop() {
         serviceScope.launch(start = CoroutineStart.UNDISPATCHED) {
-            runCatching { engine?.stop() }
-        }
-        activeJob?.cancel()
-        serviceScope.launch {
-            notifyCallbacks {
-                it.onStatusChanged(InferenceState.UNLOADING.name, currentThermalWarning.get(), reason)
-            }
-            runCatching {
-                engine?.unload()
-            }
-            notifyCallbacks {
-                it.onStatusChanged(InferenceState.IDLE.name, currentThermalWarning.get(), reason)
-            }
-            demoteForegroundSafely()
+            engine.stop()
         }
     }
 
-    private fun scheduleIdleTimer() {
-        cancelIdleTimer()
-        val delayMs = TimeUnit.MINUTES.toMillis(idleTimeoutMinutes.get().toLong().coerceIn(1L, 60L))
-        idleUnloadJob = serviceScope.launch {
-            delay(delayMs)
-            val state = engineRegistry.engineFor(ModelFormat.GGUF)?.stats()?.state
-            if (state == InferenceState.READY) {
-                performUnload(reason = "UNLOADED_IDLE_TIMEOUT")
+    private fun handleUnload(replyTo: Messenger?) {
+        idleTimerJob?.cancel()
+        activeGenJob?.cancel()
+        activeLoadJob?.cancel()
+        serviceScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            engine.unload()
+            sendEvent(replyTo, InferenceIpcProtocol.EVENT_STATUS_SNAPSHOT, 0L) {
+                InferenceIpcProtocol.putStats(this, engine.stats())
             }
         }
     }
 
-    private fun cancelIdleTimer() {
-        idleUnloadJob?.cancel()
-        idleUnloadJob = null
+    private fun handleQueryStatus(replyTo: Messenger?) {
+        sendEvent(replyTo, InferenceIpcProtocol.EVENT_STATUS_SNAPSHOT, 0L) {
+            InferenceIpcProtocol.putStats(this, engine.stats())
+        }
     }
 
-    private fun registerThermalObserver() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
-        val powerManager = getSystemService(POWER_SERVICE) as? PowerManager ?: return
-        val listener = PowerManager.OnThermalStatusChangedListener { status ->
-            when {
-                status >= PowerManager.THERMAL_STATUS_CRITICAL -> {
-                    val warning = "Critical device temperature reached; local model unloaded to protect hardware."
-                    currentThermalWarning.set(warning)
-                    performUnload(reason = "UNLOADED_THERMAL_CRITICAL")
-                }
-                status >= PowerManager.THERMAL_STATUS_SEVERE -> {
-                    val warning = "Device is warm; generation speed may be thermally throttled."
-                    currentThermalWarning.set(warning)
-                    val currentState = engineRegistry.engineFor(ModelFormat.GGUF)?.stats()?.state ?: InferenceState.IDLE
-                    notifyCallbacks { it.onStatusChanged(currentState.name, warning, null) }
-                }
-                else -> {
-                    if (currentThermalWarning.getAndSet(null) != null) {
-                        val currentState =
-                            engineRegistry.engineFor(ModelFormat.GGUF)?.stats()?.state ?: InferenceState.IDLE
-                        notifyCallbacks { it.onStatusChanged(currentState.name, null, null) }
-                    }
+    private fun scheduleIdleUnload(replyTo: Messenger?) {
+        idleTimerJob?.cancel()
+        val minutes = idleTimeoutMinutes
+        if (minutes <= 0) return
+        idleTimerJob = serviceScope.launch {
+            delay(minutes * 60_000L)
+            if (engine.stats().state == InferenceState.READY) {
+                engine.unload()
+                sendEvent(replyTo, InferenceIpcProtocol.EVENT_STATUS_SNAPSHOT, 0L) {
+                    InferenceIpcProtocol.putStats(this, engine.stats())
                 }
             }
         }
-        runCatching { powerManager.addThermalStatusListener(listener) }
-        thermalListener = listener
     }
 
-    private fun unregisterThermalObserver() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
-        val listener = thermalListener as? PowerManager.OnThermalStatusChangedListener ?: return
-        val powerManager = getSystemService(POWER_SERVICE) as? PowerManager ?: return
-        runCatching { powerManager.removeThermalStatusListener(listener) }
-        thermalListener = null
-    }
-
-    private fun ensureNotificationChannel() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-        val manager = getSystemService(NOTIFICATION_SERVICE) as? NotificationManager ?: return
-        val channel = NotificationChannel(
-            NOTIFICATION_CHANNEL_ID,
-            getString(R.string.inference_notification_channel_name),
-            NotificationManager.IMPORTANCE_LOW,
-        ).apply {
-            description = getString(R.string.inference_notification_channel_desc)
-            setShowBadge(false)
+    private fun reportLoadCrash(replyTo: Messenger?, sessionId: Long, err: Throwable) {
+        sendEvent(replyTo, InferenceIpcProtocol.EVENT_LOAD_FAILED, sessionId) {
+            InferenceIpcProtocol.putError(
+                this,
+                AppError.EngineCrash(technicalDetail = err.message ?: err::class.simpleName),
+            )
         }
-        manager.createNotificationChannel(channel)
     }
 
-    private fun promoteForeground(isLoading: Boolean) {
-        val title = getString(
-            if (isLoading) {
-                R.string.inference_notification_loading_title
-            } else {
-                R.string.inference_notification_generating_title
-            },
-        )
-        val notification: Notification = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.stat_sys_data_bluetooth)
-            .setContentTitle(title)
-            .setContentText(getString(R.string.inference_notification_body))
-            .setOngoing(true)
-            .setSilent(true)
-            .setPriority(NotificationCompat.PRIORITY_LOW)
-            .build()
-        runCatching {
-            val fgsType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
-            } else {
-                0
+    private fun reportGenCrash(replyTo: Messenger?, sessionId: Long, err: Throwable) {
+        sendEvent(replyTo, InferenceIpcProtocol.EVENT_GEN_ERROR, sessionId) {
+            InferenceIpcProtocol.putError(
+                this,
+                AppError.EngineCrash(technicalDetail = err.message ?: err::class.simpleName),
+            )
+        }
+    }
+
+    private fun sendEvent(target: Messenger?, what: Int, sessionId: Long, populate: Bundle.() -> Unit = {}) {
+        if (target == null) return
+        val bundle = Bundle().apply {
+            putLong(InferenceIpcProtocol.KEY_SESSION_ID, sessionId)
+            populate()
+        }
+        val msg = Message.obtain(null, what).apply { data = bundle }
+        runCatching { target.send(msg) }
+    }
+
+    private inner class IncomingHandler(looper: Looper) : Handler(looper) {
+        override fun handleMessage(msg: Message) {
+            val data = msg.data ?: Bundle()
+            when (msg.what) {
+                InferenceIpcProtocol.MSG_LOAD -> handleLoad(data, msg.replyTo)
+                InferenceIpcProtocol.MSG_GENERATE -> handleGenerate(data, msg.replyTo)
+                InferenceIpcProtocol.MSG_STOP -> handleStop()
+                InferenceIpcProtocol.MSG_UNLOAD -> handleUnload(msg.replyTo)
+                InferenceIpcProtocol.MSG_SET_IDLE_TIMEOUT -> {
+                    idleTimeoutMinutes = data.getInt(
+                        InferenceIpcProtocol.KEY_IDLE_MINUTES,
+                        DEFAULT_IDLE_MINUTES,
+                    )
+                }
+                InferenceIpcProtocol.MSG_QUERY_STATUS -> handleQueryStatus(msg.replyTo)
+                else -> super.handleMessage(msg)
             }
-            ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, fgsType)
-        }
-    }
-
-    private fun demoteForegroundSafely() {
-        runCatching {
-            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
-        }
-    }
-
-    private fun requireEngine(): InferenceEngine? = engineRegistry.engineFor(ModelFormat.GGUF)
-
-    private inline fun notifyCallbacks(block: (IInferenceCallback) -> Unit) {
-        val count = callbacks.beginBroadcast()
-        try {
-            for (i in 0 until count) {
-                runCatching { block(callbacks.getBroadcastItem(i)) }
-            }
-        } finally {
-            callbacks.finishBroadcast()
         }
     }
 
     companion object {
-        private const val DEFAULT_IDLE_MINUTES = 10
-        private const val NOTIFICATION_CHANNEL_ID = "cairn_inference"
-        private const val NOTIFICATION_ID = 4104
+        private const val DEFAULT_IDLE_MINUTES = 5
+
+        internal fun shouldUnloadForMemoryPressure(level: Int): Boolean =
+            level >= ComponentCallbacks2.TRIM_MEMORY_BACKGROUND ||
+                level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL ||
+                level == ComponentCallbacks2.TRIM_MEMORY_MODERATE
     }
 }

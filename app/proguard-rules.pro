@@ -34,7 +34,10 @@
     kotlinx.serialization.KSerializer serializer(...);
 }
 
-# Keep JNI native methods in inference engine
+# Keep JNI native methods and callback entry point in inference engine
 -keepclasseswithmembernames class com.cairn.inference.llamacpp.** {
     native <methods>;
+}
+-keepclassmembers class * implements com.cairn.inference.llamacpp.NativeTokenCallback {
+    public boolean onTokenBytes(byte[], int);
 }
